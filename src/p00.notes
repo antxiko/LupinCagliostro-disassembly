@@ -1556,7 +1556,6 @@ C 0x5360 DAA7 = 1: la tarea en marcha
 C 0x5363 sin interrupciones mientras se toca la cola
 C 0x5364 su tarea: p02:9589
 C 0x5367 a la cola
-C 0x5372 su tarea: p02:E3B4
 C 0x5378 ya cogido: solo se tapa
 C 0x537B la posicion (D, E) en E3B2
 C 0x5381 DAAC = 1: la tarea en marcha
@@ -1571,7 +1570,6 @@ C 0x53A1 sin interrupciones mientras se toca la cola
 C 0x53A2 su tarea: p02:8EBF
 C 0x53A5 a la cola
 C 0x53AB DAA7 = 1: la tarea en marcha
-C 0x53B7 su tarea: p02:E252
 C 0x53C6 ya cogido: solo se tapa
 C 0x53CE ya cogido: solo se tapa
 C 0x53D1 la posicion (D, E) en E389
@@ -1624,7 +1622,6 @@ C 0x5490 sin interrupciones mientras se toca la cola
 C 0x5491 su tarea: p02:90B5
 C 0x5494 a la cola
 C 0x549A DA97 = 1: la tarea en marcha
-C 0x54A7 su tarea: p02:E269
 C 0x54C9 DA9E = 1: la tarea en marcha
 C 0x54D8 sin interrupciones mientras se toca la cola
 C 0x54D9 su tarea: p02:925E
@@ -1940,6 +1937,36 @@ C 0x5D01 Y = D8h: fuera
 C 0x5D0B E198: el bit 0 a 0
 C 0x5D1A C2B7 = 0: casilla 7 libre
 C 0x5D4C A puntos de CUP
+C 0x5372 los objetos ya cogidos por habitacion (E3B4)
+C 0x53B7 la lista de sitios E252 (2 bytes cada uno)
+C 0x54A7 la lista de sitios E269 (2 bytes cada uno)
+C 0x53AE uno mas en la lista E252...
+C 0x53B5 ...su sitio 2n-1...
+C 0x53BE ...= D, E
+C 0x549D uno mas en la lista E269
+C 0x54A5 su sitio 2n-1
+C 0x54AE = D, E
+C 0x54B1 su marca en la habitacion
+C 0x54B5 1: cogido, nada
+C 0x54B9 la de la habitacion a 2...
+C 0x54BD ...y la del objeto n a 1
+C 0x576D el siguiente byte
+C 0x5770 el puerto del VDP
+C 0x5775 los contadores del rectangulo
+C 0x584E 16 vueltas
+C 0x5EF3 DEDB = 0: GAME START
+C 0x5EF6 la flecha en GAME START...
+C 0x5EFE ...y borrada en PASS WORD
+C 0x5F33 la loseta D (0, 1, 2...)
+C 0x5F37 la siguiente
+C 0x5F38 4 por fila
+C 0x5F3B la fila de abajo
+C 0x5F41 3 filas
+C 0x5F49 las losetas de la fase 1
+C 0x5F52 los numeros de (A014)
+C 0x5F5A cada numero
+C 0x5F62 la fila de abajo
+C 0x5F69 3 filas
 
 # ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
 D 0x4000 0x4010 cabecera  Cabecera del cartucho: "AB", INIT = 0x4048 y STATEMENT, DEVICE, TEXT y reservado a 0

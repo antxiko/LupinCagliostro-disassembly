@@ -2968,7 +2968,7 @@ objeto_tipo_15:
 	ld a,(0dab9h)		;536c   ; tipo 15: si ya se cogio en esta habitacion (E3B4+hab), solo tapado; si no, tarea p02:9204 (DAAC)
 	ld c,a			;536f
 	ld b,000h		;5370
-	ld hl,0e3b4h		;5372   ; su tarea: p02:E3B4
+	ld hl,0e3b4h		;5372   ; los objetos ya cogidos por habitacion (E3B4)
 	add hl,bc			;5375
 	ld a,(hl)			;5376
 	or a			;5377
@@ -3000,16 +3000,16 @@ objeto_tipo_17:
 	ld a,001h		;53a9
 	ld (0daa7h),a		;53ab   ; DAA7 = 1: la tarea en marcha
 L_53AE:
-	ld a,(0e252h)		;53ae
+	ld a,(0e252h)		;53ae   ; uno mas en la lista E252...
 	inc a			;53b1
 	ld (0e252h),a		;53b2
-	add a,a			;53b5
+	add a,a			;53b5   ; ...su sitio 2n-1...
 	dec a			;53b6
-	ld hl,0e252h		;53b7   ; su tarea: p02:E252
+	ld hl,0e252h		;53b7   ; la lista de sitios E252 (2 bytes cada uno)
 	ld c,a			;53ba
 	ld b,000h		;53bb
 	add hl,bc			;53bd
-	ld (hl),d			;53be
+	ld (hl),d			;53be   ; ...= D, E
 	inc hl			;53bf
 	ld (hl),e			;53c0
 	ret			;53c1
@@ -3119,27 +3119,27 @@ objeto_tipo_26:
 	ld a,001h		;5498
 	ld (0da97h),a		;549a   ; DA97 = 1: la tarea en marcha
 L_549D:
-	ld a,(0e269h)		;549d
+	ld a,(0e269h)		;549d   ; uno mas en la lista E269
 	inc a			;54a0
 	ld (0e269h),a		;54a1
 	push af			;54a4
-	add a,a			;54a5
+	add a,a			;54a5   ; su sitio 2n-1
 	dec a			;54a6
-	ld hl,0e269h		;54a7   ; su tarea: p02:E269
+	ld hl,0e269h		;54a7   ; la lista de sitios E269 (2 bytes cada uno)
 	ld c,a			;54aa
 	ld b,000h		;54ab
 	add hl,bc			;54ad
-	ld (hl),d			;54ae
+	ld (hl),d			;54ae   ; = D, E
 	inc hl			;54af
 	ld (hl),e			;54b0
-	call marcas_habitacion		;54b1
+	call marcas_habitacion		;54b1   ; su marca en la habitacion
 	ld a,(hl)			;54b4
-	cp 001h		;54b5
+	cp 001h		;54b5   ; 1: cogido, nada
 	jr z,L_54C5		;54b7
-	ld a,002h		;54b9
+	ld a,002h		;54b9   ; la de la habitacion a 2...
 	ld (hl),a			;54bb
 	pop af			;54bc
-	ld e,a			;54bd
+	ld e,a			;54bd   ; ...y la del objeto n a 1
 	ld d,000h		;54be
 	add hl,de			;54c0
 	ld a,001h		;54c1
@@ -3563,12 +3563,12 @@ L_5768:
 	inc ix		;5768
 	ld a,(ix+000h)		;576a
 L_576D:
-	inc ix		;576d
+	inc ix		;576d   ; el siguiente byte
 	push af			;576f
-	ld a,(00007h)		;5770
+	ld a,(00007h)		;5770   ; el puerto del VDP
 	ld c,a			;5773
 	pop af			;5774
-	ld de,(0df24h)		;5775
+	ld de,(0df24h)		;5775   ; los contadores del rectangulo
 L_5779:
 	out (c),a		;5779   ; al VDP
 	push af			;577b
@@ -3709,7 +3709,7 @@ L_584A:
 	ld b,0ffh		;584a   ; espera
 L_584C:
 	djnz L_584C		;584c
-	dec a			;584e
+	dec a			;584e   ; 16 vueltas
 	jr nz,L_584A		;584f
 	pop bc			;5851
 	pop af			;5852
@@ -4654,11 +4654,11 @@ L_5ED1:
 	jp 0649bh		;5eef   ; ...y a jugar
 flecha_en_start:
 	xor a			;5ef2
-	ld (0dedbh),a		;5ef3
-	ld hl,0591bh		;5ef6
+	ld (0dedbh),a		;5ef3   ; DEDB = 0: GAME START
+	ld hl,0591bh		;5ef6   ; la flecha en GAME START...
 	ld a,032h		;5ef9
 	call pinta_loseta		;5efb
-	ld hl,05e1bh		;5efe
+	ld hl,05e1bh		;5efe   ; ...y borrada en PASS WORD
 	xor a			;5f01
 	call pinta_loseta		;5f02
 	ret			;5f05
@@ -4688,38 +4688,38 @@ escena_zantetsuken:
 L_5F32:
 	push bc			;5f32
 L_5F33:
-	ld a,d			;5f33
+	ld a,d			;5f33   ; la loseta D (0, 1, 2...)
 	call pinta_loseta		;5f34
-	inc d			;5f37
-	djnz L_5F33		;5f38
+	inc d			;5f37   ; la siguiente
+	djnz L_5F33		;5f38   ; 4 por fila
 	push de			;5f3a
-	ld de,003f0h		;5f3b
+	ld de,003f0h		;5f3b   ; la fila de abajo
 	add hl,de			;5f3e
 	pop de			;5f3f
 	pop bc			;5f40
-	dec c			;5f41
+	dec c			;5f41   ; 3 filas
 	jr nz,L_5F32		;5f42
 	ld a,006h		;5f44   ; 12 losetas de la fase 1 (sus numeros en (A014) del banco 6) en 5E38h
 	call cambia_banco		;5f46
-	ld hl,(0a000h)		;5f49
+	ld hl,(0a000h)		;5f49   ; las losetas de la fase 1
 	ld (0dabch),hl		;5f4c
 	ld hl,05e38h		;5f4f
-	ld de,(0a014h)		;5f52
+	ld de,(0a014h)		;5f52   ; los numeros de (A014)
 	ld bc,00403h		;5f56
 L_5F59:
 	push bc			;5f59
 L_5F5A:
-	ld a,(de)			;5f5a
+	ld a,(de)			;5f5a   ; cada numero
 	call pinta_loseta		;5f5b
 	inc de			;5f5e
 	djnz L_5F5A		;5f5f
 	push de			;5f61
-	ld de,003f0h		;5f62
+	ld de,003f0h		;5f62   ; la fila de abajo
 	add hl,de			;5f65
 	pop de			;5f66
 	pop bc			;5f67
 	dec c			;5f68
-	jr nz,L_5F59		;5f69
+	jr nz,L_5F59		;5f69   ; 3 filas
 	ld bc,00808h		;5f6b   ; R8 = 8 y enciende
 	call 00047h		;5f6e   ; BIOS WRTVDP - Writes data in the VDP-register
 	call enciende_pantalla		;5f71

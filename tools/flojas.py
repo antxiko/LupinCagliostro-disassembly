@@ -15,7 +15,7 @@ RAIZ = os.path.dirname(AQUI)
 
 
 def rutinas(b):
-    ruta = glob.glob(os.path.join(RAIZ, "src", "cagliostro_b%d.asm" % b))[0]
+    ruta = glob.glob(os.path.join(RAIZ, "src", "cagliostro_p%02d.asm" % b))[0]
     out, nombre, cuerpo = [], "(cabecera)", []
     for ln in open(ruta, encoding="utf-8"):
         m = re.match(r"^([A-Za-z_][A-Za-z_0-9]*):", ln)

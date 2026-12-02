@@ -1,4 +1,1714 @@
 # Notas del banco 02
+L 0x8000 tarea_tipo_28
+B 0x8000 El objeto de tipo 28 (p00:54E1): estado DAA6. Cuando Lupin esta quieto en el suelo con la X entre
+B 0x8000 40h y AFh, sale por la derecha un personaje (juego 5, patrones 80h, 1 de 16 cuadros) que va hacia
+B 0x8000 la izquierda; al tocarlo, si Lupin tiene 30 de dinero (E16D, la loseta 30h del marcador) se los
+B 0x8000 quita (sonido 1Dh) y suelta un objeto (de las clases 0-3, o 0-7 una vez de cada 4); si no, le quita
+B 0x8000 un punto de CUP (sonido 1Fh).
+C 0x8000 DAA6: si no esta en marcha, se encola
+C 0x8007 a la cola
+C 0x800E por el estado (tabla de detras)
+C 0x801B casilla 1 libre...
+C 0x8023 ...y sus 6 sprites fuera
+C 0x8027 1 de 16
+C 0x802F casilla 1 ocupada
+C 0x8034 Lupin en la escalera
+C 0x8039 Lupin cayendo
+C 0x803E X de Lupin >= 40h...
+C 0x8044 ...y menos de B0h
+C 0x8049 su sitio (E250)
+C 0x8052 E248 = 0 (hacia la izquierda)
+C 0x8055 E24F = 0: aun no ha dado nada
+C 0x805B su ficha
+C 0x805F sus sprites
+C 0x8063 cuadro 0Eh
+C 0x8066 desde el patron 80h
+C 0x8069 sus sprites y dibujos (p00:48EC)
+C 0x806E estado 2
+C 0x8073 casilla viva
+C 0x8077 el choque
+C 0x807A por el choque (tabla de detras)
+C 0x8089 anda 6 a la izquierda (B = 86h)
+C 0x8091 mueve
+C 0x8095 dentro
+C 0x8098 se fue: estado 1
+C 0x809C cerca del borde izquierdo...
+C 0x80A3 E24C: el paso (0 o 1)
+C 0x80B4 el dibujo
+C 0x80B8 ya dio algo
+C 0x80BE 30...
+C 0x80C2 ...de dinero
+C 0x80C8 los tiene
+C 0x80CA sin dinero, la CUP
+C 0x80D1 el sonido 1Fh...
+C 0x80D6 ...y un punto menos de CUP
+C 0x80DB el sonido 1Dh
+C 0x80E0 el dinero - 30
+C 0x80E3 al marcador
+C 0x80E6 el objeto, donde el personaje
+C 0x80F0 3 de cada 4, de las clases 0-3...
+C 0x80F8 ...si no, 0-7
+C 0x80FD suelta
+C 0x8100 E24F = 1: ya
+C 0x8107 estado 1
+C 0x810A el arma especial
+L 0x810E tarea_tipo_6
+B 0x810E El objeto de tipo 6 (p00:52A8): estado DA98. Anda por el suelo (p01:79B2, ficha E1EF, casilla 1,
+B 0x810E juego 6) y a veces dispara (p02:81CA, sprites C264 y C2A4); se vuelve hacia Lupin. Con 4 golpes
+B 0x810E muere: objeto al azar y 200 puntos.
+C 0x8113 esperando
+C 0x8116 sus sprites
+C 0x811A su ficha
+C 0x811E desde el patron 20h
+C 0x8121 el choque de la casilla 1
+C 0x8127 6 sprites, de 6 en 6
+C 0x812C anda
+C 0x812F 1 de 4: dispara
+C 0x8137 se fue
+C 0x813E 4 golpes
+C 0x8146 objeto al azar
+C 0x814B 200 puntos
+C 0x814F casilla libre
+C 0x815C estado 1
+C 0x8164 fuera
+C 0x816C mira hacia Lupin
+C 0x8170 a la cola
+C 0x8178 casilla ocupada
+C 0x8185 3 cuadros
+C 0x8190 un sitio
+C 0x8196 mirando...
+C 0x81B3 sus sprites (p00:48FD)
+C 0x81C1 casilla viva
+C 0x81C5 estado 2
+L 0x81CA dispara_tipo_6
+C 0x81CA el primer disparo (casilla 2)
+C 0x81CE ya hay uno: el segundo (casilla 8)
+C 0x81D1 el dibujo de disparar
+C 0x81D9 casilla 2 viva
+C 0x81DC la direccion del disparo hacia Lupin (p02:82B3)
+C 0x81E6 patron 38h
+C 0x81EC en la mano (p02:82A5)
+L 0x81EF tarea_disparo_1
+C 0x81EF el choque
+C 0x81F2 toca a Lupin: se acaba
+C 0x81F6 5: se acaba
+C 0x81FD avanza (p02:82C8)
+C 0x8210 se sale: se acaba
+C 0x8213 a la cola
+C 0x821B el arma especial
+C 0x821F casilla libre
+C 0x8227 fuera
+L 0x822E dibujo_disparar
+C 0x822E dibujo 3 + direccion del juego 6
+L 0x823F segundo_disparo
+C 0x823F la casilla 8
+C 0x824F casilla viva
+C 0x8252 la direccion
+C 0x825C patron A0h
+L 0x8265 tarea_disparo_2
+C 0x8265 el choque
+C 0x828A a la cola
+C 0x8292 el arma especial
+C 0x8296 casilla libre
+C 0x829E fuera
+L 0x82A5 en_la_mano
+C 0x82A5 un sprite donde el que dispara
+L 0x82B3 apunta_disparo
+C 0x82B3 al azar 0-3: la inclinacion (0 nada)
+C 0x82BB segun hacia donde mira, +3
+L 0x82C8 avanza_disparo
+B 0x82C8 Avanza el disparo de HL (sprite de 4 bytes) un paso de su recta (C = el tipo de recta, 0-3,
+B 0x82C8 por la tabla de detras; B = el paso): las X e Y se suman o restan de uno en uno; vuelve con
+B 0x82C8 A = FFh si se sale de la pantalla.
+C 0x82C9 la Y
+C 0x82CE por debajo de E0h: se sale
+C 0x82D5 la X
+C 0x82D7 por la izquierda: se sale
+C 0x82DB por la derecha: se sale
+C 0x82E0 la recta, por la tabla de detras
+C 0x82ED fuera
+C 0x82F1 el paso/2
+C 0x82F3 desde 10: X 10 a la derecha
+C 0x82F8 desde 8: 7
+C 0x82FD por la tabla de detras
+C 0x8335 el paso/2
+C 0x8370 E201: el primero o el segundo disparo
+C 0x8376 el primero (C264)
+C 0x8383 el segundo (C2A4)
+C 0x838E el sprite de detras sigue al de delante
+C 0x839A el dibujo alterna (0/1)...
+C 0x83A3 ...cuadro 5 o 6 del juego 6
+L 0x83AF tarea_tipo_7
+B 0x83AF El objeto de tipo 7 (p00:52C5): estado DA99. Sale (casilla 5, C28C, juego 7 patrones D0h) en el
+B 0x83AF lado de la pantalla contrario a Lupin y corre por el suelo y las paredes (p02:88C2) dando saltitos
+B 0x83AF al azar; un golpe lo mata (100 puntos) y vuelve a salir de su sitio de E234.
+C 0x83B4 esperando
+C 0x83B7 el choque
+C 0x83BD E231: muerto
+C 0x83C4 E230: hacia donde
+C 0x83CC E19F: quieto
+C 0x83D3 su dibujo (E233 + 1)
+C 0x83E4 E230 = 0
+C 0x83E9 lo de delante (p02:88C2)
+C 0x83F0 suelo
+C 0x83F4 sin suelo: 4 a la izquierda
+C 0x83F8 da la vuelta
+C 0x840A E230 = 1
+C 0x8413 lo de delante
+C 0x8418 suelo
+C 0x841A 4 a la derecha
+C 0x841C E233: el paso
+C 0x8425 a veces un salto (Y)
+C 0x8435 mueve
+C 0x8438 su X
+C 0x843F por la izquierda...
+C 0x8446 ...o la derecha...
+C 0x844A ...da la vuelta
+C 0x844D su dibujo por la X (p01:7D47, tabla 49A1)
+C 0x845F a la cola
+L 0x8467 vuelta_tipo_7
+C 0x8467 E230 cambia de lado
+C 0x8471 esperando: casilla 5 libre
+C 0x8478 casilla viva
+C 0x847D su sitio (E22E)
+C 0x8490 dos sprites (patrones D0h)
+C 0x8493 juego 7, cuadro 1
+C 0x849E estado 2
+L 0x84AD tipo_7_muere
+C 0x84AD 100 puntos
+C 0x84B3 sin choque, casilla libre
+C 0x84C1 fuera
+C 0x84C9 estado 1
+C 0x84CC sale otra vez desde E234
+L 0x84D7 choque_tipo_7
+C 0x84D7 por el choque (tabla de detras)
+C 0x84E6 el arma especial
+C 0x84EA E231 = 1: muerto
+L 0x84F0 tarea_disparo_tipo_12
+B 0x84F0 El disparo del tipo 12 (DA9C): sale hacia Lupin (p02:8566) y avanza 10 por cuadro por el
+B 0x84F0 suelo (p02:88C2) hasta chocar, salir o tocar.
+C 0x84F0 DA9C: sin disparo
+C 0x84F7 1: sale
+C 0x84FA 3: a la izquierda
+C 0x8500 lo de delante
+C 0x850B 10 a la izquierda
+C 0x8511 lo de delante
+C 0x851C 10 a la derecha
+C 0x8525 mueve
+C 0x852B fuera de la pantalla: se acaba
+C 0x8536 por el choque (tabla de detras)
+C 0x8549 DA9C = 0
+C 0x854C casilla 2 libre
+C 0x8551 fuera
+C 0x8559 a la cola
+C 0x8561 el arma especial
+C 0x8566 sale: casilla 2 viva
+C 0x856B DAA2: desde el que lo lanza
+C 0x857A Lupin a un lado...
+C 0x8580 ...a la izquierda: DA9C = 3
+C 0x8586 ...a la derecha: DA9C = 2
+C 0x858D juego 8, cuadro (C)
+C 0x8597 donde el que lo lanza (C24C o C27C)
+C 0x85A3 Y + 8
+C 0x85B4 patrones 38h y 3Ch
+C 0x85C4 el segundo sprite oculto
+L 0x85CB tarea_bala
+B 0x85CB La bala de Lupin (p01:752F): sale de la mano hacia donde mira y avanza hasta chocar con
+B 0x85CB algo del mapa, con un enemigo o salirse (E1B7 = hay bala).
+C 0x85CB E1B8 = hacia donde
+C 0x85D1 a la altura de la mano
+C 0x85DF patron 14h
+C 0x85EB juego 4, cuadro 14h + direccion
+C 0x85F4 DA9F = 1
+C 0x85F9 E1B7 = 1: hay bala
+C 0x85FD E1B9 = 1
+L 0x8600 avanza_bala
+C 0x8600 la X de la bala
+C 0x8609 por la derecha: se acaba
+C 0x860F por la izquierda: se acaba
+C 0x8613 16 por cuadro hacia donde va
+C 0x8620 mueve
+C 0x8624 se sale
+C 0x8626 en las fases 2 y 6 atraviesa las paredes
+C 0x8638 el mapa: algo duro
+C 0x863E E1B9 = 0: ha dado a alguien (p00:4897)
+C 0x8645 a la cola
+C 0x864D se acaba: fuera...
+C 0x8653 ...E1B7 = 0, DA9F = 0
+L 0x865A tarea_tipo_8
+B 0x865A Los objetos de tipos 8 y 10 (p00:52EE): estado DA9B, casilla 1, juego 8 (patrones 20h).
+B 0x865A Sale de un sitio de E20B, anda hacia Lupin, salta (tabla 8972) y, en la fase 7, dispara (el
+B 0x865A disparo de p02:84F0) cuando esta a la altura de Lupin. Con E395 (el grande, tipo 10) aguanta mas:
+B 0x865A cuenta golpes en E209 hasta 8. Muerto: objeto al azar y 300 puntos.
+C 0x865A E19F: quieto
+C 0x8661 fase 7...
+C 0x8668 ...sin E1CD
+C 0x866D DA9B: el enemigo esta
+C 0x8673 sin disparo en marcha
+C 0x867A a la altura de Lupin (filas de 8)...
+C 0x8689 ...dispara
+C 0x8696 por el estado (tabla de detras)
+C 0x86A8 muerto: objeto al azar...
+C 0x86AF ...300 puntos
+C 0x86B4 fuera sus 4 sprites
+C 0x86BD sin choque, casilla libre
+C 0x86C6 E395: el grande, no vuelve
+C 0x86CE estado 1
+C 0x86D2 a la cola
+C 0x86DC E395 = 2
+C 0x86E0 E20F: 18 cuadros
+C 0x86EF casilla ocupada
+C 0x86FC un sitio
+C 0x86FF Lupin a un lado...
+C 0x870E E203 = hacia donde
+C 0x871F sus sprites (p00:48DB)
+C 0x8724 estado 2
+C 0x8729 casilla viva
+C 0x8730 E207 = 5 (el salto)
+C 0x873C E207 = 0 el grande
+C 0x8741 cada 2 cuadros (o cada uno el grande)
+C 0x8757 un paso del salto (p02:88CB)
+C 0x875D el grande sigue
+C 0x8769 lo de delante
+C 0x8771 nada: se para
+C 0x8774 arriba del todo
+C 0x877C al suelo (p02:8943)
+C 0x877F estado 3
+C 0x8787 cada 2 cuadros (cada 1 el grande)
+C 0x87A0 hacia Lupin
+C 0x87B2 por el choque (tabla de detras)
+C 0x87C4 a menos de 6 de Lupin en X: salta (p02:885A)
+C 0x87D9 lo de delante
+C 0x87E2 pared: da la vuelta
+C 0x87ED lo de delante abajo
+C 0x87F1 sin suelo: da la vuelta
+C 0x87F3 el paso de andar (0-3)...
+C 0x87FF ...su dibujo de la tabla 896E
+C 0x8810 a la VRAM
+C 0x8816 anda 6
+C 0x8820 mueve
+C 0x8824 dentro
+C 0x8827 se fue: estado 0
+C 0x882C el grande: muerto
+L 0x8837 tipo_8_herido_4
+C 0x8837 4 golpes mas
+L 0x883E tipo_8_herido_8
+C 0x883E 8 mas
+L 0x8845 tipo_8_bomba
+C 0x8845 8: muerto
+C 0x884A 8 golpes
+C 0x884F estado 5
+C 0x8857 el arma especial
+L 0x885A tipo_8_salta
+C 0x885D da la vuelta
+C 0x8863 E207 = 0: empieza el salto
+C 0x8868 estado 4
+C 0x886E un paso del salto
+C 0x8874 arriba del todo: no
+C 0x8881 lo de delante
+C 0x8889 nada
+C 0x8894 al azar, estado 2 o 3
+C 0x889E al suelo
+C 0x88B0 por el choque (tabla de detras)
+L 0x88C2 mira_suelo
+C 0x88C2 lo que hay en el mapa (p00:4623) y A = 1 si es 3 o mas (pared o suelo)
+L 0x88CB paso_de_salto
+C 0x88CB E207: el paso (hasta 9)
+C 0x88DA su Y de la tabla 8972
+C 0x88DF el grande, siempre igual
+C 0x88E5 fase 7, habitacion 0...
+C 0x88F2 ...o 1 de 4: salta mas lejos
+C 0x88FB 4 en X
+C 0x8903 8 en X
+C 0x8913 sin avanzar
+C 0x8919 la Y: bit 6 de la tabla = hacia arriba
+C 0x8923 desde el paso 7, si hay pared, sin X
+C 0x893F mueve
+L 0x8943 al_suelo
+C 0x8943 la Y redondeada a la fila de losetas (como p01:7266)
+C 0x896A sus sprites ahi
+L 0x897B tarea_tipo_9
+B 0x897B El objeto de tipo 9 (p00:530B): estado DA9D, casilla 3 (C270), juego 9.
+C 0x897E en marcha...
+C 0x8982 ...con E19F, quieto
+C 0x898C por el estado (tabla de detras)
+C 0x899B muerto: objeto al azar...
+C 0x89A4 200 puntos
+C 0x89AA fuera sus 4 sprites
+C 0x89B0 casilla libre
+C 0x89BE estado 1
+C 0x89C2 a la cola
+C 0x89CA E211: 18 cuadros
+C 0x89D5 casilla 3 ocupada
+C 0x89E2 un sitio de E219
+C 0x89E5 Lupin a un lado...
+C 0x89F4 E211 = hacia donde
+C 0x8A05 sus sprites (juego 9)
+C 0x8A0A estado 2
+C 0x8A0F casilla viva
+C 0x8A12 el sonido 1Bh
+C 0x8A18 E215 = E21D = 0
+L 0x8A21 tipo_9_sale
+C 0x8A21 sube por la tabla de E4B4 (15 pasos de E215)
+C 0x8A3B luego mira hacia Lupin...
+C 0x8A4D ...y al estado 3
+C 0x8A59 por el choque (tabla de detras)
+C 0x8A6B E21D: 10 pasos
+C 0x8A77 el paso de andar (0-3)...
+C 0x8A83 ...su dibujo de E4B0
+C 0x8A97 a la VRAM
+C 0x8A9A anda 10
+C 0x8AA7 mueve
+C 0x8AB5 mueve
+C 0x8ABE por el choque
+C 0x8ACD el arma especial
+L 0x8AD6 tipo_9_herido_2
+C 0x8AD6 2 golpes mas
+L 0x8ADD tipo_9_herido_4
+C 0x8ADD 4 mas
+C 0x8AE5 3 golpes: estado 5 (muerto)
+C 0x8AF8 estado 4
+L 0x8B00 tipo_9_cae
+C 0x8B00 cae por la tabla de E4C4 (16 pasos)
+C 0x8B1B por debajo de C8h: se acaba
+L 0x8B26 tarea_tipo_11
+B 0x8B26 El objeto de tipo 11 (p00:5328): estado DAA1. Algo cae del techo (juego 4 cuadros 0Ah/0Bh,
+B 0x8B26 C28C) en una X al azar con la Y de la tabla 49A5; al llegar abajo (paso 6) sale el grande (el tipo 10,
+B 0x8B26 E395 = 1) en una X al azar. Cada 20 segundos (E396) vuelve a caer otro.
+C 0x8B29 por el estado
+C 0x8B34 1 de 8
+C 0x8B3D X al azar (A0h + 0-63)
+C 0x8B5B dos sprites (patrones A0h)
+C 0x8B66 a la VRAM
+C 0x8B6B estado 2
+C 0x8B6F E393 = 0: el paso
+C 0x8B75 14 pasos
+C 0x8B7E en el 6...
+C 0x8B8A ...el otro dibujo
+C 0x8B91 la Y de la tabla 49A5
+C 0x8B99 baja (C) y a la izquierda 12 (B = 8Ch)
+C 0x8BA0 mueve
+C 0x8BA6 paso 6: sale el grande
+C 0x8BAF estado 3
+C 0x8BB4 E395 = 1, DA9B = 1, E396 = 0
+C 0x8BBF en (F0h, 40h-5Fh al azar)
+C 0x8BD1 su tarea (p02:865A)
+C 0x8BD8 E395 = 2 (el grande en marcha)...
+C 0x8BDF ...a los 20 segundos...
+C 0x8BEA ...otro (estado 1)
+C 0x8BF7 a la cola
+L 0x8BFF tarea_tipo_12
+B 0x8BFF El objeto de tipo 12 (p00:533A): el jefe de la fase 7 (juego 11, 30 patrones). Tres grupos de
+B 0x8BFF cuatro sprites (C26C, C27C, C28C; casillas 3-6) en (C8h, 8Ch)... Estado DAA2: entra, anda hacia
+B 0x8BFF Lupin, a veces se para, dispara (el disparo de p02:84F0 sale de C27C); aguanta 36 golpes (E22D)
+B 0x8BFF por las casillas 4 y 5.
+C 0x8C02 por el estado (tabla de detras)
+C 0x8C13 una espera
+C 0x8C1F con E1A1 o E1CD, no esta
+C 0x8C2D las tres columnas de sprites: patrones 40h...
+C 0x8C3E ...50h...
+C 0x8C4F ...60h
+C 0x8C60 sus dibujos: juego 11, cuadro 0
+C 0x8C6C E22B = 0
+C 0x8C71 casillas 3-6 vivas
+C 0x8C7D E22A = 0
+C 0x8C82 estado 2
+C 0x8C88 cada 8 cuadros
+C 0x8C95 Lupin en la parte de arriba (Y negativa no)...
+C 0x8C9C ...estado 4
+C 0x8CA4 hacia Lupin (columnas de 32)
+C 0x8CBA se vuelve (p02:8E4F)
+C 0x8CC0 su dibujo
+C 0x8CCE E22D: golpes; con menos de 10...
+C 0x8CD5 ...y X < 70h, estado 4
+C 0x8CDF anda 4 hacia donde mira
+C 0x8CE8 mueve los 12 (p02:8E46)
+C 0x8CEB los choques de las casillas 4 y 5
+C 0x8CFA el arma especial
+C 0x8CFF un golpe mas, hasta 36
+C 0x8D0E X < 28h: estado 5
+C 0x8D1D X >= C8h: se vuelve
+C 0x8D2E el paso (0/1)
+C 0x8D47 1 de 4: estado 3
+C 0x8D58 los choques
+C 0x8D70 hasta 35
+C 0x8D7C el dibujo de disparar (+2)
+C 0x8D8C sin disparo en marcha...
+C 0x8D94 ...dispara (p02:84F0)
+C 0x8DA1 estado 2
+C 0x8DA7 cada 4 cuadros
+C 0x8DB4 X >= C8h: estado 1
+C 0x8DC4 anda 4 a la derecha
+C 0x8DCA E22A: pasos
+C 0x8DDD estado 6: muere
+C 0x8DE9 12 pasos de parpadeo
+C 0x8DFA a la vez si, a la vez no...
+C 0x8E03 ...cambia de lado
+C 0x8E14 baja 4
+C 0x8E24 fuera los 12 sprites
+C 0x8E2C p02:917B
+C 0x8E2F 5000 puntos
+C 0x8E34 E1CD = 1: el jefe esta muerto
+C 0x8E3A estado 1
+C 0x8E3E a la cola
+L 0x8E46 mueve_jefe
+C 0x8E46 los 12 sprites
+L 0x8E4F gira_jefe
+C 0x8E4F si cambia de lado (A con el bit 7)...
+L 0x8E56 cambia_lado_jefe
+C 0x8E56 E22B = el lado
+C 0x8E59 cambia los patrones de las columnas 1 y 3 (espejo)
+L 0x8E86 tarea_tipo_0
+B 0x8E86 El objeto de tipo 0 (p00:520E): una espera en cada cuadro, mas larga cuanto mayor es E1A2 (la D
+B 0x8E86 de la lista): hace que la habitacion vaya mas despacio.
+C 0x8E86 por E1A2 (tabla de detras)
+C 0x8E98 1
+C 0x8E9C 2
+C 0x8EA0 4
+C 0x8EA4 6
+C 0x8EA8 8
+C 0x8EAA A veces 7*120 vueltas
+C 0x8EB7 a la cola
+L 0x8EBF tarea_tipo_17
+B 0x8EBF El objeto de tipo 17 (p00:539B): estado DAA7. Una columna de 5 pares de sprites (patrones C0h/C4h,
+B 0x8EBF juego 17) en uno de los sitios de la lista E252, que sube 16 cada vez y vuelve abajo; si toca a
+B 0x8EBF Lupin (casillas 3-5), E1C5 = 1 (la caida de p01:6DB2). Cambia de sitio una vez de cada 128.
+C 0x8EC2 por el estado
+C 0x8ECC E252 = 0, E263 = 0
+C 0x8ED2 casillas 3-5 libres
+C 0x8ED6 el sitio siguiente de la lista, en vuelta
+C 0x8EED casilla ocupada
+C 0x8EF5 su posicion en la lista E252
+C 0x8F01 E259 = la base
+C 0x8F05 los 5 pares, de 27 en 27 lineas...
+C 0x8F22 ...volviendo a la base si pasan de D8h
+C 0x8F3E sus dibujos: juego 17, cuadros 11h, 13h, 15h, 17h y 19h
+C 0x8F5C patrones C0h y C4h
+C 0x8F6E estado 2
+C 0x8F75 casillas vivas
+C 0x8F7A sube 16 cada par...
+C 0x8F92 ...y al pasar de 60h (con el bit 7) vuelve a la base
+C 0x8FB0 los choques de las casillas 3-5
+C 0x8FBF toca a Lupin...
+C 0x8FC1 ...E1C6 = el sitio, E1B4 = 0, E1C5 = 1: se lo lleva
+C 0x8FCF fuera los sprites de C23C
+C 0x8FD9 1 de 128: otro sitio
+C 0x8FEC a la cola
+L 0x8FF4 casillas_3_5
+C 0x8FF4 casillas 3, 4 y 5 = A
+L 0x8FFE dibujo_tipo_17
+C 0x8FFE juego 17, cuadro E, desde el patron D
+L 0x9007 tarea_tipo_25
+B 0x9007 El objeto de tipo 25 (p00:547C): en ciertas habitaciones (tabla de detras), si Lupin pasa por su
+B 0x9007 sitio, marca un bit de E3DF (uno por habitacion); con los cinco (1Fh), E1C9 = E1D6 = 1. Ademas pinta
+B 0x9007 en la VRAM una marca de 2x2 losetas y suena 21h.
+C 0x900A por la habitacion (tabla de detras)
+C 0x9015 el sitio (B09Ch)
+C 0x901A segun hacia donde mire Lupin
+C 0x9021 (289Ch)
+C 0x9026 (709Ch)
+C 0x9029 E1D8 = el sitio
+C 0x9032 Lupin en el sitio? (p02:911A)
+C 0x9036 no
+C 0x9039 E3DF: las marcas
+C 0x9040 por la habitacion
+C 0x904B bit 0
+C 0x9056 bit 1
+C 0x905A bit 2
+C 0x905E bit 3
+C 0x9062 bit 4
+C 0x9068 los cinco...
+C 0x906C ...E1C9 = E1D6 = 1
+C 0x9076 el banco 7
+C 0x9079 sus losetas
+C 0x907F por la habitacion
+C 0x90A0 el sonido 21h
+C 0x90A9 losetas 30h, 6Ah, 6Bh y 6Ch en 2x2
+C 0x90AD a la cola
+L 0x90B5 tarea_tipo_26
+C 0x90B5 los objetos de E269 (p00:548A): el de la habitacion
+B 0x90B5 El objeto de tipo 26 (p00:548A): cajas o puntos de la lista E269 de la habitacion; si Lupin toca
+B 0x90B5 uno que aun vale 0 (su marca en E289+8*hab), suelta un objeto (clase 9 o 10, al azar), lo marca y
+B 0x90B5 da 50 puntos.
+C 0x90C5 ya cogido
+C 0x90D2 su posicion
+C 0x90D9 Lupin lo toca? (p02:9106)
+C 0x90E4 clase 9 o 10
+C 0x90EE suelta
+C 0x90F5 marcado
+C 0x90F8 50 puntos
+C 0x90FB el siguiente
+C 0x90FE a la cola
+L 0x9106 toca_lupin_E267
+C 0x9109 el sprite de Lupin (C240) y la posicion E267 (p02:911A); si toca, tapa el sitio
+L 0x911A dentro_de
+C 0x911A DE dentro del cuadrado de HL (Y: +0Ch / +10h)
+C 0x912D y en X
+C 0x913E A = 1: dentro
+L 0x9143 tarea_tipo_18
+B 0x9143 El objeto de tipo 18 (p00:53C2): uno de los dos objetos de la fase. Al tocarlo, su dibujo en el
+B 0x9143 marcador (losetas 3Bh-3Eh en 0868h), el bit 0 de E1CD y el sonido 10h.
+C 0x9152 en el marcador
+C 0x9155 E1CD bit 0
+C 0x915D el sonido 10h
+C 0x9164 a la cola
+L 0x916C tarea_tipo_19
+B 0x916C El objeto de tipo 19 (p00:53E3): el otro objeto de la fase; losetas 3Fh-42h en 0870h, bit 1 de
+B 0x916C E1CD y el sonido 10h.
+C 0x917B en el marcador
+C 0x917E E1CD bit 1
+C 0x9186 el sonido 10h
+L 0x9195 marca_objeto_2
+C 0x9198 losetas 3Fh, 40h, 41h, 42h en 0870h
+L 0x91A5 marca_objeto_1
+C 0x91A8 losetas 3Bh, 3Ch, 3Dh, 3Eh en 0868h
+L 0x91B9 tarea_tipo_20
+C 0x91B9 al tocarlo: un objeto de la clase 0 y marcado en E39C+hab
+L 0x91DE tarea_tipo_22
+C 0x91DE al tocarlo: clase 1, marcado en E3A8+hab
+L 0x9204 tarea_tipo_15
+C 0x9204 al tocarlo: clase 2, marcado en E3B4+hab
+L 0x922A tarea_tipo_24
+C 0x922A al tocarlo: clase 8, marcado en E3C0+hab
+C 0x9245 la marca de la habitacion = 1...
+C 0x924F ...y 50 puntos
+L 0x925E tarea_tipo_27
+B 0x925E El objeto de tipo 27 (p00:54C7): la salida de la fase. Con los dos objetos (E1CD = 3) y Lupin en el
+B 0x925E rectangulo de la fase (tabla A008 del banco 15, 8 bytes por fase): el sonido 20h, la puerta en la
+B 0x925E VRAM (losetas 2Ah-2Dh) y E1A1 = 1; despues (E1A1 = 3), en el rectangulo de A00A: el sonido 1Ah y
+B 0x925E DAB0 = 1, la fase acabada. En la fase 7, E1D0 = 1.
+C 0x9261 por E1A1 (tabla de detras)
+C 0x926C los dos objetos
+C 0x9274 el banco 15
+C 0x9279 el rectangulo de la fase (A008)
+C 0x9280 fuera
+C 0x9285 E3DA = donde
+C 0x9288 el sonido 20h
+C 0x9290 tapa los dos objetos del marcador
+C 0x929C E1A1 = 1...
+C 0x92A2 ...E1CD = 1
+C 0x92A6 p02:935A a la cola
+L 0x92B0 abre_salida
+C 0x92B0 la puerta: 4 filas de 3 losetas desde E3DA (hacia arriba)
+C 0x92CD E1A1 = 3
+C 0x92D5 fase 7: E1D0
+L 0x92DB busca_salida
+C 0x92E7 el rectangulo de salida (A00A)
+C 0x92F0 fuera
+C 0x92F5 E1D0 = 1
+C 0x92FB a la cola
+L 0x9303 fase_acabada
+C 0x9303 el sonido 1Ah
+C 0x930A DAB0 = 1
+L 0x9319 tapa_marca
+C 0x9319 losetas 2Ah-2Dh en 2x2
+L 0x9323 en_rectangulo
+B 0x9323 Si Lupin esta en el rectangulo de la ficha de la fase (DE + 8*(fase-1)): X entre los bytes 0 y 1,
+B 0x9323 Y entre 2 y 3; vuelve con HL = los bytes 4-5 (alto primero) y A = 0, o A = FFh.
+C 0x9326 la X de Lupin
+C 0x932B menos: no
+C 0x9331 mas: no
+C 0x9335 la Y
+C 0x9344 HL = lo de detras
+L 0x934E ficha_de_fase
+C 0x934E DE + 8*(fase-1)
+L 0x935A tarea_salida_abierta
+C 0x935A el banco 15
+C 0x9363 los bytes 6-7 de la ficha: donde
+C 0x9375 un sprite ahi (patron F0h)
+C 0x937D juego 17, cuadro 0Ch
+C 0x9384 E3DC = 0
+C 0x9387 C193 = 0
+C 0x9390 2 segundos
+C 0x9398 oculto y E1A1 = 2
+C 0x93A3 parpadea: 1 de cada 4 visible
+C 0x93BF a la cola
+L 0x93C7 tarea_tipo_16
+C 0x93C7 por el estado DAA6
+C 0x93D5 un sprite en C294
+C 0x93DB E3D1 = 4
+C 0x93E2 patron F8h
+C 0x93E7 Y 93h
+C 0x93EF segun la habitacion (5...)
+C 0x940F juego 17, cuadro 2
+C 0x9414 estado 2
+C 0x941A cada 2 cuadros
+C 0x942A a veces cambia la velocidad (E3D1)
+C 0x9439 se mueve E3D1 en X
+C 0x946D estado 3
+C 0x9478 fuera
+C 0x9484 10 cuadros
+C 0x948E estado 1
+C 0x9492 a la cola
+L 0x949A tarea_tipo_21
+B 0x949A El objeto de tipo 21 (p00:5420): estado DAA7, casilla 3, dos sprites (juego 17, patrones 90h/94h)
+B 0x949A en E3CC que andan por el suelo, caen al acabarse y vuelven a su sitio a los 10 cuadros.
+C 0x949D por el estado
+C 0x94AA fuera
+C 0x94B3 casilla libre
+C 0x94B7 en su sitio
+C 0x94C3 patrones 90h y 94h
+C 0x94D5 juego 17, cuadro 1
+C 0x94DA estado 2
+C 0x94DF casilla viva
+C 0x94E5 cada 2 cuadros
+C 0x94FB lo de debajo
+C 0x9502 nada: estado 3 (cae)
+C 0x950A borde: estado 4
+C 0x9511 anda E3D1
+C 0x951E mueve
+C 0x952D cae: lo de debajo
+C 0x9539 suelo: estado 2
+C 0x9541 baja 8
+C 0x954F abajo del todo: estado 4
+C 0x955B fuera
+C 0x956A 10 cuadros: estado 1
+C 0x9578 el choque
+C 0x957D el arma especial
+C 0x9581 a la cola
+L 0x9589 tarea_tipo_14
+B 0x9589 El objeto de tipo 14 (p00:535E): las trampas del techo. Cuando Lupin pasa por ciertas columnas (de 16
+B 0x9589 en 16: 20h, 80h, D0h, 30h, 70h, B0h segun la habitacion), una vez cada una (E391), cae algo desde
+B 0x9589 arriba (casilla 5, juego 17 patrones C0h), abre el techo (losetas) y al llegar abajo se parte en dos
+B 0x9589 trozos (sonido 25h) que salen a los lados; tocarlos hiere.
+C 0x958A a la cola
+C 0x9591 estado 2: cae
+C 0x9599 estado 3: los trozos
+C 0x959E 1 de 4 cuadros
+C 0x95A6 por la habitacion (tabla de detras)
+C 0x95B8 una de las tres columnas al azar
+C 0x95C9 Lupin en la columna 20h?
+C 0x95CE ya cayo: no
+C 0x95D9 el techo en 1A10h
+C 0x95DF sale en (34h, 20h)
+C 0x95E5 Lupin en la columna 80h?
+C 0x95F5 1A3Ch
+C 0x95FB (34h, 78h)
+C 0x9601 la D0h?
+C 0x9611 1A68h
+C 0x9617 (34h, D0h)
+C 0x962E la 20h?
+C 0x963E 1A18h
+C 0x9644 (34h, 30h)
+C 0x964A la 30h?
+C 0x965A 1A38h
+C 0x9660 (34h, 70h)
+C 0x9666 la B0h?
+C 0x9676 1A54h
+C 0x967C (34h, A8h)
+C 0x968D casilla 5 viva
+C 0x9694 estado 2
+C 0x9699 un sprite (11h) en BC, patron C0h
+C 0x96A6 juego 17, cuadro 5
+C 0x96B0 el choque
+C 0x96B5 hiere
+C 0x96B8 abajo (A4h)...
+C 0x96BF ...si no, baja 18
+C 0x96CD E392 = 0
+C 0x96D0 estado 3
+C 0x96D5 el sonido 25h
+L 0x96DB techo_abierto_1
+C 0x96DB las losetas del banco 7: 04, 04, 05, 05 en 2x2
+L 0x96EF techo_abierto_2
+C 0x96EF 36h, 37h, 34h, 31h en 2x2
+C 0x9707 E392: los pasos de los trozos (tabla de detras)
+C 0x971D juego 17, cuadro 6: dos trozos
+C 0x973D se acabo: fuera
+C 0x9746 casilla libre
+C 0x974B estado 1
+C 0x974F el paso siguiente
+C 0x9756 tocan a Lupin? (p02:9796)
+L 0x9763 trozos_suben
+C 0x9763 los dos 6 hacia arriba
+L 0x9774 trozos_bajan
+C 0x9774 los dos 6 hacia abajo
+L 0x9785 trozos_se_separan
+C 0x9785 uno 6 a la derecha y el otro 6 a la izquierda
+L 0x9796 toca_trozo
+C 0x9797 a menos de 12 de Lupin en Y...
+C 0x97AF ...y en X: hiere (p02:98CF)
+L 0x97C9 lupin_en_columna_20
+L 0x97CD lupin_en_columna_80
+L 0x97D1 lupin_en_columna_D0
+L 0x97D5 lupin_en_columna_30
+L 0x97D9 lupin_en_columna_B0
+C 0x97DB A = 0 si la X de Lupin (de 16 en 16) es B
+L 0x97E8 tarea_tipo_23
+B 0x97E8 El objeto de tipo 23 (p00:5452): estado DAA5, casilla 4 (C284): algo que aparece a ratos en
+B 0x97E8 (79h, A6h) o (86h, A5h) con dos dibujos (juego 17 cuadros 3 y 4) y hiere al tocarlo.
+C 0x97EC a la cola
+C 0x97F0 por el estado
+C 0x97FC 1 de 32
+C 0x9806 casilla viva
+C 0x980B estado 3
+C 0x980E un sprite en (79h, A6h), patron C0h
+C 0x981E juego 17, cuadro 3
+C 0x9828 el choque
+C 0x982D hiere
+C 0x9831 1 de 16
+C 0x983F estado 2
+C 0x9842 en (86h, A5h)
+C 0x9852 juego 17, cuadro 4
+L 0x985C tarea_tipo_13
+B 0x985C El objeto de tipo 13 (p00:5351): un personaje (juego 5, cuadro 0Ch, patrones 20h) en E38D, casilla 1.
+B 0x985C Si Lupin lo toca sin los dos objetos de la fase (y sin la salida abierta), se los da (E1CD = 3);
+B 0x985C con la fase 7 acabada (E1D0), acaba la fase (DAB0). Si se le hiere (choque 2 o mas), GAME OVER en
+B 0x985C el acto (DAAF y DAAE).
+C 0x9860 dos sprites en E38D
+C 0x9873 su dibujo
+C 0x9880 casilla 1 viva
+L 0x9883 tarea_tipo_13_2
+C 0x9883 el choque
+C 0x9888 herido: GAME OVER
+C 0x988A ya con los dos objetos
+C 0x9891 sin tocar: nada
+C 0x989B la salida abierta: nada
+C 0x98A1 los dos objetos al marcador...
+C 0x98A6 ...E1CD = 3
+C 0x98B2 E1D0 (la fase 7)...
+C 0x98BA ...DAB0 = 1: acabada
+C 0x98BE a la cola
+C 0x98C6 DAAF = DAAE = 1: GAME OVER
+L 0x98CF hiere_lupin_fuerte
+C 0x98CF E3DE = 0: hasta 5 puntos
+L 0x98D2 hiere_lupin
+B 0x98D2 Lupin herido: si no esta parpadeando ni herido hace poco (E1CC), el sonido 18h, E1CC = 1 (su
+B 0x98D2 reloj C197), el dibujo de herido (1Bh) si no esta en la escalera, y le quita LIFE: nada con la
+B 0x98D2 contrasena YPJPMPPMR (E1A6, invencible); si no 1 punto, y si no tiene el objeto de E1CF otro mas, y
+B 0x98D2 entrando por p02:98CF otros 3.
+C 0x98D4 E3DE = 1: como mucho 2 puntos
+C 0x98D7 ya herido: nada
+C 0x98DC parpadeando: nada
+C 0x98E1 el sonido 18h
+C 0x98E6 E1CC = 1
+C 0x98EB en la escalera, sin dibujo
+C 0x98F6 dibujo 1Bh + direccion
+C 0x9906 el arma fuera
+C 0x990E y deja de atacar
+C 0x9916 E1A6: invencible
+C 0x991C un punto
+C 0x9921 E1CF: solo uno
+C 0x9927 otro
+C 0x992C E3DE: solo dos
+C 0x9932 tres mas
+C 0x9942 C197 = 0
+L 0x9946 destello_bomba
+B 0x9946 La bomba (DA9A): la paleta del color 0 parpadea, verde y gris, cada 4 cuadros, 16 veces.
+C 0x994B cada 4 cuadros
+C 0x9956 E397: cuenta 16
+C 0x9961 impar: verde (00h, 7)...
+C 0x996C ...E399 = 1
+C 0x9972 par: 77h, 7
+C 0x997F se acabo: E399 = 0, DA9A = 0
+L 0x9987 pinta_2x2
+C 0x9987 B y C arriba, D y E debajo, en HL
+L 0x999C tarea_tipo_12_b
+B 0x999C La segunda tarea del tipo 12 (DA95): dos sprites (patrones 90h/94h, juego 17 cuadro 0Bh) en
+B 0x999C (D2h, 00h) que se mueven 8 a la izquierda con la Y de la tabla 9B22.
+C 0x999D a la cola
+C 0x99A4 por el estado
+C 0x99B2 E3D0 = 0
+C 0x99B5 en (D2h, 0)
+C 0x99C0 patrones 90h y 94h
+C 0x99D2 a la VRAM
+C 0x99D7 estado 2
+C 0x99DB la tabla
+C 0x99E2 0-7
+C 0x99EF 8 a la izquierda
+C 0x99F7 mueve
+C 0x99FD estado 1
+L 0x9A01 tecla_contrasena
+B 0x9A01 Lee una tecla para la contrasena: RETURN (fila 7 bit 7) acaba, BS (bit 5) borra la ultima; si no,
+B 0x9A01 recorre las filas 2-5 de la matriz contando desde 3Bh (asi A = 41h, ASCII) y la letra nueva (no
+B 0x9A01 la misma que antes) se apunta en DEFA y se pinta con la fuente de la BIOS.
+C 0x9A0B donde va la letra
+C 0x9A11 fila 7
+C 0x9A18 RETURN: se acaba
+C 0x9A1B BS
+C 0x9A1F aun pulsada: nada
+C 0x9A25 nada escrito
+C 0x9A2C una letra menos...
+C 0x9A38 ...a 0
+C 0x9A39 la flecha atras
+C 0x9A47 DF1A = 1: BS pulsada
+C 0x9A4F filas 2-5 desde la tecla 3Bh
+C 0x9A54 la tecla siguiente (p02:9A9C)
+C 0x9A5C menos de A: no
+C 0x9A66 la misma de antes: no
+C 0x9A6C se pinta (p02:9AAF)
+C 0x9A73 en DEFA+n
+C 0x9A7F 10: se acaba
+C 0x9A89 la fila siguiente
+C 0x9A91 ninguna: DF24 = 0
+C 0x9A98 DEF5 = 0: RETURN
+L 0x9A9C tecla_siguiente
+C 0x9A9C cada bit de la fila (B = el codigo)
+L 0x9AAF pinta_letra
+C 0x9AB7 la letra *8...
+C 0x9ABF ...en la fuente de la BIOS (CGPNT, F920)
+C 0x9AC5 sus 8 lineas a DF1B (RDSLT del slot de la BIOS, F91F)
+C 0x9AD9 en la VRAM de la flecha
+C 0x9AE7 cada punto a color 15 (F0h o 0Fh)
+C 0x9B01 la linea de abajo
+C 0x9B07 la flecha 4 bytes a la derecha
+L 0x9B1A desplaza_e
+C 0x9B1C DE * 2^C
+L 0x9B2A espera_espacio
+C 0x9B2E espera un boton...
+C 0x9B34 ...que sea espacio
+L 0x9B3F espera_50_segundos
+L 0x9B43 espera_8_segundos
+L 0x9B47 espera_4_segundos
+L 0x9B49 espera_segundos
+B 0x9B49 Espera B segundos (C193) o espacio; vuelve con A = FFh al acabar el tiempo o por p00:4993 con 0.
+C 0x9B4A C193 = 0
+C 0x9B51 los segundos
+C 0x9B57 un boton
+C 0x9B5D espacio
+C 0x9B61 espacio: A = 0
+C 0x9B64 tiempo: FFh
+L 0x9B68 directorio_musica
+C 0x9B68 las 4 palabras de HL (B000 del banco 15) a F200
+L 0x9B71 calla
+C 0x9B72 sin canales en marcha
+C 0x9B7B F20E = FFh
+C 0x9B80 las 8 voces a 0 y GICINI
+L 0x9B87 arranca_cancion
+B 0x9B87 Arranca la cancion o efecto A (0-37): su lista de fichas (canal, puntero) de la tabla (F200). El canal
+B 0x9B87 va a una de las 8 voces (p02:9F27: 80h-82h musica en las voces 1, 3 y 5; 0-3 efectos en las
+B 0x9B87 0, 2, 4 y 6); cada voz son 22h bytes desde F20F. Las voces que entran se apagan en F20B mientras se
+B 0x9B87 preparan y luego se encienden juntas.
+C 0x9B8F A*2...
+C 0x9B94 ...en la tabla de canciones (F200)
+C 0x9B9A HL = IX = la lista de la cancion
+C 0x9BA3 C = las voces que usa, B = cuantas
+C 0x9BA8 el canal
+C 0x9BAA con los bits 2-3: fin de la lista
+C 0x9BAF su voz...
+C 0x9BB3 ...y su bit (tabla 9EE0)
+C 0x9BBE la ficha siguiente (3 bytes)
+C 0x9BC8 esas voces fuera de F20B mientras tanto
+C 0x9BD2 cada ficha: la voz...
+C 0x9BD8 ...IY = F20F + 22h*voz
+C 0x9BE7 la voz a 0 (p02:9F11)
+C 0x9BEA su puntero (+8/+9)
+C 0x9BF6 +0 = FFh: en marcha
+C 0x9C03 y todas a la vez en F20B
+L 0x9C13 paso_musica
+B 0x9C13 Un cuadro del motor (lo llama la interrupcion con el banco 15 puesto): para cada una de las 8
+B 0x9C13 voces encendidas (F20B) lee sus bytes cuando la nota anterior acaba (+1 = 0), aplica las
+B 0x9C13 envolventes de volumen (+5) y de tono (+4) o el portamento (+13), y escribe el canal del PSG si no lo ha
+B 0x9C13 escrito ya otra voz este cuadro (F20E): los efectos (voces pares) van antes y tapan a la musica.
+C 0x9C13 F20C: en pausa (p02:9D40)
+C 0x9C1A F20B: ninguna voz
+C 0x9C21 la voz 0
+C 0x9C25 E = su bit, D = su numero
+C 0x9C29 apagada
+C 0x9C30 +0: sin nada
+C 0x9C37 +1: la nota sigue sonando
+C 0x9C3D +8/+9: el siguiente byte
+C 0x9C44 sus 3 bits altos (x2)...
+C 0x9C4A ...en la tabla 9D59
+C 0x9C51 A = el byte
+C 0x9C52 nota, duracion u orden
+C 0x9C54 +13: portamento
+C 0x9C5A el portamento (p02:9F42)
+C 0x9C5F +5: envolvente de volumen
+C 0x9C66 +4: envolvente de tono
+C 0x9C6D B = el canal del PSG (voz/2)
+C 0x9C70 ya escrito este cuadro: no
+C 0x9C7B +14: el canal ocupado por otra
+C 0x9C86 +0E/+0F: el periodo
+C 0x9C8E 0: silencio
+C 0x9C90 + la desafinacion (+10)...
+C 0x9C97 ...+ la envolvente de tono (+11)
+C 0x9C9F el canal 3 (voces 6 y 7) es el ruido
+C 0x9CA2 R0/2/4: periodo bajo
+C 0x9CAB R1/3/5: periodo alto
+C 0x9CB1 +17: envolvente del PSG
+C 0x9CB9 R13 = la forma (+1A)
+C 0x9CC1 R11 (+18)
+C 0x9CC9 R12 (+19)
+C 0x9CD1 volumen = +15 - +16 (sin bajar de 0)
+C 0x9CDB | 10h si hay envolvente del PSG
+C 0x9CDF +14 = ocupado
+C 0x9CE2 R8/9/10: el volumen
+C 0x9CEC el ruido: R6 = el periodo...
+C 0x9CEE ...y R7 = 9Ch: ruido en el canal C
+C 0x9CF3 su volumen en R10
+C 0x9CFB +2/+3: lo que queda de la nota
+C 0x9D0A aun suena
+C 0x9D0D acabada: las envolventes desde el principio
+C 0x9D19 la duracion otra vez (+20/+21)
+C 0x9D25 +1 = 0: a leer el siguiente byte
+C 0x9D2C la voz siguiente
+C 0x9D3A F20E = FFh
+L 0x9D40 pausa_psg
+C 0x9D40 F20C = FFh y R7 = BFh: todo callado
+L 0x9D4D sigue_psg
+C 0x9D4D R7 = B8h (tono en A, B y C) y F20C = 0
+L 0x9D69 byte_nota
+B 0x9D69 Los bytes 00-7F: una nota. El nibble bajo: 0-11 la nota (periodos de 9EE8), 12-15 silencio; los
+B 0x9D69 bits 4-6 la octava (el periodo /2 cada una).
+C 0x9D6B el periodo a 0
+C 0x9D71 nibble 12-15: silencio
+C 0x9D7D la nota...
+C 0x9D84 ...su periodo en la tabla 9EE8
+C 0x9D90 la octava
+C 0x9D98 /2 por cada una
+C 0x9D9F +0E/+0F = el periodo
+C 0x9DA5 +1 = FFh: sonando
+L 0x9DAD byte_duracion
+C 0x9DAD 80h-DFh: la duracion n-80h de la tabla (F202)
+C 0x9DB8 en +2 (lo que queda) y +20 (para la siguiente)
+L 0x9DEA byte_orden
+C 0x9DEA E0h-FFh: una orden, por el nibble bajo (tabla 9DCA); A = su primer parametro
+L 0x9DF8 orden_E0
+C 0x9DF8 E0 n: la envolvente de volumen n (+5) y el volumen al maximo (+15 = 15)
+L 0x9E06 orden_E1
+C 0x9E06 E1 n: la envolvente de tono n (+4)
+L 0x9E0F orden_E2
+C 0x9E0F E2 n: bajar el volumen n (+16)
+L 0x9E15 orden_E3
+C 0x9E15 E3 a b c: la envolvente del PSG: forma a (R13), periodo b, c (R11, R12) y +17 = 10h
+L 0x9E2A orden_E4
+C 0x9E2A E4: sin la envolvente del PSG
+L 0x9E31 orden_E5
+C 0x9E31 E5 a b: el periodo a mano (alto, bajo) y suena
+L 0x9E41 orden_E6
+C 0x9E41 E6 a b: la duracion a mano (alto, bajo)
+L 0x9E52 orden_E7
+C 0x9E52 E7 a b c d: portamento: paso a (+13), duracion b, periodo c d
+L 0x9E76 orden_E8
+C 0x9E76 E8 n: abre un bucle de n vueltas (+1B) y apunta donde empieza (+1C/+1D)
+L 0x9E83 orden_E9
+C 0x9E83 E9: cierra el bucle: otra vuelta si quedan
+L 0x9E95 orden_EA
+C 0x9E95 EA d: llamada: guarda la vuelta (+1E/+1F) y salta a la direccion + d (p02:9F3C)
+L 0x9EA5 orden_EB
+C 0x9EA5 EB: vuelve de la llamada
+L 0x9EAE orden_EC
+C 0x9EAE EC d: salta a la direccion + d (la cancion se repite)
+L 0x9EB4 orden_ED
+C 0x9EB4 ED n: desafinacion (+10)
+L 0x9EBA orden_EE
+L 0x9EC0 orden_EF
+C 0x9EC0 EF: se acabo la voz: +0, +1 y el volumen a 0
+C 0x9ECA si es de las de ruido, el mezclador como antes
+L 0x9ED6 siguiente_byte
+C 0x9ED6 detras del parametro
+C 0x9ED7 +8/+9 = el puntero, y otro byte de la voz
+L 0x9F00 voces_a_cero
+C 0x9F00 las 8 voces a 0
+L 0x9F11 voz_a_cero
+C 0x9F11 los 22h bytes de la voz IY a 0 y +15 = 15
+L 0x9F27 canal_a_voz
+C 0x9F27 (canal & 3) * 2, +1 con el bit 7 (la musica)
+L 0x9F2D salta_tabla_iy
+C 0x9F2D IY = la palabra A de la tabla IY
+L 0x9F3C salto_relativo
+C 0x9F3C HL = HL + 2 + la palabra de HL
+L 0x9F42 portamento
+C 0x9F42 el paso con signo (+13)...
+C 0x9F48 ...sumado al periodo
+L 0x9F56 envolvente_volumen
+C 0x9F56 la envolvente A-1 de (F206): su cuenta (+7) y su puntero (+0C/+0D)
+L 0x9F6D envolvente_tono
+C 0x9F6D la envolvente A-1 de (F204): su cuenta (+6) y su puntero (+0A/+0B)
+L 0x9F84 paso_envolvente_volumen
+C 0x9F84 el valor siguiente al volumen (+15); al acabar su cuenta, la pareja siguiente
+L 0x9F9F paso_envolvente_tono
+C 0x9F9F el valor siguiente al tono (+11); al acabar su cuenta, la pareja siguiente
+L 0x9FBA con_signo
+C 0x9FBA BC = A con signo (bit 7: negativo)
+C 0x8004 en marcha: sigue
+C 0x800A a la cola
+C 0x8011 por el estado
+C 0x801E sus 6 sprites
+C 0x802C 1 de 16
+C 0x8043 X < 40h: no
+C 0x8048 X >= B0h: no
+C 0x804D E24A = su sitio
+C 0x8058 sin choque
+C 0x806C estado 2
+C 0x8071 casilla viva
+C 0x808B 6 a la izquierda
+C 0x808E sus sprites
+C 0x809F X < 0Ah: se va
+C 0x80A9 E24C: el paso
+C 0x80AD juego 0Eh? (B = 0Eh), cuadro C
+C 0x80BC ya dio: sigue andando
+C 0x80C6 dinero - 30
+C 0x80CD sin CUP: nada
+C 0x80D3 el sonido 1Fh
+C 0x80DD el sonido 1Dh
+C 0x80E9 el objeto donde el...
+C 0x80F3 3 de 4
+C 0x80FB clases 0-7
+C 0x8102 E24F = 1
+C 0x810E estado
+C 0x8124 E1F6 = el choque
+C 0x812A anda 4
+C 0x8132 1 de 4
+C 0x813A se fue
+C 0x8140 menos de 4 golpes
+C 0x8142 donde
+C 0x8149 200 puntos
+C 0x8152 sin choque
+C 0x815F fuera sus 6 sprites
+C 0x8169 hacia Lupin
+C 0x8173 a la cola
+C 0x817E E1EF: cuenta
+C 0x8187 3 cuadros
+C 0x818C un sitio
+C 0x8199 de que lado
+C 0x81A6 su ficha
+C 0x81AA sus sprites
+C 0x81B0 desde el patron 20h, cuadro 9
+C 0x81B7 la ficha a 0
+C 0x81D4 el primer disparo
+C 0x81DF E1FB y E1FC: el paso
+C 0x81E8 su sprite
+C 0x81F4 toca: fuera
+C 0x81F8 5: fuera
+C 0x81FA el paso + 1
+C 0x8203 E201 = 0: el primero
+C 0x8206 su recta
+C 0x820C avanza
+C 0x8216 a la cola
+C 0x8222 sin choque
+C 0x8225 fuera
+C 0x8231 dibujo 3 + direccion...
+C 0x8238 ...del juego 6, 6 sprites desde el patron 20h
+C 0x8243 casilla 8 ocupada: no
+C 0x824D casilla 8 viva
+C 0x8255 E1FD = la recta
+C 0x825E su sprite
+C 0x8268 toca: fuera
+C 0x826C 5: fuera
+C 0x8278 E201 = 1: el segundo
+C 0x8283 avanza
+C 0x828D a la cola
+C 0x8299 sin choque
+C 0x829C fuera
+C 0x82A9 la X del que dispara
+C 0x82AD dos sprites
+C 0x82B9 0: recto
+C 0x82BE mirando a la izquierda: 1-3
+C 0x82C3 a la derecha: 4-6
+C 0x82CA Y con el bit 7
+C 0x82D0 por debajo: fuera
+C 0x82D6 la X
+C 0x82E2 por la recta (tabla de detras)
+C 0x82F0 el paso/2
+C 0x8311 recta 1: arriba
+C 0x8315 Y + 1
+C 0x8318 Y - 1
+C 0x832B recta 2
+C 0x8346 recta 3
+C 0x835E X - 5
+C 0x8365 X + 10
+C 0x8368 X + 7
+C 0x8374 el segundo
+C 0x837A el primero: su ficha
+C 0x838B el segundo: su ficha
+C 0x8391 el sprite de detras con la Y...
+C 0x8397 ...y la X del de delante
+C 0x83A0 alterna
+C 0x83AA a la VRAM
+C 0x83B2 esperando
+C 0x83BA el choque
+C 0x83C1 muerto
+C 0x83C8 hacia la derecha
+C 0x83E0 a la VRAM
+C 0x83ED mapa
+C 0x83F2 suelo
+C 0x8405 a la VRAM
+C 0x8408 E230 = 1
+C 0x8416 suelo
+C 0x8428 un salto al azar...
+C 0x842C ...en Y
+C 0x8432 sus 2 sprites
+C 0x843B a la izquierda
+C 0x8441 borde: vuelta
+C 0x8448 borde derecho
+C 0x8450 sus dibujos por la X
+C 0x845B a la VRAM
+C 0x8462 a la cola
+C 0x846D E230 = 0/1
+C 0x8475 casilla ocupada
+C 0x847A casilla 5 viva
+C 0x8485 la segunda fila en 0
+C 0x8488 dos sprites, patrones D0h
+C 0x849B a la VRAM
+C 0x84A0 estado 2
+C 0x84AF 100 puntos
+C 0x84B6 casilla libre
+C 0x84BF fuera
+C 0x84C7 estado 1
+C 0x84D0 E22E = su sitio
+C 0x84D4 a la cola
+C 0x84EC E231 = 1
+C 0x84F4 sin disparo
+C 0x84F5 1: sale
+C 0x84FE hacia la derecha: lo de delante
+C 0x8507 pared
+C 0x850F hacia la izquierda
+C 0x8518 pared
+C 0x8522 su sprite
+C 0x8529 fuera de la pantalla
+C 0x852E X < 2: fuera
+C 0x8532 X >= ECh: fuera
+C 0x8539 por el choque
+C 0x854F fuera
+C 0x855C a la cola
+C 0x8568 casilla 2 viva
+C 0x8571 desde C24D
+C 0x8576 desde C26D
+C 0x857D Lupin a un lado...
+C 0x858F juego 8
+C 0x8594 a la VRAM
+C 0x85A0 desde C27C
+C 0x85A4 Y + 8
+C 0x85AE la X
+C 0x85B6 patron 38h
+C 0x85BB patron 3Ch
+C 0x85CE E1B8 = hacia donde
+C 0x85D4 Y - 4
+C 0x85DC la X de Lupin
+C 0x85E1 patron 14h
+C 0x85E9 14h + direccion
+C 0x85F1 a la VRAM
+C 0x85F6 DA9F = 1
+C 0x8603 X con el bit 7
+C 0x860B X >= E7h: fuera
+C 0x8611 X < 6: fuera
+C 0x8616 16 en X (90h + direccion)
+C 0x861D la bala
+C 0x8629 fase 2
+C 0x862D fase 6
+C 0x8635 delante
+C 0x863C pared: fuera
+C 0x8642 dio a alguien: fuera
+C 0x8648 a la cola
+C 0x864F fuera
+C 0x8656 DA9F = 0
+C 0x865E quieto
+C 0x8664 fase 7
+C 0x866C con E1CD: no
+C 0x8671 el enemigo no esta
+C 0x8677 ya hay disparo
+C 0x8680 la Y del enemigo
+C 0x8686 distinta: no
+C 0x868B DA9C = 1: dispara
+C 0x868F p02:84F0
+C 0x8692 a la cola
+C 0x8699 por el estado
+C 0x86AC objeto al azar
+C 0x86B1 300 puntos
+C 0x86B9 fuera
+C 0x86C0 E209 = 0
+C 0x86C3 casilla libre
+C 0x86CA el grande no vuelve
+C 0x86D5 a la cola
+C 0x86E7 18 cuadros
+C 0x86F3 casilla ocupada
+C 0x86F5 sus sitios
+C 0x8703 Lupin a un lado...
+C 0x8712 su ficha
+C 0x8716 sus sprites
+C 0x871A cuadro 8, patron 20h
+C 0x8722 estado 2
+C 0x872D E204 = 1
+C 0x8732 E207 = 5
+C 0x8739 el grande, E207 = 0
+C 0x8745 el grande
+C 0x874E cada 2 cuadros
+C 0x875B un paso del salto
+C 0x8761 el grande sigue
+C 0x876D lo de delante
+C 0x8777 arriba
+C 0x8781 estado 3
+C 0x8789 el grande, cada cuadro
+C 0x8798 cada B cuadros
+C 0x87A4 la X del enemigo
+C 0x87A7 Lupin a un lado...
+C 0x87AF E203 = hacia donde
+C 0x87B5 por el choque
+C 0x87C8 la X del de abajo
+C 0x87CB menos la de Lupin...
+C 0x87D0 ...en valor absoluto
+C 0x87D3 cerca: salta
+C 0x87DD delante
+C 0x87E0 pared
+C 0x87F9 el paso
+C 0x8803 el dibujo
+C 0x880D juego 8, desde el patron 20h
+C 0x8818 anda
+C 0x881D sus sprites
+C 0x8829 estado 0
+C 0x882F el grande
+C 0x8834 muerto
+C 0x8847 E209 = golpes
+C 0x884C menos de 8
+C 0x8851 estado 5
+C 0x885F da la vuelta
+C 0x8866 estado 4
+C 0x8872 sigue saltando
+C 0x8877 arriba
+C 0x8885 delante
+C 0x888F el grande
+C 0x8897 2 o 3 al azar
+C 0x88A5 estado
+C 0x88AB el grande
+C 0x88B3 por el choque
+C 0x88C7 0-2: libre
+C 0x88C8 A = 1: pared o suelo
+C 0x88CE el paso, hasta 9
+C 0x88DE la Y del paso
+C 0x88E3 el grande: igual
+C 0x88E8 fase 7
+C 0x88EC habitacion 0
+C 0x88F7 1 de 4
+C 0x88FE 4 en X
+C 0x8906 8 en X
+C 0x8916 0 en X
+C 0x891B bit 6: arriba
+C 0x8926 desde el paso 7
+C 0x8931 delante
+C 0x8938 pared: sin X
+C 0x893C sus sprites
+C 0x8946 Y - 24h, a multiplo de 8, + 24h
+C 0x8962 sus sprites en esa Y
+C 0x8980 esperando
+C 0x8986 quieto
+C 0x89F8 su ficha
+C 0x89FC sus sprites
+C 0x8A00 cuadro 9
+C 0x8A02 juego 4? (desde el patron 40h)
+C 0x8A08 estado 2
+C 0x8A0D casilla viva
+C 0x8A14 el sonido 1Bh
+C 0x8A1B E21D = 0
+C 0x8A27 15 pasos
+C 0x8A2D E215 + 1
+C 0x8A37 la Y del paso
+C 0x8A38 mueve
+C 0x8A3F Lupin a un lado...
+C 0x8A4A E211 = hacia donde
+C 0x8A4F estado 3
+C 0x8A53 E215 = 0
+C 0x8A5C por el choque
+C 0x8A6F E21D + 1
+C 0x8A72 10: estado 4
+C 0x8A7D E215: 0-3
+C 0x8A89 el dibujo
+C 0x8A8E + direccion
+C 0x8A92 a la VRAM
+C 0x8A9D anda 10
+C 0x8AA4 sus sprites
+C 0x8AAB se sale
+C 0x8AB2 sus sprites
+C 0x8AB9 se sale
+C 0x8ABB el choque
+C 0x8AE2 E217 = golpes
+C 0x8AE7 menos de 3
+C 0x8AEC estado 5
+C 0x8AF1 hiere a Lupin
+C 0x8AF5 E215 = 0
+C 0x8AFA estado
+C 0x8B07 E215 + 1
+C 0x8B0A 16 pasos
+C 0x8B14 hacia donde
+C 0x8B1A la Y
+C 0x8B1E abajo del todo
+C 0x8B37 1 de 8
+C 0x8B40 0-63
+C 0x8B42 + A0h
+C 0x8B49 B = X
+C 0x8B4E D = X + 16
+C 0x8B4F Y 10h
+C 0x8B57 sus sprites
+C 0x8B60 juego 4, cuadro 0Ah
+C 0x8B69 estado 2
+C 0x8B72 el paso
+C 0x8B77 14: estado 3
+C 0x8B7B E393 + 1
+C 0x8B80 en el 6, el otro dibujo
+C 0x8B84 cuadro 0Bh
+C 0x8B98 la Y
+C 0x8B9D sus sprites
+C 0x8BA8 6: sale el grande
+C 0x8BAD estado 3
+C 0x8BC1 Y al azar 40h-5Fh
+C 0x8BC8 en E20B y E20D
+C 0x8BD4 la tarea del grande
+C 0x8BDB el grande en marcha
+C 0x8BE6 20 segundos
+C 0x8BEC estado 1
+C 0x8BFA a la cola
+C 0x8BFF por el estado
+C 0x8C15 una espera
+C 0x8C23 E1A1: no esta
+C 0x8C2A el jefe ya muerto
+C 0x8C2F columna 1
+C 0x8C40 columna 2
+C 0x8C51 columna 3
+C 0x8C62 juego 11, cuadro 0
+C 0x8C68 a la VRAM
+C 0x8C74 casillas 4-6
+C 0x8C80 estado 2
+C 0x8C8C cada 8
+C 0x8C92 el resto: choques
+C 0x8C98 Lupin abajo
+C 0x8C9E estado 4
+C 0x8CA7 la columna de Lupin
+C 0x8CAD la del jefe
+C 0x8CB5 hacia la izquierda
+C 0x8CB7 sin interrupcion del VDP
+C 0x8CBD vuelve
+C 0x8CC4 juego 11
+C 0x8CCB a la VRAM
+C 0x8CD1 10 golpes o mas: anda
+C 0x8CD8 X >= 70h: anda
+C 0x8CE1 4 hacia donde mira
+C 0x8CEF los choques de 4 y 5
+C 0x8CF6 1: hiere a Lupin
+C 0x8D02 36: no mas
+C 0x8D08 E22D + 1
+C 0x8D11 X < 28h
+C 0x8D15 estado 5
+C 0x8D20 X >= C8h
+C 0x8D28 se vuelve
+C 0x8D34 E22C: el paso
+C 0x8D44 a la VRAM
+C 0x8D4A 1 de 4
+C 0x8D50 estado 3
+C 0x8D5C los choques
+C 0x8D68 hiere a Lupin
+C 0x8D89 a la VRAM
+C 0x8D9F estado 2
+C 0x8DAB cada 4
+C 0x8DB7 X >= C8h
+C 0x8DBE estado 1
+C 0x8DC7 4 a la derecha
+C 0x8DCE E22A
+C 0x8DDF estado 6
+C 0x8DEC 12 pasos
+C 0x8DF4 sin interrupcion del VDP
+C 0x8DFC uno si, uno no
+C 0x8E0E a la VRAM
+C 0x8E17 los 12
+C 0x8E1C bajan 4
+C 0x8E1F vuelve la interrupcion
+C 0x8E29 fuera
+C 0x8E41 a la cola
+C 0x8E4B mueve
+C 0x8E53 el mismo lado: nada
+C 0x8E5D columna 1 con columna 3
+C 0x8E64 3 filas...
+C 0x8E66 ...de 2 sprites
+C 0x8E89 por E1A2
+C 0x8EAC 120 vueltas...
+C 0x8EB1 ...7 veces...
+C 0x8EB4 ...A veces
+C 0x8EBA a la cola
+C 0x8EBF por el estado
+C 0x8ED9 cuantos sitios
+C 0x8EDA el que toca
+C 0x8EDF de vuelta al primero
+C 0x8EF1 casilla ocupada
+C 0x8EF8 2 bytes por sitio
+C 0x8EFE (alto, bajo)
+C 0x8F09 los dos primeros en la base
+C 0x8F0F de 27 en 27
+C 0x8F31 pasa de D8h...
+C 0x8F35 ...a la base
+C 0x8F41 cuadro 11h en C0h
+C 0x8F47 13h
+C 0x8F4D 15h
+C 0x8F53 17h
+C 0x8F59 19h
+C 0x8F62 5 pares
+C 0x8F66 C0h
+C 0x8F6A C4h
+C 0x8F70 estado 2
+C 0x8F78 5 pares
+C 0x8F81 sube 16...
+C 0x8F88 ...y el de abajo 16 mas
+C 0x8F94 aun no arriba
+C 0x8F9A a la base
+C 0x8FAC el par siguiente
+C 0x8FBD toca a Lupin
+C 0x8FD4 fuera C23C
+C 0x8FDE 1 de 128
+C 0x8FE4 estado 1
+C 0x8FEF a la cola
+C 0x8FF7 casilla 4
+C 0x8FFA casilla 5
+C 0x9000 juego 17
+C 0x9003 a la VRAM
+C 0x9007 por la habitacion
+C 0x901D Lupin a la izquierda
+C 0x902C el sprite de Lupin
+C 0x902F contra el sitio
+C 0x903D por la habitacion
+C 0x904F Lupin a un lado...
+C 0x9065 E3DF = las marcas
+C 0x906A aun faltan
+C 0x906E E1C9 = 1
+C 0x9071 E1D6 = 1
+C 0x907C por la habitacion
+C 0x908A en 4658h
+C 0x9096 en 4618h
+C 0x909B en 4638h
+C 0x90A3 losetas 30h, 6Ah...
+C 0x90A6 ...6Bh, 6Ch
+C 0x90B0 a la cola
+C 0x90B9 las marcas de la habitacion
+C 0x90C0 E265 = la del objeto
+C 0x90C3 la marca
+C 0x90C9 2*n...
+C 0x90CE ...en E269
+C 0x90D5 E267 = donde
+C 0x90E0 alli
+C 0x90E7 al azar
+C 0x90F2 la marca
+C 0x9101 a la cola
+C 0x910F toca?
+C 0x9113 si: tapa el sitio
+C 0x911C Y + 0Ch...
+C 0x911E ...menos la de Lupin: por encima
+C 0x9123 Y de Lupin + 10h
+C 0x9128 por debajo
+C 0x912F X + 0Ch
+C 0x9132 a la izquierda
+C 0x9136 X de Lupin + 10h
+C 0x913B a la derecha
+C 0x9147 E267 = su sitio
+C 0x914B toca?
+C 0x9158 bit 0
+C 0x915F el sonido 10h
+C 0x9167 a la cola
+C 0x9170 E267 = su sitio
+C 0x9174 toca?
+C 0x9181 bit 1
+C 0x9188 el sonido 10h
+C 0x9190 a la cola
+C 0x9195 losetas del banco 3
+C 0x91A5 losetas del banco 3
+C 0x91AD 3Bh, 3Ch...
+C 0x91B0 ...3Dh, 3Eh en 0868h
+C 0x91BD E267 = su sitio
+C 0x91C1 toca?
+C 0x91C9 alli...
+C 0x91CD ...un objeto de la clase 0
+C 0x91D0 marcado en E39C
+C 0x91D9 a la cola
+C 0x91E6 toca?
+C 0x91ED clase 1
+C 0x91F3 suelta
+C 0x91FF a la cola
+C 0x920C toca?
+C 0x9213 clase 2
+C 0x9219 suelta
+C 0x9225 a la cola
+C 0x9232 toca?
+C 0x9239 clase 8
+C 0x923F suelta
+C 0x9248 + habitacion
+C 0x924C marcado
+C 0x9251 50 puntos
+C 0x9259 a la cola
+C 0x925E por E1A1
+C 0x926F los dos?
+C 0x9276 el banco 15
+C 0x927D en el rectangulo?
+C 0x928A el sonido 20h
+C 0x928D losetas del banco 3
+C 0x9293 tapa el primero
+C 0x9299 tapa el segundo
+C 0x929E E1A1 = 1
+C 0x92A9 a la cola
+C 0x92B3 donde
+C 0x92B6 4 filas
+C 0x92B8 de 3 losetas
+C 0x92C4 la fila de arriba
+C 0x92CF E1A1 = 3
+C 0x92D2 fase 7
+C 0x92E4 el banco 15
+C 0x92EB en el rectangulo?
+C 0x92F2 si: acabada
+C 0x92F7 E1D0 = 1
+C 0x92FE a la cola
+C 0x9305 el sonido 1Ah
+C 0x930D sus 5 sprites...
+C 0x9315 ...a 0
+C 0x931F 2Ah, 2Bh / 2Ch, 2Dh
+C 0x9323 la ficha de la fase
+C 0x9329 X minima
+C 0x932F X maxima
+C 0x9338 Y minima
+C 0x933E Y maxima
+C 0x9346 (alto y bajo)
+C 0x934B fuera: FFh
+C 0x9355 *8
+C 0x935C el banco 15
+C 0x9369 los bytes 6-7
+C 0x936C Y...
+C 0x936E ...X
+C 0x9371 su sprite
+C 0x9380 a la VRAM
+C 0x938A guarda la Y
+C 0x9393 2 segundos
+C 0x939A oculto
+C 0x939F E1A1 = 2
+C 0x93AA 1 de 4
+C 0x93B4 oculto
+C 0x93BB visible o no
+C 0x93C2 a la cola
+C 0x93CA por el estado
+C 0x93E0 patron F8h
+C 0x93E5 Y 93h
+C 0x93ED habitacion - 5
+C 0x93FE X FDh
+C 0x9402 X 20h
+C 0x9404 la X
+C 0x940C juego 17, cuadro 2
+C 0x9417 sigue
+C 0x9421 cada 2 cuadros
+C 0x942E 1 de 64
+C 0x9436 velocidad al azar (par, 0-14)
+C 0x943D la X...
+C 0x9441 ...menos la velocidad
+C 0x9449 por la habitacion
+C 0x945D llega a 38h
+C 0x9469 llega a 6
+C 0x946F estado 3
+C 0x947A fuera
+C 0x9486 10 cuadros
+C 0x948C estado 1
+C 0x9495 a la cola
+C 0x94AC fuera
+C 0x94BB en su sitio
+C 0x94C8 patron 94h
+C 0x94CF juego 17, cuadro 1
+C 0x94D8 estado 2
+C 0x94E2 sigue
+C 0x94F7 sus sprites
+C 0x9504 estado 3
+C 0x950D X < 8
+C 0x9514 E3D1 en X
+C 0x951B sus sprites
+C 0x9527 estado 4
+C 0x9533 mapa
+C 0x953B estado 2
+C 0x9546 sus sprites
+C 0x9549 bajan 8
+C 0x954C su Y
+C 0x9556 estado 4
+C 0x955D fuera
+C 0x9571 estado 1
+C 0x9584 a la cola
+C 0x9594 cayendo
+C 0x959B los trozos
+C 0x95A9 por la habitacion
+C 0x95BD al azar
+C 0x95D6 marcada
+C 0x95DC el agujero
+C 0x95E2 sale
+C 0x95F2 marcada
+C 0x960E marcada
+C 0x9622 al azar
+C 0x963B marcada
+C 0x9657 marcada
+C 0x9673 marcada
+C 0x9686 al azar
+C 0x9697 DE = BC
+C 0x969B patron C0h
+C 0x96A1 su sprite
+C 0x96AC a la VRAM
+C 0x96B3 toca
+C 0x96BD abajo
+C 0x96C1 baja 12h
+C 0x96C7 mueve
+C 0x96D2 estado 3
+C 0x96DD el banco 7
+C 0x96E1 sus losetas
+C 0x96F1 el banco 7
+C 0x96F5 sus losetas
+C 0x970A por el paso
+C 0x9723 a la VRAM
+C 0x9D78 la nota transpuesta (p02:9FC2, los semitonos de +12)
+C 0x9EBA EE n: transpone n semitonos (+12, con signo)
+L 0x9FC2 transpone
+B 0x9FC2 Transpone la nota C (octava en el nibble alto, nota 0-11 en el bajo) los semitonos de +12: hacia
+B 0x9FC2 arriba con el bit 7 a 0, hacia abajo con el 7 a 1 (en complemento a dos), pasando de octava al
+B 0x9FC2 cruzar 12.
+C 0x9FC6 0: nada
+C 0x9FC7 negativo: hacia abajo
+C 0x9FCA separa octava (C) y nota (A); B = los semitonos
+C 0x9FCD un semitono arriba...
+C 0x9FD0 ...en 12, octava + 1
+C 0x9FD4 B veces
+C 0x9FD8 los semitonos en positivo
+C 0x9FDD un semitono abajo...
+C 0x9FDE ...bajo 0, octava - 1 y nota 11
+C 0x9FE6 octava al nibble alto...
+C 0x9FEE ...con la nota
+L 0x9FF1 separa_nota
+C 0x9FF1 B = los semitonos, A = la nota, C = la octava
+C 0x8319 la Y
+C 0x831B el paso/2
+C 0x831D desde 10: X 10
+C 0x8322 desde 7: X 7
+C 0x8327 si no, X + paso/2 + 1...
+C 0x834E la Y
+C 0x8350 el paso/2
+C 0x8352 desde 10
+C 0x8356 desde 6
+C 0x8E68 H = el patron de la columna 1
+C 0x8E6B L = el de la 3
+C 0x8E6E cambiados
+C 0x8E78 los 2 sprites de la fila
+C 0x8E7A la fila siguiente
+C 0x8E83 3 filas
+C 0x979A la Y del trozo
+C 0x97A2 menos la de Lupin
+C 0x97A5 en valor absoluto
+C 0x97AB 12 o mas: no
+C 0x97B2 la X
+C 0x97BA menos la de Lupin
+C 0x97BD en valor absoluto
+C 0x97C2 12 o mas: no
+C 0x97C5 hiere
+C 0x9988 B arriba a la izquierda...
+C 0x998C ...C a la derecha
+C 0x998F la fila de abajo (+3F8h)
+C 0x9994 D...
+C 0x9998 ...y E
+C 0x9C0A repone los registros
+C 0x9E55 E7 a: el paso (+13)...
+C 0x9E57 b: la duracion (+2, +20)
+C 0x9E5D (+3 = +21 = 0)
+C 0x9E66 c d: el periodo (+0F, +0E)
+C 0x9E6E y suena
+C 0x9F17 a 0
+C 0x9F1A los 22h bytes
+C 0x9F21 +15 = 15: el volumen al maximo
+C 0x9F88 HL = el puntero
+C 0x9F8B el valor
+C 0x9F8C al volumen (+15)
+C 0x9F8F la cuenta...
+C 0x9F92 ...sigue
+C 0x9F94 la cuenta siguiente
+C 0x9F98 el puntero guardado
+C 0x9FA2 HL = el puntero
+C 0x9FA6 el valor
+C 0x9FA7 al tono (+11)
+C 0x9FAA la cuenta
+C 0x9FAF la siguiente
+C 0x9FB3 el puntero guardado
 
 # ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
 D 0x8014 0x801a tabla_8014  Tabla en linea de 3 saltos (call de p02:8011): las palabras son destinos de salto (las sigue el trazado)
