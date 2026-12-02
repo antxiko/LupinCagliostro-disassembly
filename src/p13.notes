@@ -1,1 +1,7 @@
 # Notas del banco 13
+
+# ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
+D 0xa008 0xa139 imagen0_clarisse_sigue  Imagen 0 (Clarisse, la del titulo), de p00:560E, RLE de p00:5613; viene de otro banco por E0/B0/A0 (p00:5629); el F0 del final no se lee: p00:5660 acaba al llenar el rectangulo
+D 0xa139 0xb265 imagen3_terraza  Imagenes 3-8, la base: la terraza (p00:5604), RLE de p00:5613; acaba en F0
+D 0xb265 0xb496 trozo_lupin  Imagenes 4-8, trozo 1: Lupin (p00:56A5), RLE de p00:5613; acaba en F0
+# ---- fin de las zonas de tools/zonas.py ----

@@ -1,1 +1,5 @@
 # Notas del banco 05
+
+# ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
+D 0xa000 0xbf29 imagen2_lago  Imagen 2 (el lago y el castillo), de p00:560E, RLE de p00:5613; acaba en F0
+# ---- fin de las zonas de tools/zonas.py ----

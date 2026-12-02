@@ -1,1 +1,25 @@
 # Notas del banco 07
+
+# ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
+D 0xa000 0xa018 directorio_fase  Directorio del banco de la fase 2 (p00:4FD4): losetas (A000, p00:4FCD), tabla de listas (A002, p00:4FF3) y los mapas de las 10 habitaciones (A004+2*h, p00:5000)
+D 0xa018 0xaf38 losetas_fase  Losetas de 8x8 de la fase 2, 32 bytes cada una (4 por linea, 2 puntos por byte): 121. p00:4559 pinta la que pide el mapa desde (DABC)
+D 0xaf38 0xb0a6 mapa_hab_00  Mapa de la habitacion 00 de la fase 2: RLE de p00:5016 (EF fin, 80-BF racha, C0-FF secuencia hasta FF) a DB42, 32x22 losetas
+D 0xb0a6 0xb1d4 mapa_hab_01  Mapa de la habitacion 01 de la fase 2: RLE de p00:5016 (EF fin, 80-BF racha, C0-FF secuencia hasta FF) a DB42, 32x22 losetas
+D 0xb1d4 0xb303 mapa_hab_02  Mapa de la habitacion 02 de la fase 2: RLE de p00:5016 (EF fin, 80-BF racha, C0-FF secuencia hasta FF) a DB42, 32x22 losetas
+D 0xb303 0xb475 mapa_hab_03  Mapa de la habitacion 03 de la fase 2: RLE de p00:5016 (EF fin, 80-BF racha, C0-FF secuencia hasta FF) a DB42, 32x22 losetas
+D 0xb475 0xb698 mapa_hab_04  Mapa de la habitacion 04 de la fase 2: RLE de p00:5016 (EF fin, 80-BF racha, C0-FF secuencia hasta FF) a DB42, 32x22 losetas
+D 0xb698 0xb8c5 mapa_hab_05  Mapa de la habitacion 05 de la fase 2: RLE de p00:5016 (EF fin, 80-BF racha, C0-FF secuencia hasta FF) a DB42, 32x22 losetas
+D 0xb8c5 0xba3c mapa_hab_06_07  Mapa de la habitacion 06, 07 de la fase 2: RLE de p00:5016 (EF fin, 80-BF racha, C0-FF secuencia hasta FF) a DB42, 32x22 losetas
+D 0xba3c 0xbb36 mapa_hab_08  Mapa de la habitacion 08 de la fase 2: RLE de p00:5016 (EF fin, 80-BF racha, C0-FF secuencia hasta FF) a DB42, 32x22 losetas
+D 0xbb36 0xbc85 mapa_hab_09  Mapa de la habitacion 09 de la fase 2: RLE de p00:5016 (EF fin, 80-BF racha, C0-FF secuencia hasta FF) a DB42, 32x22 losetas
+D 0xbc85 0xbc99 tabla_listas  Tabla de las listas de las 10 habitaciones de la fase 2 (p00:50FD: (A002)+2*h)
+D 0xbc99 0xbce2 lista_hab_00  Lista de la habitacion 00 de la fase 2 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
+D 0xbce2 0xbd2b lista_hab_01  Lista de la habitacion 01 de la fase 2 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
+D 0xbd2b 0xbd66 lista_hab_02  Lista de la habitacion 02 de la fase 2 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
+D 0xbd66 0xbdb4 lista_hab_03  Lista de la habitacion 03 de la fase 2 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
+D 0xbdb4 0xbe08 lista_hab_04  Lista de la habitacion 04 de la fase 2 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
+D 0xbe08 0xbe72 lista_hab_05  Lista de la habitacion 05 de la fase 2 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
+D 0xbe72 0xbf05 lista_hab_06_07  Lista de la habitacion 06, 07 de la fase 2 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
+D 0xbf05 0xbf40 lista_hab_08  Lista de la habitacion 08 de la fase 2 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
+D 0xbf40 0xbfa9 lista_hab_09  Lista de la habitacion 09 de la fase 2 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
+# ---- fin de las zonas de tools/zonas.py ----

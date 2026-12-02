@@ -219,3 +219,25 @@ def pinta_habitacion(rom, banco, h, n_fase):
                     r, g, bb = pal[c]
                     px[tx * 8 + 2 * x + j, ty * 8 + y] = (r * 255 // 7, g * 255 // 7, bb * 255 // 7)
     return im
+
+
+def lista(rom, banco, h):
+    """La lista de la habitacion h (p00:50F3): n, n fichas de 3 bytes (a DA61) y
+    un RLE sobre DB42 (00-7F el byte, 80+n n veces el siguiente, FF fin).
+    Devuelve (fichas, bytes del RLE, (ini, fin))."""
+    tabla = palabra(rom, banco, 0xA002)
+    ini = ix = palabra(rom, banco, tabla + 2 * h)
+    n = byte(rom, banco, ix)
+    fichas = [tuple(byte(rom, banco, ix + 1 + 3 * i + k) for k in range(3)) for i in range(n)]
+    ix += 1 + 3 * n
+    out = []
+    while True:
+        v = byte(rom, banco, ix)
+        if v == 0xFF:
+            return fichas, out, (ini, ix + 1)
+        if v < 0x80:
+            out.append(v)
+            ix += 1
+        else:
+            out += [byte(rom, banco, ix + 1)] * (v & 0x7F)
+            ix += 2

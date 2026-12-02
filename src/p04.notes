@@ -1,1 +1,5 @@
 # Notas del banco 04
+
+# ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
+D 0xb1bc 0xbf58 imagen1_logo  Imagen 1 (el logo), de p00:55F4 y p00:572F, RLE de p00:5613; acaba en F0
+# ---- fin de las zonas de tools/zonas.py ----

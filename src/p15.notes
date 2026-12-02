@@ -1,1 +1,5 @@
 # Notas del banco 15
+
+# ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
+D 0xa018 0xacb5 imagen2_lago_sigue  Imagen 2 (el lago y el castillo), de p00:560E, RLE de p00:5613; viene de otro banco por E0/B0/A0 (p00:5629); el F0 del final no se lee: p00:5660 acaba al llenar el rectangulo
+# ---- fin de las zonas de tools/zonas.py ----
