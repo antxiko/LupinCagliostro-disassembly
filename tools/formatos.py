@@ -100,3 +100,30 @@ def a_png(vram, ancho, alto, cols, ruta):
                 r, g, bb = cols[c]
                 px[2 * x + k, y] = (r * 255 // 7, g * 255 // 7, bb * 255 // 7)
     im.save(ruta)
+
+
+# SPRITES. La tabla de juegos E6F0 (copia de RAM del banco 13, B970): 4 bytes
+# por juego, banco, indice en el directorio de ese banco (palabras desde A000)
+# y un puntero de RAM. La palabra del directorio apunta a la ficha del juego,
+# cuya primera palabra es donde empiezan sus patrones de 16x16 (32 bytes: las
+# dos columnas de 8 una tras otra, como el VDP). p00:4BFB carga N patrones y
+# los guarda ESPEJADOS. Los N de cada juego, de las llamadas a p00:4BFB
+# (A = juego, B = N); vale el mayor.
+PATRONES = {0: 0x43, 1: 0x15, 2: 0x0B, 3: 0x05, 4: 0x11, 6: 0x11, 7: 0x06,
+            8: 0x0D, 9: 0x08, 11: 0x1E}
+TABLA_JUEGOS = 0xE6F0
+
+
+def juego(rom, n):
+    """(banco, indice, puntero RAM, ficha, inicio de los patrones)."""
+    a = 0xB700 + (TABLA_JUEGOS + 4 * n - 0xE480)
+    banco, idx = byte(rom, 13, a), byte(rom, 13, a + 1)
+    ram = byte(rom, 13, a + 2) | byte(rom, 13, a + 3) << 8
+    ficha = palabra(rom, banco, 0xA000 + 2 * idx)
+    return banco, idx, ram, ficha, palabra(rom, banco, ficha)
+
+
+def patron(rom, banco, a):
+    """Un patron de 16x16 como 16 filas de 16 bits (columna izquierda, los 16
+    bytes primeros; la derecha, los 16 siguientes)."""
+    return [byte(rom, banco, a + y) << 8 | byte(rom, banco, a + 16 + y) for y in range(16)]
