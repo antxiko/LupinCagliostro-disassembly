@@ -1,5 +1,7 @@
 # Zonas del banco 2 donde el trazador NO puede entrar: las tablas
 # de saltos (tools/cartucho_datos.py, ZONAS_TABLA).
+0x9d59 0x9d69   tabla de 8 palabras que salta p02:9C52 (bytes de musica por sus 3 bits altos)
+0x9dca 0x9dea   tabla de 16 palabras que salta p02:9DF6 (ordenes de musica E0-FF)
 0x8014 0x801a   tabla en linea de 3 saltos (call de p02:8011)
 0x807d 0x8089   tabla en linea de 6 saltos (call de p02:807A)
 0x82e5 0x82ed   tabla en linea de 4 saltos (call de p02:82E2)

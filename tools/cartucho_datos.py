@@ -37,7 +37,20 @@ TABLA_EN_LINEA = {0x447D}
 # tareas se encolan con `ld hl,tarea / call 4A98`: cada una es una entrada.
 ENCOLA = {0x4A98}
 
+def _tabla(banco, org, ini, n):
+    """Las n palabras de una tabla de saltos del banco, leida en la ROM."""
+    from os.path import dirname, join
+    rom = open(join(dirname(dirname(__file__)), "cagliostro.rom"), "rb").read()
+    o = banco * 0x2000 - org
+    return sorted({rom[o + ini + 2 * i] | rom[o + ini + 2 * i + 1] << 8 for i in range(n)})
+
+
 TABLAS = {
+    # el motor de musica, p02:9C43: los 3 bits altos del byte de la voz (x2)
+    # indexan las 8 palabras de p02:9D59 (p02:9F2D las lee) y `jp (iy)`
+    (2, 0x9C52): _tabla(2, 0x8000, 0x9D59, 8),
+    # p02:9DEA: las ordenes E0-FF, el nibble bajo (x2) en las 16 de p02:9DCA
+    (2, 0x9DF6): _tabla(2, 0x8000, 0x9DCA, 16),
     # p00:41A0 es el `jp (hl)` del planificador: sus destinos son las tareas
     # de ENCOLA (y 0x4AB9, el `ret` con el que se rellena la cola vacia)
     (0, 0x41A0): [0x4AB9],
@@ -45,4 +58,7 @@ TABLAS = {
 NO_VUELVE = set()
 TEXTO_EN_LINEA = set()
 VARIABLES = {}
-ZONAS_TABLA = []
+ZONAS_TABLA = [
+    (2, 0x9D59, 0x9D69, "tabla de 8 palabras que salta p02:9C52 (bytes de musica por sus 3 bits altos)"),
+    (2, 0x9DCA, 0x9DEA, "tabla de 16 palabras que salta p02:9DF6 (ordenes de musica E0-FF)"),
+]
