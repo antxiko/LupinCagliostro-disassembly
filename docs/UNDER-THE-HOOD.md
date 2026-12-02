@@ -36,6 +36,8 @@ game:
 
 - stage 1's starting room, drawn from the ROM, is **byte for byte** the VRAM the game leaves at p00:50D2
   (`tests/test_formatos.py`);
+- Lupin's 67 patterns that p00:4BFB leaves in RAM (mirrored) and the texts p00:5874 paints are what the decoders
+  read (`tests/test_ejecutado.py`);
 - the passwords `tools/contrasena.py` generates are accepted by the game's own routine (p01:64CD) run: 49 of
   49, and one changed letter gives an error (`tests/test_contrasena.py`);
 - the PSG of the 8 songs, frame by frame, is openMSX's (Sony HB-F900): **0 different writes**

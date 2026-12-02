@@ -1,10 +1,25 @@
 # Curiosidades
 
-## Una música que nunca se repite entera
+## Los fallos
+
+Lo que el cartucho hace mal, medido.
+
+### Patrones de más, leídos de lo que viene detrás
+
+Dos fases cargan a la RAM más patrones de los que tiene su juego de sprites. p00:43C6 pide 13 del juego 8, que
+tiene 10, y p00:4361 pide 30 del juego 11, que tiene 28. Los que sobran son los primeros bytes de lo que viene
+detrás en la ROM.
+
+### Una música que se desfasa
 
 La música 4, la de la esfera del reloj, tiene tres voces que dan la vuelta a ritmos distintos: la voz 5 cada
 **2.880** cuadros y las voces 1 y 3 cada **2.890** (medido con el estado de cada voz en `tools/musica.py`). Cada
 vuelta se desfasan diez cuadros más, y la canción entera no vuelve a coincidir nunca. La MP3 lleva una vuelta.
+
+### CALIOSTRO, sin la G
+
+El final dice "LUPIN, VOUS VOYEZ LE TRESOR DU CHATEAU **CALIOSTRO**": falta la G. Y el "RIEN DE SERVICE" no es
+francés de verdad: mezcla *de rien* («de nada») con *à votre service* («a su servicio»).
 
 ## Dos músicas que nadie pide
 
@@ -22,21 +37,10 @@ operando del código apunta ahí.
 Los bancos 5, 7 y 14 también llevan algo detrás de lo último que usan: trozos con la forma del RLE de una imagen
 o de una lista. No son copia de ningún otro banco y nadie los apunta.
 
-## CALIOSTRO
-
-El final dice "LUPIN, VOUS VOYEZ LE TRESOR DU CHATEAU **CALIOSTRO**": falta la G. Y el "RIEN DE SERVICE" no es
-francés de verdad: mezcla *de rien* («de nada») con *à votre service* («a su servicio»).
-
 ## Los F0 que no se leen
 
 Las imágenes acaban en F0. Pero las que llenan la pantalla entera (Clarisse y el lago) no llegan a leerlo: el
 descompresor acaba cuando el rectángulo está lleno (p00:5660). El F0 está, en p13:A138 y p15:ACB4.
-
-## Patrones de más
-
-Dos fases cargan a la RAM más patrones de los que tiene su juego de sprites. p00:43C6 pide 13 del juego 8, que
-tiene 10, y p00:4361 pide 30 del juego 11, que tiene 28. Los que sobran son los primeros bytes de lo que viene
-detrás en la ROM.
 
 ## Una casilla que nadie rellena
 

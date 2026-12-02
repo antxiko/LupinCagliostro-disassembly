@@ -1,10 +1,25 @@
 # Curiosities
 
-## A song that never repeats whole
+## The bugs
+
+What the cartridge gets wrong, measured.
+
+### Extra patterns, read from whatever follows
+
+Two stages load into RAM more patterns than their sprite set has. p00:43C6 asks for 13 of set 8, which has 10,
+and p00:4361 asks for 30 of set 11, which has 28. The extra ones are the first bytes of whatever follows in the
+ROM.
+
+### A song that drifts
 
 Song 4, the clock-face one, has three voices that loop at different rates: voice 5 every **2,880** frames and
 voices 1 and 3 every **2,890** (measured with each voice's state in `tools/musica.py`). Each loop they drift ten
 more frames apart, and the whole song never lines up again. The MP3 holds one loop.
+
+### CALIOSTRO, without the G
+
+The ending reads "LUPIN, VOUS VOYEZ LE TRESOR DU CHATEAU **CALIOSTRO**": the G is missing. And "RIEN DE SERVICE"
+is not real French: it mixes *de rien* ("you're welcome") with *à votre service* ("at your service").
 
 ## Two songs nobody asks for
 
@@ -21,21 +36,10 @@ and this stayed behind its own data. No word of its directory and no operand in 
 Banks 5, 7 and 14 also carry something after the last thing they use: pieces shaped like the RLE of a picture or
 of a list. They are not a copy of any other bank and nothing points to them.
 
-## CALIOSTRO
-
-The ending reads "LUPIN, VOUS VOYEZ LE TRESOR DU CHATEAU **CALIOSTRO**": the G is missing. And "RIEN DE SERVICE"
-is not real French: it mixes *de rien* ("you're welcome") with *à votre service* ("at your service").
-
 ## The F0s that are never read
 
 Pictures end in F0. But the ones that fill the whole screen (Clarisse and the lake) never reach it: the
 decompressor stops when the rectangle is full (p00:5660). The F0 is there, at p13:A138 and p15:ACB4.
-
-## Extra patterns
-
-Two stages load into RAM more patterns than their sprite set has. p00:43C6 asks for 13 of set 8, which has 10,
-and p00:4361 asks for 30 of set 11, which has 28. The extra ones are the first bytes of whatever follows in the
-ROM.
 
 ## A box nobody fills
 

@@ -315,7 +315,7 @@ L 0x6A2D lupin_normal
 C 0x6A2D E1D1 = E1D2 = 0
 C 0x6A34 E1C0: no mira la direccion
 C 0x6A3A la direccion (C199): por la tabla de detras
-C 0x6A5A con E1C9 (el fundido del logo? no: aqui la marca de la habitacion)...
+C 0x6A5A con E1C9 (las cinco marcas de la fase 2, p02:9007)...
 C 0x6A60 lo de delante abajo (direccion + 2)
 C 0x6A6C 7: p01:6CD8
 C 0x6A76 lo de delante abajo

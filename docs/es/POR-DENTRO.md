@@ -36,6 +36,8 @@ textos en números de loseta y la música (tabla de canciones en B008): todos en
 
 - la habitación de salida de la fase 1, dibujada desde la ROM, es **byte a byte** la VRAM que deja el juego en
   p00:50D2 (`tests/test_formatos.py`);
+- los 67 patrones de Lupin que p00:4BFB deja en la RAM (espejados) y los textos que pinta p00:5874 son los que
+  leen los decodificadores (`tests/test_ejecutado.py`);
 - las contraseñas que genera `tools/contrasena.py` las acepta la rutina del juego (p01:64CD) ejecutada: 49 de
   49, y una letra cambiada da error (`tests/test_contrasena.py`);
 - el PSG de las 8 músicas, cuadro a cuadro, es el de openMSX (Sony HB-F900): **0 escrituras distintas**

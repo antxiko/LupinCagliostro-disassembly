@@ -1477,7 +1477,7 @@ DATA_tabla_6A44:
 
 
 L_6A5A:
-	ld a,(0e1c9h)		;6a5a   ; con E1C9 (el fundido del logo? no: aqui la marca de la habitacion)...
+	ld a,(0e1c9h)		;6a5a   ; con E1C9 (las cinco marcas de la fase 2, p02:9007)...
 	or a			;6a5d
 	jr z,L_6A76		;6a5e   ; sin E1C9
 	ld a,(0e1abh)		;6a60   ; lo de delante abajo (direccion + 2)
