@@ -1,0 +1,6 @@
+# Puntos de entrada del banco 5. Los escribe tools/cartucho.py
+# (`make semillas`), que sigue el flujo por el cartucho entero
+# llevando la cuenta de los bancos. Los saltos dentro del propio
+# banco los encuentra z80trace.py solo.
+# Ninguno: en este banco no se ejecuta nada.
+!novuelve 0x447d   # detras del call, una tabla de saltos en linea

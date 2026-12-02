@@ -1,0 +1,167 @@
+# Puntos de entrada del banco 2. Los escribe tools/cartucho.py
+# (`make semillas`), que sigue el flujo por el cartucho entero
+# llevando la cuenta de los bancos. Los saltos dentro del propio
+# banco los encuentra z80trace.py solo.
+!novuelve 0x447d   # detras del call, una tabla de saltos en linea
+0x8000   # tarea encolada en p00:54EB
+0x801a   # tabla en linea de p02:8011
+0x8027   # tabla en linea de p02:8011
+0x8077   # tabla en linea de p02:8011
+0x8089   # tabla en linea de p02:807A
+0x80b8   # tabla en linea de p02:807A
+0x8106   # tabla en linea de p02:807A
+0x810a   # tabla en linea de p02:807A
+0x810e   # tarea encolada en p00:52BD
+0x81ef   # tarea encolada en p02:8213
+0x8265   # tarea encolada en p02:828A
+0x82f0   # tabla en linea de p02:82E2
+0x8310   # tabla en linea de p02:82E2
+0x832a   # tabla en linea de p02:82E2
+0x8345   # tabla en linea de p02:82E2
+0x835e   # tabla en linea de p02:82FD
+0x835f   # tabla en linea de p02:82FD
+0x8360   # tabla en linea de p02:82FD
+0x8361   # tabla en linea de p02:82FD
+0x836a   # tabla en linea de p02:82FD
+0x836c   # tabla en linea de p02:82FD
+0x836e   # tabla en linea de p02:82FD
+0x8370   # tabla en linea de p02:82FD
+0x83af   # tarea encolada en p00:52E6
+0x84e6   # tabla en linea de p02:84D7
+0x84e9   # tabla en linea de p02:84D7
+0x84ea   # tabla en linea de p02:84D7
+0x84f0   # tarea encolada en p02:8D98
+0x8548   # tabla en linea de p02:8539
+0x8558   # tabla en linea de p02:8539
+0x8561   # tabla en linea de p02:8539
+0x85cb   # tarea encolada en p01:752F
+0x8600   # tarea encolada en p02:8645
+0x865a   # tarea encolada en p02:8BD1
+0x86a8   # tabla en linea de p02:8699
+0x86b4   # tabla en linea de p02:8699
+0x86e0   # tabla en linea de p02:8699
+0x8741   # tabla en linea de p02:8699
+0x8787   # tabla en linea de p02:8699
+0x87c4   # tabla en linea de p02:87B5
+0x8837   # tabla en linea de p02:87B5
+0x883e   # tabla en linea de p02:87B5
+0x8845   # tabla en linea de p02:87B5
+0x8857   # tabla en linea de p02:87B5
+0x885a   # tabla en linea de p02:87B5
+0x886e   # tabla en linea de p02:8699
+0x88c2   # call desde p01:7C14
+0x897b   # tarea encolada en p00:5320
+0x899b   # tabla en linea de p02:898C
+0x89a7   # tabla en linea de p02:898C
+0x89ca   # tabla en linea de p02:898C
+0x8a21   # tabla en linea de p02:898C
+0x8a59   # tabla en linea de p02:898C
+0x8a6b   # tabla en linea de p02:8A5C
+0x8ad6   # tabla en linea de p02:8A5C
+0x8add   # tabla en linea de p02:8A5C
+0x8af1   # tabla en linea de p02:8A5C
+0x8af4   # tabla en linea de p02:8A5C
+0x8b00   # tabla en linea de p02:898C
+0x8b26   # tarea encolada en p00:5332
+0x8b34   # tabla en linea de p02:8B29
+0x8b72   # tabla en linea de p02:8B29
+0x8bd8   # tabla en linea de p02:8B29
+0x8bfe   # tabla en linea de p02:8B29
+0x8bff   # tarea encolada en p00:5343
+0x8c13   # tabla en linea de p02:8C02
+0x8c1f   # tabla en linea de p02:8C02
+0x8c88   # tabla en linea de p02:8C02
+0x8d7c   # tabla en linea de p02:8C02
+0x8da7   # tabla en linea de p02:8C02
+0x8ddd   # tabla en linea de p02:8C02
+0x8de9   # tabla en linea de p02:8C02
+0x8e86   # tarea encolada en p00:5213
+0x8e98   # tabla en linea de p02:8E89
+0x8e9c   # tabla en linea de p02:8E89
+0x8ea0   # tabla en linea de p02:8E89
+0x8ea4   # tabla en linea de p02:8E89
+0x8ea8   # tabla en linea de p02:8E89
+0x8ebf   # tarea encolada en p00:53A2
+0x8ecb   # tabla en linea de p02:8EC2
+0x8ed6   # tabla en linea de p02:8EC2
+0x8f78   # tabla en linea de p02:8EC2
+0x9007   # tarea encolada en p00:5482
+0x9015   # tabla en linea de p02:900A
+0x901a   # tabla en linea de p02:900A
+0x9026   # tabla en linea de p02:900A
+0x904b   # tabla en linea de p02:9040
+0x904f   # tabla en linea de p02:9040
+0x905e   # tabla en linea de p02:9040
+0x9062   # tabla en linea de p02:9040
+0x908a   # tabla en linea de p02:907F
+0x908f   # tabla en linea de p02:907F
+0x909b   # tabla en linea de p02:907F
+0x90b5   # tarea encolada en p00:5491
+0x9143   # tarea encolada en p00:53DB
+0x916c   # tarea encolada en p00:53FC
+0x9195   # call desde p01:60B1
+0x91a5   # call desde p01:60A9
+0x91b9   # tarea encolada en p00:5418
+0x91de   # tarea encolada en p00:544A
+0x9204   # tarea encolada en p00:5385
+0x922a   # tarea encolada en p00:5474
+0x925e   # tarea encolada en p00:54D9
+0x926c   # tabla en linea de p02:9261
+0x92b0   # tabla en linea de p02:9261
+0x92db   # tabla en linea de p02:9261
+0x92fa   # tabla en linea de p02:9261
+0x935a   # tarea encolada en p02:92A6
+0x9390   # tarea encolada en p02:93BF
+0x93c7   # tarea encolada en p00:5393
+0x93d5   # tabla en linea de p02:93CA
+0x93db   # tabla en linea de p02:93CA
+0x93fe   # tabla en linea de p02:93EF
+0x9402   # tabla en linea de p02:93EF
+0x941a   # tabla en linea de p02:93CA
+0x9458   # tabla en linea de p02:9449
+0x9461   # tabla en linea de p02:9449
+0x9478   # tabla en linea de p02:93CA
+0x949a   # tarea encolada en p00:542E
+0x94aa   # tabla en linea de p02:949D
+0x94b7   # tabla en linea de p02:949D
+0x94e5   # tabla en linea de p02:949D
+0x952d   # tabla en linea de p02:949D
+0x955b   # tabla en linea de p02:949D
+0x9589   # tarea encolada en p00:5364
+0x95b8   # tabla en linea de p02:95A9
+0x95c8   # tabla en linea de p02:95BD
+0x95c9   # tabla en linea de p02:95BD
+0x95e5   # tabla en linea de p02:95BD
+0x9601   # tabla en linea de p02:95BD
+0x961d   # tabla en linea de p02:95A9
+0x962d   # tabla en linea de p02:9622
+0x962e   # tabla en linea de p02:9622
+0x964a   # tabla en linea de p02:9622
+0x9666   # tabla en linea de p02:9622
+0x9681   # tabla en linea de p02:95A9
+0x971b   # tabla en linea de p02:970A
+0x9728   # tabla en linea de p02:970A
+0x9730   # tabla en linea de p02:970A
+0x9735   # tabla en linea de p02:970A
+0x973d   # tabla en linea de p02:970A
+0x97e8   # tarea encolada en p00:5458
+0x985c   # tarea encolada en p00:5356
+0x9883   # tarea encolada en p02:98BE
+0x98d2   # call desde p01:7FC8
+0x9946   # call desde p00:437B
+0x9987   # call desde p00:4744
+0x999c   # tarea encolada en p00:5349
+0x99b0   # tabla en linea de p02:99A7
+0x99b1   # tabla en linea de p02:99A7
+0x99db   # tabla en linea de p02:99A7
+0x9a01   # call desde p01:63A0
+0x9b2a   # call desde p01:648D
+0x9b3f   # call desde p00:5E42
+0x9b43   # call desde p01:61B4
+0x9b47   # call desde p00:57BD
+0x9b68   # call desde p00:40B6
+0x9b71   # call desde p00:40AD
+0x9b87   # call desde p00:45C4
+0x9c13   # call desde p00:4021
+0x9d40   # call desde p00:4277
+0x9d4d   # call desde p00:42AB

@@ -1,0 +1,17 @@
+# Zonas del banco 0 donde el trazador NO puede entrar: las tablas
+# de saltos (tools/cartucho_datos.py, ZONAS_TABLA).
+0x415b 0x416b   tabla en linea de 8 saltos (call de p00:4158)
+0x44e4 0x44ea   tabla en linea de 3 saltos (call de p00:44E1)
+0x464d 0x4655   tabla en linea de 4 saltos (call de p00:464A)
+0x4661 0x4669   tabla en linea de 4 saltos (call de p00:465E)
+0x4785 0x4795   tabla en linea de 8 saltos (call de p00:4782)
+0x4b02 0x4b1a   tabla en linea de 12 saltos (call de p00:4AFF)
+0x4e55 0x4e63   tabla en linea de 7 saltos (call de p00:4E52)
+0x51d2 0x520e   tabla en linea de 30 saltos (call de p00:51CF)
+0x55af 0x55b5   tabla en linea de 3 saltos (call de p00:55AC)
+0x55e5 0x55eb   tabla en linea de 3 saltos (call de p00:55E2)
+0x5691 0x569d   tabla en linea de 6 saltos (call de p00:568E)
+0x5b17 0x5b1b   tabla en linea de 2 saltos (call de p00:5B14)
+0x5b8b 0x5ba1   tabla en linea de 11 saltos (call de p00:5B88)
+0x5bc6 0x5c08   tabla en linea de 33 saltos (call de p00:5BC3)
+0x5d24 0x5d46   tabla en linea de 17 saltos (call de p00:5D21)

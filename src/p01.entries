@@ -1,0 +1,168 @@
+# Puntos de entrada del banco 1. Los escribe tools/cartucho.py
+# (`make semillas`), que sigue el flujo por el cartucho entero
+# llevando la cuenta de los bancos. Los saltos dentro del propio
+# banco los encuentra z80trace.py solo.
+!novuelve 0x447d   # detras del call, una tabla de saltos en linea
+0x6001   # p00:5FFD sigue de largo (el codigo cruza la frontera de banco)
+0x60d7   # tarea encolada en p00:5FD2
+0x6101   # call desde p00:41D1
+0x6161   # call desde p00:41CB
+0x61c5   # call desde p00:420C
+0x6349   # call desde p00:41BF
+0x649b   # jp desde p00:5EEF
+0x6515   # tabla en linea de p01:6500
+0x6524   # tabla en linea de p01:6500
+0x652f   # tabla en linea de p01:6500
+0x6540   # tabla en linea de p01:6500
+0x6559   # tabla en linea de p01:6500
+0x6565   # tabla en linea de p01:6500
+0x6578   # tabla en linea de p01:6500
+0x65a8   # tabla en linea de p01:6593
+0x65ac   # tabla en linea de p01:6593
+0x65b1   # tabla en linea de p01:6593
+0x65b5   # tabla en linea de p01:6593
+0x65b9   # tabla en linea de p01:6593
+0x65bd   # tabla en linea de p01:6593
+0x65c5   # tabla en linea de p01:6593
+0x65c9   # tabla en linea de p01:6593
+0x65ee   # call desde p00:4397
+0x667f   # tabla en linea de p01:666A
+0x6688   # tabla en linea de p01:666A
+0x6691   # tabla en linea de p01:666A
+0x6699   # tabla en linea de p01:666A
+0x66a2   # tabla en linea de p01:666A
+0x66b2   # tabla en linea de p01:666A
+0x66bc   # tabla en linea de p01:666A
+0x66c4   # tabla en linea de p01:666A
+0x66cc   # tabla en linea de p01:666A
+0x671d   # call desde p00:43A8
+0x6742   # call desde p00:5DEE
+0x674f   # tarea encolada en p00:4E2A
+0x676c   # tabla en linea de p01:6761
+0x6770   # tabla en linea de p01:6761
+0x6772   # tabla en linea de p01:6761
+0x677d   # tabla en linea de p01:6761
+0x6863   # tabla en linea de p01:6858
+0x6890   # tabla en linea de p01:6877
+0x6899   # tabla en linea de p01:6877
+0x68a2   # tabla en linea de p01:6858
+0x68cf   # tabla en linea de p01:68B6
+0x68d7   # tabla en linea de p01:68B6
+0x6904   # tabla en linea de p01:68F9
+0x6909   # tabla en linea de p01:68F9
+0x690e   # tabla en linea de p01:68F9
+0x6913   # tabla en linea de p01:68F9
+0x696e   # tabla en linea de p01:6963
+0x6975   # tabla en linea de p01:6963
+0x69c5   # tabla en linea de p01:69BA
+0x69cf   # tabla en linea de p01:69BA
+0x69f3   # tabla en linea de p01:68B6
+0x6a5a   # tabla en linea de p01:6A41
+0x6aae   # tabla en linea de p01:6A41
+0x6c29   # tabla en linea de p01:6A41
+0x6c41   # tabla en linea de p01:6A41
+0x6c6f   # tabla en linea de p01:6A41
+0x6ce1   # tabla en linea de p01:6CAC
+0x6df8   # tabla en linea de p01:6DED
+0x6e15   # tabla en linea de p01:6DED
+0x6e2b   # tabla en linea de p01:6DED
+0x6e38   # tabla en linea de p01:6DED
+0x6e44   # tabla en linea de p01:6E3B
+0x6e51   # tabla en linea de p01:6E3B
+0x6e61   # tabla en linea de p01:6E3B
+0x6e7c   # tabla en linea de p01:6CAC
+0x6ebd   # tabla en linea de p01:6CAC
+0x6efe   # tabla en linea de p01:6CAC
+0x6f3f   # tabla en linea de p01:6CAC
+0x6f95   # tabla en linea de p01:6CAC
+0x6f9c   # tabla en linea de p01:6CAC
+0x6fae   # tabla en linea de p01:6FA3
+0x6fd6   # tabla en linea de p01:6FA3
+0x6ff0   # tabla en linea de p01:6FA3
+0x7020   # tabla en linea de p01:6FA3
+0x7057   # tabla en linea de p01:6CAC
+0x70a2   # tabla en linea de p01:7087
+0x70cb   # tabla en linea de p01:7087
+0x70d0   # tabla en linea de p01:7087
+0x70d5   # tabla en linea de p01:7087
+0x70da   # tabla en linea de p01:7087
+0x70df   # tabla en linea de p01:7087
+0x70e4   # tabla en linea de p01:7087
+0x70e9   # tabla en linea de p01:7087
+0x70ee   # tabla en linea de p01:7087
+0x70f3   # tabla en linea de p01:7087
+0x72c7   # tabla en linea de p01:72B6
+0x72d6   # tabla en linea de p01:72B6
+0x72e5   # tabla en linea de p01:72B6
+0x72f8   # tabla en linea de p01:72B6
+0x7394   # tabla en linea de p01:738B
+0x73aa   # tabla en linea de p01:7397
+0x73b7   # tabla en linea de p01:7397
+0x73d1   # tabla en linea de p01:7397
+0x73e8   # tabla en linea de p01:7397
+0x7413   # tabla en linea de p01:7397
+0x7429   # call desde p02:990E
+0x7434   # tabla en linea de p01:738B
+0x7442   # tabla en linea de p01:7437
+0x7473   # tabla en linea de p01:7437
+0x7483   # tabla en linea de p01:7437
+0x74a4   # tabla en linea de p01:7437
+0x74b4   # tabla en linea de p01:738B
+0x74ce   # tabla en linea de p01:74C3
+0x7512   # tabla en linea de p01:74C3
+0x751f   # tabla en linea de p01:74C3
+0x753c   # tabla en linea de p01:74C3
+0x7587   # tabla en linea de p01:757C
+0x7588   # tabla en linea de p01:757C
+0x758d   # tabla en linea de p01:757C
+0x75d8   # tabla en linea de p01:75CD
+0x75e2   # tabla en linea de p01:75CD
+0x7620   # tabla en linea de p01:75CD
+0x7661   # tarea encolada en p00:5220
+0x7677   # tabla en linea de p01:7664
+0x7683   # tabla en linea de p01:7664
+0x7698   # tabla en linea de p01:7664
+0x7699   # tabla en linea de p01:7664
+0x76bb   # tabla en linea de p01:7664
+0x76f7   # tabla en linea de p01:7664
+0x7726   # tabla en linea de p01:7664
+0x77a9   # tabla en linea de p01:7664
+0x77d4   # tabla en linea de p01:77C5
+0x77d9   # tabla en linea de p01:77C5
+0x77de   # tabla en linea de p01:77C5
+0x7868   # tabla en linea de p01:77C5
+0x786f   # tabla en linea de p01:77C5
+0x7891   # tabla en linea de p01:77C5
+0x78ce   # tarea encolada en p00:523D
+0x79b2   # call desde p02:812C
+0x79cb   # tabla en linea de p01:79BC
+0x79ce   # tabla en linea de p01:79BC
+0x7a3a   # tabla en linea de p01:79BC
+0x7a41   # tabla en linea de p01:79BC
+0x7a48   # tabla en linea de p01:79BC
+0x7a4f   # tabla en linea de p01:79BC
+0x7a55   # call desde p02:86FC
+0x7a7c   # call desde p02:990B
+0x7a86   # tarea encolada en p00:525A
+0x7b6b   # call desde p02:816C
+0x7b98   # tarea encolada en p00:527C
+0x7d30   # tabla en linea de p01:7D21
+0x7d33   # tabla en linea de p01:7D21
+0x7d34   # tabla en linea de p01:7D21
+0x7d3b   # tabla en linea de p01:7D21
+0x7d47   # call desde p02:845B
+0x7d67   # tarea encolada en p00:528E
+0x7d7c   # tabla en linea de p01:7D71
+0x7e0c   # tabla en linea de p01:7D71
+0x7e3d   # tabla en linea de p01:7D71
+0x7e9f   # tabla en linea de p01:7E90
+0x7ea4   # tabla en linea de p01:7E90
+0x7ecd   # tabla en linea de p01:7E90
+0x7ed5   # tabla en linea de p01:7D71
+0x7ef2   # tarea encolada en p00:52A0
+0x7f05   # tabla en linea de p01:7EFC
+0x7f63   # tabla en linea de p01:7EFC
+0x7fc8   # tabla en linea de p01:7FB9
+0x7fce   # tabla en linea de p01:7FB9
+0x7ff7   # tabla en linea de p01:7FB9
+0x7fff   # tabla en linea de p01:7EFC

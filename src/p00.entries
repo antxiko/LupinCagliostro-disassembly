@@ -1,0 +1,172 @@
+# Puntos de entrada del banco 0. Los escribe tools/cartucho.py
+# (`make semillas`), que sigue el flujo por el cartucho entero
+# llevando la cuenta de los bancos. Los saltos dentro del propio
+# banco los encuentra z80trace.py solo.
+!novuelve 0x447d   # detras del call, una tabla de saltos en linea
+0x4010   # interrupcion: p00:405E pone `jp 0x4010` en H.TIMI
+0x4048   # INIT de la cabecera (p00:4002)
+0x416b   # tabla en linea de p00:4158
+0x4170   # tabla en linea de p00:4158
+0x4175   # tabla en linea de p00:4158
+0x417a   # tabla en linea de p00:4158
+0x417f   # tabla en linea de p00:4158
+0x4184   # tabla en linea de p00:4158
+0x4189   # tabla en linea de p00:4158
+0x418e   # call desde p01:630E
+0x419b   # call desde p01:6018
+0x4208   # tabla en linea de p00:4158
+0x4475   # call desde p01:62E4
+0x447d   # call desde p01:6500
+0x4490   # call desde p01:664A
+0x4498   # call desde p01:6610
+0x44b4   # call desde p01:6035
+0x44b9   # call desde p01:6472
+0x44ea   # tabla en linea de p00:44E1
+0x44fe   # tabla en linea de p00:44E1
+0x4512   # tabla en linea de p00:44E1
+0x4559   # call desde p02:9988
+0x45be   # call desde p01:6485
+0x45da   # call desde p01:61D0
+0x4623   # call desde p02:9533
+0x4655   # tabla en linea de p00:464A
+0x4658   # tabla en linea de p00:464A
+0x4659   # tabla en linea de p00:464A
+0x4669   # tabla en linea de p00:465E
+0x466a   # tabla en linea de p00:465E
+0x466e   # tabla en linea de p00:465E
+0x466f   # tabla en linea de p00:465E
+0x4670   # tabla en linea de p00:464A
+0x468f   # call desde p01:649B
+0x469b   # call desde p01:6361
+0x46a7   # call desde p01:64A9
+0x46c1   # call desde p01:6713
+0x4718   # call desde p01:6349
+0x4748   # tarea encolada en p00:4E30
+0x4795   # tabla en linea de p00:4782
+0x47b5   # tabla en linea de p00:4782
+0x47c8   # tabla en linea de p00:4782
+0x47e8   # tabla en linea de p00:4782
+0x47fb   # tabla en linea de p00:4782
+0x480e   # tabla en linea de p00:4782
+0x4820   # tabla en linea de p00:4782
+0x4831   # tabla en linea de p00:4782
+0x48db   # call desde p02:871F
+0x48ec   # call desde p02:8069
+0x48fd   # call desde p02:81B3
+0x4930   # call desde p01:61F7
+0x493a   # call desde p01:620C
+0x4993   # jp desde p02:9B61
+0x4a98   # call desde p01:7FFB
+0x4ab9   # tabla de p00:41A0
+0x4aba   # call desde p01:6152
+0x4b1a   # tabla en linea de p00:4AFF
+0x4b1f   # tabla en linea de p00:4AFF
+0x4b24   # tabla en linea de p00:4AFF
+0x4b29   # tabla en linea de p00:4AFF
+0x4c77   # call desde p01:633F
+0x4d36   # call desde p01:630B
+0x4d78   # call desde p01:61C5
+0x4d8c   # call desde p01:610B
+0x4db3   # call desde p01:61C8
+0x4e1e   # call desde p01:72A7
+0x4e63   # tabla en linea de p00:4E52
+0x4ed8   # tabla en linea de p00:4E52
+0x4ee4   # tabla en linea de p00:4E52
+0x4f01   # tabla en linea de p00:4E52
+0x4f0d   # tabla en linea de p00:4E52
+0x4f27   # tabla en linea de p00:4E52
+0x4f43   # tabla en linea de p00:4E52
+0x4fcd   # call desde p02:9079
+0x520e   # tabla en linea de p00:51CF
+0x521b   # tabla en linea de p00:51CF
+0x522d   # tabla en linea de p00:51CF
+0x524a   # tabla en linea de p00:51CF
+0x5267   # tabla en linea de p00:51CF
+0x5284   # tabla en linea de p00:51CF
+0x5296   # tabla en linea de p00:51CF
+0x52a8   # tabla en linea de p00:51CF
+0x52c5   # tabla en linea de p00:51CF
+0x52ee   # tabla en linea de p00:51CF
+0x530b   # tabla en linea de p00:51CF
+0x5328   # tabla en linea de p00:51CF
+0x533a   # tabla en linea de p00:51CF
+0x5351   # tabla en linea de p00:51CF
+0x535e   # tabla en linea de p00:51CF
+0x536c   # tabla en linea de p00:51CF
+0x538d   # tabla en linea de p00:51CF
+0x539b   # tabla en linea de p00:51CF
+0x53c2   # tabla en linea de p00:51CF
+0x53e3   # tabla en linea de p00:51CF
+0x5404   # tabla en linea de p00:51CF
+0x5420   # tabla en linea de p00:51CF
+0x5436   # tabla en linea de p00:51CF
+0x5452   # tabla en linea de p00:51CF
+0x5460   # tabla en linea de p00:51CF
+0x547c   # tabla en linea de p00:51CF
+0x548a   # tabla en linea de p00:51CF
+0x54c7   # tabla en linea de p00:51CF
+0x54e1   # tabla en linea de p00:51CF
+0x5500   # call desde p02:9113
+0x5586   # call desde p02:90B9
+0x5594   # call desde p01:6480
+0x55b5   # tabla en linea de p00:55AC
+0x55ba   # tabla en linea de p00:55AC
+0x55bf   # tabla en linea de p00:55AC
+0x55eb   # tabla en linea de p00:55E2
+0x55ef   # tabla en linea de p00:55E2
+0x55fb   # tabla en linea de p00:55E2
+0x569d   # tabla en linea de p00:568E
+0x56a0   # tabla en linea de p00:568E
+0x56b7   # tabla en linea de p00:568E
+0x56c8   # tabla en linea de p00:568E
+0x56d8   # tabla en linea de p00:568E
+0x56e8   # tabla en linea de p00:568E
+0x57cc   # call desde p01:6490
+0x57d1   # call desde p01:62D7
+0x57d6   # call desde p01:6435
+0x57d9   # call desde p01:672D
+0x581d   # call desde p01:65FD
+0x5822   # call desde p01:61F4
+0x5865   # call desde p01:60CD
+0x5874   # call desde p01:635E
+0x5881   # call desde p01:6202
+0x5885   # call desde p01:6083
+0x58a2   # call desde p01:7FD7
+0x5976   # call desde p02:80E3
+0x59b3   # call desde p01:7536
+0x5a04   # call desde p02:991E
+0x5a59   # call desde p02:80D6
+0x5ad5   # call desde p01:618D
+0x5b1b   # tabla en linea de p00:5B14
+0x5b4a   # tabla en linea de p00:5B14
+0x5b72   # call desde p02:80FD
+0x5ba1   # call desde p01:7FD2
+0x5c08   # tabla en linea de p00:5BC3
+0x5c1a   # tabla en linea de p00:5BC3
+0x5c1d   # tabla en linea de p00:5BC3
+0x5c21   # tabla en linea de p00:5B88
+0x5c25   # tabla en linea de p00:5BC3
+0x5c29   # tabla en linea de p00:5BC3
+0x5c2d   # tabla en linea de p00:5B88
+0x5c31   # tabla en linea de p00:5BC3
+0x5c35   # tabla en linea de p00:5BC3
+0x5c42   # tabla en linea de p00:5BC3
+0x5c46   # tabla en linea de p00:5BC3
+0x5c50   # tabla en linea de p00:5BC3
+0x5c54   # tabla en linea de p00:5B88
+0x5c5e   # tabla en linea de p00:5BC3
+0x5c90   # tarea encolada en p00:5CCB
+0x5d46   # tabla en linea de p00:5D21
+0x5d4a   # tabla en linea de p00:5D21
+0x5d50   # tabla en linea de p00:5D21
+0x5d5a   # tabla en linea de p00:5D21
+0x5d5e   # tabla en linea de p00:5D21
+0x5d6d   # tabla en linea de p00:5D21
+0x5d79   # tabla en linea de p00:5D21
+0x5d88   # tabla en linea de p00:5D21
+0x5d91   # tabla en linea de p00:5D21
+0x5d9b   # tabla en linea de p00:5D21
+0x5dac   # tabla en linea de p00:5D21
+0x5db8   # tabla en linea de p00:5D21
+0x5dc9   # tabla en linea de p00:5D21
+0x5f06   # call desde p01:7658
