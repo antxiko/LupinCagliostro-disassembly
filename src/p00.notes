@@ -1,4 +1,1945 @@
 # Notas del banco 00
+L 0x4010 interrupcion
+B 0x4010 La interrupcion de cada cuadro (INIT la engancha en H.TIMI). C183 manda: 0 no hace nada, 1 todo
+B 0x4010 (musica, reloj, teclas y sprites) y 2 solo la musica. Mientras trabaja deja C183 a 0, asi que
+B 0x4010 si llega otra interrupcion a medias no entra dos veces.
+C 0x4011 C183: que hace la interrupcion (0 nada, 1 todo, 2 solo musica)
+C 0x4015 con 0, nada
+C 0x4017 se guarda en C184 para reponerlo al final
+C 0x401B C183 = 0 mientras trabaja: que no entre otra encima
+C 0x401E el banco 15 (la musica) en 0xA000
+C 0x4021 un paso del motor de musica
+C 0x4024 repone el banco que hubiera en 0xA000 (la copia de E1A4)
+C 0x402D con 2, solo la musica
+C 0x4035 el reloj: cuadros y segundos (C192/C193)
+C 0x4038 lee el mando o el teclado a C198/C199
+C 0x403E C183 = 1 otra vez
+C 0x4043 mezcla el registro R en C191 (numeros al azar)
+L 0x4048 init
+B 0x4048 INIT (la cabecera apunta aqui). Pone la paleta a negro, engancha la interrupcion en H.TIMI,
+B 0x4048 pone la RAM de la pagina 2, los bancos 1 y 2 del mapper, limpia la RAM del juego, copia la tabla
+B 0x4048 de RAM del banco 13 (E480), pone el VDP del banco 15, la musica y se queda en el bucle principal.
+C 0x4048 la pila bajo C140
+C 0x404B los 16 colores de la paleta...
+C 0x404E ...a negro (D = color, A y E = 0)
+C 0x4058 C183 = 0: la interrupcion aun no hace nada
+C 0x405B F3DB (CLIKSW) = 0: sin clic de teclas
+C 0x405E `jp 4010h` en H.TIMI (FD9F)
+C 0x4069 FCAF (SCRMOD) = 5
+C 0x406E apaga la pantalla
+C 0x4071 RSLREG: los slots de las paginas
+C 0x4074 el slot de la pagina 1 (la del cartucho)...
+C 0x407B ...y si esta expandido (EXPTBL, FCC1+slot)
+C 0x4085 el subslot de la pagina 2 en SLTTBL (FCC5+slot)...
+C 0x408D ...para ENASLT con HL = 8000h: la pagina 2 del mismo slot que el cartucho, sus bancos
+C 0x4094 el banco 1 en 0x6000 (registro 6800-6FFF del ASCII8)
+C 0x4099 el banco 2 en 0x8000 (registro 7000-77FF); no se cambian nunca mas
+C 0x409E limpia C180-EFFF (2E80h bytes)
+C 0x40A7 la tabla de RAM: banco 13 B700-BFFF a E480
+C 0x40AA los registros del VDP y las direcciones de VRAM del banco 15
+C 0x40AD silencia la musica
+C 0x40B0 el banco 15 en 0xA000...
+C 0x40B3 ...y su directorio de musica (B000) a F200
+C 0x40BC la interrupcion ya trabaja
+C 0x40C2 E16B = 0 y E169 = 2
+L 0x40CD partida_nueva
+B 0x40CD Empieza una partida (y vuelve aqui tras GAME OVER, p00:41CE y p00:420F): limpia las variables,
+B 0x40CD dos vidas, la fase 0 (DAB1, el titulo) y entra en el bucle principal.
+C 0x40CD limpia E1A9-E1D6
+C 0x40D6 E171 = 2: las vidas (p00:41DA las descuenta)
+C 0x40DE E1C3 = E1C7 = 1
+C 0x40E9 limpia E39A-E3C9
+C 0x40F2 la puntuacion E163-E166 y E16D a 0
+C 0x40FE E16F = 6
+C 0x4107 a 0: DAB1 (fase: 0 es el titulo), DEDB (opcion del menu), E1A6 y E1A7 (los trucos de las contrasenas)
+L 0x4126 bucle_principal
+B 0x4126 El bucle principal: limpia la cola de tareas y, segun DAB1 (la fase) y DEDB (la opcion del menu),
+B 0x4126 va al titulo, a la pantalla de contrasena o a la fase; en la fase corre las tareas encoladas.
+C 0x4126 vacia la cola de tareas (todas a `ret`)
+C 0x4129 DAB1: la fase (0 = todavia en el titulo)
+C 0x412F DEDB: 0 GAME START, 1 PASS WORD START
+C 0x403B los sprites: si C50D, copia su tabla a la VRAM (p00:4DB3)
+C 0x4133 DEDB = 1: la pantalla de contrasena
+C 0x4135 DEDB = 0: el titulo y el menu (p00:41A1)
+C 0x413F DAAF: se acabaron las vidas
+C 0x4143 GAME OVER y partida nueva
+C 0x4146 DAAE: Lupin ha muerto
+C 0x414C resta una vida y repite la habitacion (p00:41D1)
+C 0x4151 calla la musica
+C 0x4154 la fase (1-7; la 8 es el final)...
+C 0x4158 ...por la tabla de detras: cada fase carga sus sprites y su musica y corre (p00:436F)
+L 0x416B fase_1
+L 0x4170 fase_2
+L 0x4175 fase_3
+L 0x417A fase_4
+L 0x417F fase_5
+L 0x4184 fase_6
+L 0x4189 fase_7
+L 0x418E azar
+C 0x418E C191 += R: el numero al azar se remueve cada cuadro y en cada consulta
+L 0x419B siguiente_tarea
+C 0x419C saca la siguiente tarea de la cola (p00:4A6E)...
+C 0x41A0 ...y salta a ella
+L 0x41A1 titulo_y_menu
+C 0x41A1 C50D = 0: la interrupcion no copia sprites
+C 0x41A5 el titulo (logo, Clarisse) hasta que se pulsa espacio
+C 0x41A8 el menu: GAME START o PASS WORD START
+C 0x41AB los 43h patrones del juego 0 (Lupin) a C50E
+L 0x41B8 pantalla_contrasena
+C 0x41BF la pantalla de contrasena con la interrupcion parada (C183 = 0)
+C 0x41C7 C50D: A = 1 vuelve a copiar sprites
+L 0x41CB game_over
+C 0x41CB la pantalla de GAME OVER (p01:6161) y vuelta a empezar
+L 0x41D1 muerte
+B 0x41D1 Lupin ha muerto (DAAE): resta una vida, salvo con el truco de la contrasena SQRAIQOMGO (E1A7);
+B 0x41D1 sin vidas marca DAAF (GAME OVER). Si quedan, repinta la habitacion y sigue.
+C 0x41D1 lo que se ve al morir (p01:6101)
+C 0x41D4 E1A7: el truco de las vidas sin fin
+C 0x41DA E171: las vidas
+C 0x41DE sin vidas, GAME OVER
+C 0x41E4 apaga la pantalla
+C 0x41F7 E1A1 = 3 conserva el estado de los objetos de la habitacion (entra por p00:4419)
+C 0x4202 DAAF = 1: el bucle principal hara el GAME OVER
+L 0x4208 final_del_juego
+C 0x420C la fase 8: el final (p01:61C5) y partida nueva
+L 0x4212 pausa
+B 0x4212 La pausa (F1, p00:4382): para el reloj (DE4C), guarda la tabla de sprites y 512 bytes de la
+B 0x4212 VRAM, pinta el cartel con sprites, calla el PSG y espera a que se pulse F1 otra vez; luego repone
+B 0x4212 todo y deja sonar la musica.
+C 0x4212 DE4C = 1: el reloj de la interrupcion se para (p00:45F6)
+C 0x421A guarda la tabla de sprites C264-C2DF en DE4D
+C 0x4225 y 512 bytes de la VRAM de sprites (C18B) en EE00
+C 0x4234 dos filas de sprites del cartel (p00:4D36)
+C 0x4250 y sus dibujos (juego 2, p00:4ABA)
+C 0x4266 el sonido 0Eh
+C 0x426B una espera...
+C 0x4273 DE4A = 0 y...
+C 0x4277 ...calla el PSG (R7 = BFh)
+C 0x427A hasta otro F1 (p00:49E7 pone DE4A)
+C 0x4283 repone los sprites...
+C 0x428E ...y la VRAM
+C 0x42A7 el reloj sigue
+C 0x42AB y el PSG (R7 = B8h)
+B 0x42AF Las siete fases: cada una pone los sprites de Lupin (p00:43DC), carga a RAM los patrones de los
+B 0x42AF juegos de sus enemigos (p00:4BFB: juego, cuantos, donde) y entra en p00:436F con su musica.
+C 0x42BB juego 4, 17 patrones, a D5F2
+C 0x42C5 E1C3 = 1
+C 0x42CA la musica 3
+C 0x42E7 la musica 2
+C 0x42F5 juego 6, 17 patrones, a CDA6
+C 0x42FF juego 7, 6 patrones, a D1A6
+C 0x431A juego 2, 11 patrones, a D1A6
+C 0x4324 juego 3, 5 patrones, a D5F2
+C 0x433F juego 9, 8 patrones, a D1A6
+C 0x4349 juego 11, 8 patrones, a D5F2
+C 0x4361 juego 11, 30 patrones, a D1A6
+C 0x436E la musica 0
+L 0x436F corre_fase
+B 0x436F Suena la musica A, prepara la fase y corre las tareas cuadro a cuadro: sprites, F1 (pausa), DAB0
+B 0x436F (fase acabada: a la siguiente) y DAAE (muerte: vuelve al bucle principal).
+C 0x4372 prepara la fase (p00:43E8)
+C 0x4375 una tarea de la cola
+C 0x4378 los sprites
+C 0x437E DE4A: F1
+C 0x4382 la pausa
+C 0x4385 DAB0: la fase acabada
+C 0x438B DAAE: muerte, vuelta al bucle principal
+C 0x4392 al acabar una fase (no la 7): p01:65EE
+C 0x439A limpia E39A-E3C9
+C 0x43A6 al acabar la 7, la paleta de la fase 7 (p01:671D)
+C 0x43AB la fase siguiente
+L 0x43BC limpia_E289
+C 0x43BC limpia E289-E387
+L 0x43C6 carga_juego_8
+C 0x43C6 juego 8, 13 patrones, a CDA6
+L 0x43D1 carga_juego_1
+C 0x43D1 juego 1, 21 patrones, a CDA6
+L 0x43DC pon_lupin
+C 0x43DC los sprites de Lupin (22h) en C22C con las posiciones de BC/DE (p00:4D36)
+L 0x43E8 prepara_fase
+C 0x43E8 E1AB = 80h
+C 0x43ED a 0: E3D6, las teclas (C198/C199), E1CB y DAB0
+C 0x43FD el reloj C192-C197 a 0
+C 0x4406 p00:4E1E: la habitacion de salida
+C 0x4409 los dibujos del juego 4 (p00:4ABA)
+L 0x4415 limpia_estado
+C 0x4415 E1A1 = 0 (p00:4419 lo deja como este)
+C 0x4419 a 0 las marcas de la partida: muerte, GAME OVER, E1A0, E1CB/E1CC (parpadeo) y demas
+C 0x443E E1CA se queda solo si vale 1
+L 0x4449 pon_vdp
+B 0x4449 Los registros del VDP del arranque y las direcciones de las tablas de la VRAM, del banco 15.
+C 0x4449 el banco 15 en 0xA000
+C 0x444E (A014): parejas registro, valor hasta FF
+C 0x4456 C = registro...
+C 0x4458 ...B = valor
+C 0x4459 WRTVDP
+C 0x4464 (A012): las cinco direcciones de VRAM (pagina, atributos, patrones y colores de sprites...) a C185
+C 0x446F C180 = 42h: la copia de R1 (pantalla apagada, interrupcion de cuadro)
+L 0x4475 pon_color
+C 0x4475 SETPLT de la SUB-ROM (014Dh): el color D con A = rojo/azul y E = verde
+L 0x447D salta_por_tabla
+B 0x447D Salta por la tabla de palabras que va detras del call: coge la palabra A y la deja como
+B 0x447D direccion de vuelta, asi que el `ret` va ahi. No vuelve detras del call.
+C 0x447E HL = direccion de vuelta (la tabla), y la HL de antes a la pila
+C 0x4481 HL += 2*A
+C 0x4487 DE = la palabra A de la tabla
+C 0x448A HL = destino
+C 0x448D el destino a la pila (como vuelta) y la HL de antes otra vez a HL
+C 0x448F `ret` salta al destino
+L 0x4490 sin_interrupcion_vdp
+C 0x4490 bit 5 de R1 a 1: vuelve la interrupcion del VDP
+L 0x4498 con_interrupcion_vdp
+C 0x4498 bit 5 de R1 a 0: el VDP no interrumpe (con `di`)
+L 0x44A0 pon_ie0
+C 0x44A2 la copia de R1 en C180: IE0 (bit 5) segun el acarreo
+C 0x44AB R1 = la copia
+L 0x44B4 borra_pagina_77
+C 0x44B4 rellena la pagina con 77h (dos puntos del color 7)
+L 0x44B9 borra_pagina
+C 0x44B9 rellena la pagina con 0
+L 0x44BD borra_32k
+C 0x44BD apaga la pantalla y rellena 8000h bytes de VRAM desde 8000h con 0
+C 0x44CA 7400h bytes (sin tocar las tablas de sprites de detras)
+C 0x44CD BIGFIL desde 8000h, y vuelve a encender
+L 0x44D7 copia_sprites_vram
+B 0x44D7 Copia a la VRAM C objetos de las tablas de sprites desde HL (RAM): A = 0 patrones (32 bytes,
+B 0x44D7 en C189 + B*8), 1 colores (16 bytes, en C18B + B*16), 2 atributos (4 bytes, en C187 + B*4).
+C 0x44D8 C50D = 0: la interrupcion no copia sprites mientras tanto
+C 0x44E1 segun A, por la tabla de detras
+C 0x44EA B*8: el primer patron (de 8 bytes) a escribir
+C 0x44F4 + (C189): la tabla de patrones de sprites
+C 0x44F9 32 bytes cada uno
+C 0x44FE B*16 sobre (C18B): la tabla de colores de sprites
+C 0x450D 16 bytes cada uno
+C 0x4512 B*4 sobre (C187): la tabla de atributos
+C 0x4521 4 bytes cada uno
+L 0x4523 copia_vram
+C 0x4523 bytes = C objetos * B bytes...
+C 0x452F ...en BC
+C 0x4532 DE = origen (lo que estaba en la pila: HL de la llamada)
+C 0x4533 NSTWRT: la direccion de VRAM
+C 0x4536 L = vueltas de 256 + 1, H = el resto
+C 0x4539 el puerto de datos del VDP (de 0007h)
+C 0x4547 los bytes al VDP
+C 0x4553 C50D = 1: la interrupcion vuelve a copiar sprites
+L 0x4559 pinta_loseta
+B 0x4559 Pinta la loseta A (8x8, 32 bytes desde (DABC)) en la VRAM de la pagina 1 (8000h + HL),
+B 0x4559 4 bytes por linea y 8 lineas; vuelve con HL en la loseta de la derecha.
+C 0x455C HL += 8000h: la pagina de pintar
+C 0x4562 DE = (DABC) + A*32
+C 0x4573 8 lineas de 4 bytes
+C 0x457E R14 = los 3 bits altos de la direccion...
+C 0x458C ...(out a 8Eh: R14)
+C 0x4590 y la direccion baja, para escribir
+C 0x45A0 los 4 bytes de la linea
+C 0x45A5 una linea mas abajo (80h bytes)
+C 0x45AE HL de la llamada + 4: la loseta siguiente
+L 0x45B5 limpia
+C 0x45B5 BC bytes a 0 desde HL (el primero a mano y el resto con ldir)
+L 0x45BE suena
+B 0x45BE Hace sonar la cancion o el efecto A (0-37): pone el banco 15 (el de la musica), la arranca
+B 0x45BE en el motor (p02:9B87) y repone el banco de 0xA000.
+L 0x45CF pon_banco_15
+C 0x45CF el banco 15 en 0xA000, sin tocar la copia E1A4
+L 0x45D3 repone_banco
+C 0x45D3 el banco de la copia E1A4
+C 0x45D6 registro 7800-7FFF del ASCII8: el banco de 0xA000
+L 0x45DA cambia_banco
+C 0x45DA el banco A en 0xA000 y en su copia E1A4
+L 0x45E3 copia_tablas_ram
+C 0x45E3 el banco 13...
+C 0x45E9 ...B700-BFFF a E480-ED7F: paletas, fases, sprites, textos, contrasenas (tools/zonas.py)
+L 0x45F6 reloj
+B 0x45F6 El reloj (lo llama la interrupcion): C192 cuenta cuadros de 0 a 59 y, al pasar, los cinco
+B 0x45F6 contadores de segundos C193-C197 suben a la vez (cada uno de 0 a 59). Cada rutina pone a 0 el
+B 0x45F6 suyo y lo mira. Parado con DE4C (la pausa).
+C 0x45F6 DE4C: la pausa para el reloj
+C 0x45FB C192: cuadros
+C 0x4603 a los 60 cuadros, 0...
+C 0x4609 si no, un cuadro mas
+C 0x460E ...y un segundo mas en cada uno de los cinco contadores C193-C197
+C 0x4614 cada uno vuelve a 0 tras 59
+L 0x4623 mira_mapa
+B 0x4623 Lo que hay en el mapa de la habitacion (DB42, 32 losetas por fila) junto al objeto IX (Y en
+B 0x4623 +0, X en +1): pasa la posicion a fila y columna y la corre segun A (las dos tablas de detras:
+B 0x4623 A 0-3, o A con el bit 7). Vuelve con A = el valor del mapa y el acarreo si es menor que 7.
+C 0x4627 la Y...
+C 0x462A ...menos 24h (la fila 0 del mapa empieza en la linea 36), sin bajar de 0
+C 0x4634 la X
+C 0x4637 fila = Y/8 + 1
+C 0x463E columna = X/8
+C 0x4645 A con el bit 7: la otra tabla
+C 0x464A segun A (0-3)
+C 0x4670 HL = DB42 + fila*32...
+C 0x4679 ...+ columna
+C 0x467C A = lo que hay en el mapa; acarreo si es < 7
+L 0x4683 llama_subrom
+C 0x4683 EXTROM (015Fh): la rutina IX de la SUB-ROM, guardando los registros
+L 0x468F apaga_pantalla
+C 0x468F bit 6 de la copia de R1 a 0 y DISSCR
+L 0x469B enciende_pantalla
+C 0x469B bit 6 de la copia de R1 a 1 y ENASCR
+L 0x46A7 marcador_nuevo
+C 0x46A7 E18E = E18B = 0, dos vidas y E16F = 6
+L 0x46C1 marcador_repinta
+L 0x46DA pinta_marcador
+B 0x46DA Pinta el marcador (las 32x4 losetas de E8B0: STAGE, LUPIN, LIFE, SCORE, CUP...) arriba de la
+B 0x46DA pagina, con las losetas del banco 3, y una fila de losetas 0 debajo.
+C 0x46E3 la plantilla del marcador (copia del banco 13)
+C 0x46E6 desde arriba del todo
+C 0x46E9 32 losetas por fila, 4 filas
+C 0x46F4 siguiente fila: 380h + los 80h que ya ha avanzado = 8 lineas
+C 0x4700 una fila de 32 losetas 0 (en blanco)
+C 0x4709 E1D4: p00:472E
+C 0x4710 E1CA: p00:473B
+L 0x4718 losetas_marcador
+C 0x4718 el banco 3 y sus losetas del marcador en DABC (p00:5998)
+L 0x4721 pon_E18F
+C 0x4721 E18F = 80D9h, E18C = 84D9h
+L 0x472E pinta_E1D4
+C 0x472E cuatro losetas (4A-4D) en 0854h (p02:9987)
+L 0x473B pinta_E1CA
+C 0x473B cuatro losetas (4E-51) en 085Ch (p02:9987)
+L 0x4748 tarea_choques
+B 0x4748 Tarea de cada cuadro (se vuelve a encolar ella misma): para cada una de las 8 casillas de
+B 0x4748 enemigos que esten vivas (C2B1-C2B8) mira si sus sprites tocan a Lupin y deja el resultado en
+B 0x4748 E3E2-E3E9 (p00:4846). Con E394 en marcha, 3 cuadros de cada 4 marca 5 en todas las vivas.
+C 0x4749 se encola otra vez para el cuadro siguiente
+C 0x4750 E394: el contador de 4 cuadros
+C 0x4764 E3E2+i = 5 en cada casilla viva (C2B1+i)
+C 0x4777 y solo mira la ultima (p00:4820)
+C 0x477D las 8 casillas, de la 8 a la 1, por la tabla de detras
+C 0x4795 casilla 1 (C2B1): tres sprites en C24C
+C 0x47AF E3E2: lo que ha tocado
+C 0x47B5 casilla 2 (C2B2): el sprite de C264
+C 0x47C8 casilla 3: tres sprites desde C270
+C 0x47E8 casilla 4: C284
+C 0x47FB casilla 5: C28C
+C 0x480E casilla 6: C294
+C 0x4820 casilla 7: C29C
+C 0x4831 casilla 8: C2A4
+L 0x4846 toca_a_lupin
+B 0x4846 Que toca el sprite HL: 2 si toca a Lupin (C22C) y se le puede herir (E1C3 = 1, E1C4 = 0,
+B 0x4846 E1C7 = 0); 1 si toca C22C cuando no se le puede herir, o C234; con E1B4, si toca C240, 4 - E1C7
+B 0x4846 (0 si E1C7 = 3); con E1B7, si toca C248, E1B9 = 4. 0 si nada.
+C 0x4846 Lupin
+C 0x484F E1C3, E1C4 y E1C7 deciden si hiere
+C 0x4864 C234
+C 0x4870 E1B4: C240
+C 0x488A E1B7: C248
+L 0x489D cerca
+C 0x489D A = 1 si los sprites HL y DE estan a menos de 12 puntos en Y y en X; si no, 0
+C 0x48B4 |dY| >= 12: no
+C 0x48D0 |dX| >= 12: no
+L 0x48DB sprite_22
+L 0x48EC sprite_32
+L 0x48FD sprite_33
+C 0x490B y sus dibujos (p00:4ABA) con lo guardado en E191/E193
+L 0x4917 guarda_posicion
+C 0x4917 guarda DE en E191 y BC en E193; C = (iy+2) y E = C + 10h, B = D = (iy+3), H = (E192)
+L 0x4930 fundido_logo
+B 0x4930 El logo del titulo: sube el color 15 por la tabla de E930 (un paso cada 4 cuadros, 28h pasos)
+B 0x4930 y lo vuelve a bajar. Espacio en cualquier momento (si E1AA no es FF) sale con A = 0; al acabar
+B 0x4930 de bajar, A = FFh. Con E1C9, sale al llegar arriba con A distinto de 0.
+C 0x4931 sin teclas guardadas y E1BF (el paso) = E1C0 (bajando) = 0
+C 0x493A C192 = 0: cuenta 4 cuadros
+C 0x493E E1AA = FF: sin mirar el espacio
+C 0x4945 C198 bit 0: espacio, se acaba
+C 0x494C cada 4 cuadros...
+C 0x4953 E1C0: subiendo o bajando
+C 0x4959 subiendo: un paso mas
+C 0x4960 a los 28h pasos, a bajar...
+C 0x4969 ...o, con E1C9, se acaba aqui
+C 0x496E bajando: un paso menos; en 0, A = FFh y se acaba
+C 0x497A pasos de mas de 18h se quedan en 18h
+C 0x4980 el color del paso, de la tabla de E930 (RB, G)
+C 0x498C al color 15
+L 0x4993 tecla_vista
+C 0x4993 borra las teclas guardadas y vuelve con A = 0
+L 0x49B3 lee_mandos
+B 0x49B3 Lee el mando (puerto 1) o, si no se toca, el teclado: C199 = la direccion (bits 0-3: arriba,
+B 0x49B3 abajo, izquierda, derecha; solo si hay alguna) y C198 = los botones (bit 0 espacio o boton A, bit 1
+B 0x49B3 GRAPH o boton B). DE4A = 1 si se pulsa F1 (la pausa).
+C 0x49B6 B = C = lo leido
+C 0x49B9 la direccion, si hay
+C 0x49C0 los botones (bits 4-5) a los bits 0-1
+L 0x49CF lee_mando_o_teclado
+C 0x49CF R15 del PSG = AFh: el puerto de mando 1
+C 0x49D4 una espera corta
+C 0x49D7 R14: el mando (invertido: 1 = pulsado)
+C 0x49DA si se toca algo, eso
+L 0x49E1 lee_teclado
+C 0x49E2 DE4A = 0...
+C 0x49E5 ...fila 6 del teclado
+C 0x49EA solo F1 (bit 5): DE4A = 1, la pausa
+C 0x49F5 fila 6: GRAPH (bit 2)...
+C 0x49FA ...al bit 1 de E
+C 0x49FF fila 8: espacio y cursores
+C 0x4A06 los cursores (bits 4-7) y el espacio (bit 0)
+C 0x4A09 espacio (bit 0) y GRAPH, a los bits 4-5
+C 0x4A15 cursores: arriba (5) al bit 0, abajo (6) al 1, derecha (7) al 3...
+C 0x4A27 ...e izquierda (4) al bit 2
+L 0x4A30 fila_teclado
+C 0x4A30 SNSMAT de la fila A, invertida (1 = pulsada)
+L 0x4A35 espera_corta
+L 0x4A3A lee_psg_14
+C 0x4A3A RDPSG 14 (el mando), invertido
+L 0x4A41 pon_psg_15
+C 0x4A41 WRTPSG 15 con E
+L 0x4A47 vacia_cola
+B 0x4A47 La cola de tareas: 256 palabras en DF53 con un puntero de lectura (DA59) y otro de escritura
+B 0x4A47 (DA5B), las dos de 2 en 2 y dando la vuelta a los 512 bytes. Una casilla vacia vale 4AB9, un `ret`.
+C 0x4A4C la primera a `ret`...
+C 0x4A53 ...y por copia, las 256
+C 0x4A5E los dos punteros a 0
+L 0x4A6E saca_tarea
+C 0x4A6E la casilla del puntero de lectura...
+C 0x4A78 ...su direccion a HL
+C 0x4A7F la casilla vuelve a `ret`
+C 0x4A88 el puntero avanza 2 (y da la vuelta en 200h)
+L 0x4A98 encola_tarea
+C 0x4A98 HL a la casilla del puntero de escritura...
+C 0x4AA9 ...y el puntero avanza 2 (y da la vuelta en 200h)
+L 0x4AB9 tarea_vacia
+C 0x4AB9 `ret`: lo que hay en las casillas vacias
+L 0x4ABA pon_dibujos
+B 0x4ABA Monta los dibujos de A sprites del juego B (tabla E6F0) en la VRAM: los patrones del cuadro
+B 0x4ABA (de la lista de cuadros del juego, C = el cuadro, con el bit 7 del byte de C los toma de otro
+B 0x4ABA buffer de RAM, tabla de detras) y sus colores (RLE de banderas de la ficha), y los escribe en
+B 0x4ABA la VRAM desde el patron D (p00:44D7).
+C 0x4ABA C2B9 = cuantos sprites; C2BC = DE (D el primer patron de la VRAM)
+C 0x4AC7 C2BE = C (el cuadro, bit 7: de que buffer), C2BF = B (el juego)
+C 0x4ACB la entrada B de E6F0 (4 bytes)
+C 0x4AD5 su banco en 0xA000
+C 0x4ADA C505 = el indice de su ficha en el directorio
+C 0x4ADF C506 = la lista de cuadros del juego
+C 0x4AEA C2C2 = la ficha (palabra del directorio del banco)
+L 0x4B1A buffer_C50E
+C 0x4B1A patrones de Lupin (p00:41B1)
+L 0x4B1F buffer_CDA6
+L 0x4B24 buffer_D1A6
+L 0x4B29 buffer_D5F2
+C 0x4B33 C50A = de donde se copian los patrones
+C 0x4B37 la lista del cuadro (C2BE & 7Fh) dentro de la lista de cuadros: (cuadro+1) * cuantos...
+C 0x4B4A ...menos uno: el principio de ese cuadro
+C 0x4B53 los patrones van a C2C4
+C 0x4B5E cada numero de patron del cuadro (0 = no hay mas)
+C 0x4B6C patron n-1, 32 bytes, de C50A + 32*(n-1)
+C 0x4B8C si se acaba antes, C2B9 = los que hay
+C 0x4B93 los patrones a la VRAM desde el patron (C2BD) (p00:44D7, A = 0)
+L 0x4BA6 colores_del_cuadro
+C 0x4BA6 cada patron del cuadro otra vez...
+C 0x4BB8 ...su palabra en la ficha: ficha + 2 + 2*(n-1)
+C 0x4BC3 16 bytes de color: dos grupos de 8 con su byte de banderas
+C 0x4BC8 bandera a 1: un byte nuevo; a 0, se repite el anterior
+C 0x4BE9 los colores a la VRAM (p00:44D7, A = 1)
+L 0x4BFB carga_patrones
+B 0x4BFB Copia a RAM (HL) B patrones de 16x16 del juego A, ESPEJADOS de izquierda a derecha (para
+B 0x4BFB mirar al otro lado): por patron, primero la columna derecha y luego la izquierda, cada byte al reves.
+C 0x4BFB el VDP sin interrupcion mientras tanto
+C 0x4C08 la entrada A de E6F0: banco...
+C 0x4C19 ...y la ficha
+C 0x4C25 la palabra 0 de la ficha: los patrones (C2BE)
+C 0x4C33 la columna derecha (+16)...
+C 0x4C39 ...cada byte con sus bits al reves (8 x `rlc c / rra`)
+C 0x4C4A la columna izquierda
+C 0x4C63 el patron siguiente
+C 0x4C73 vuelve la interrupcion del VDP
+L 0x4C77 mueve_sprites
+B 0x4C77 Mueve A sprites de la tabla HL (4 bytes cada uno): C = cuanto en Y (bit 7: hacia arriba) y B
+B 0x4C77 en X (bit 7: a la izquierda). Si alguno sale por un borde, C50C dice cual (1 arriba, 2 abajo,
+B 0x4C77 3 izquierda, 4 derecha) y vuelve con A = FFh.
+C 0x4C99 D8h en Y: no hay sprite, nada
+C 0x4C9E abajo: pasa de la linea B0h
+C 0x4CAE Y += C en todos
+C 0x4CB9 arriba: Y por encima de 8
+C 0x4CD1 Y -= C
+C 0x4CDA ahora la X
+C 0x4CF0 a la derecha: pasa de F0h
+C 0x4D01 X += B
+C 0x4D13 a la izquierda: X por debajo de 4
+C 0x4D21 X -= B
+L 0x4D36 coloca_sprites
+B 0x4D36 Rellena la tabla de sprites IX: A>>4 sprites en (E, D) = BC y A&15 en el DE de la llamada,
+B 0x4D36 cada uno con el patron H, H+4, H+8... (16x16: de 4 en 4).
+L 0x4D6B siguiente_sprite
+C 0x4D6B IX al sprite siguiente y H al patron siguiente (+4)
+L 0x4D78 sin_sprites
+C 0x4D78 los 32 sprites fuera (Y = D8h) en las dos tablas, C22C y la copia C19C
+L 0x4D8C sin_sprites_menos_lupin
+C 0x4D8C los 28 sprites desde el 4 (C23C/C1B0) fuera: los de Lupin se quedan
+L 0x4DAE copia_sprites
+B 0x4DAE Lo hace la interrupcion si C50D: pasa la tabla de sprites de C22C a C19C (los ocultos, Y = D8h,
+B 0x4DAE como EFh) y la manda a la VRAM. Con E1CB o E1CC los 8 de Lupin parpadean: 4 cuadros de cada 8.
+C 0x4DB3 los 8 sprites de Lupin
+C 0x4DBD E1CB / E1CC: Lupin parpadea
+C 0x4DC9 C2AF: contador de 8 cuadros; C = 1 en la mitad
+C 0x4DD9 los de Lupin (escondidos si C)
+C 0x4DDC los otros 24, siempre
+C 0x4DE3 la tabla de atributos de la VRAM (C187)
+C 0x4DEC 128 bytes de golpe
+L 0x4DF5 copia_atributos
+C 0x4DF5 Y, X y patron de cada uno; con C (o Y = D8h), Y = EFh: no se ve
+L 0x4E1E entra_en_habitacion
+B 0x4E1E Entra en una habitacion. A dice por donde (tabla de detras): 0 al empezar la fase, 1 arriba,
+B 0x4E1E 2 abajo, 3 izquierda, 4 derecha (se mueve en la rejilla de la fase), 5 y 6 a habitaciones
+B 0x4E1E fijas. Con E1A3 va a la 1 de la fase 1. Encola las tareas de la habitacion (p01:674F, Lupin,
+B 0x4E1E y p00:4748, los choques) y deja la interrupcion solo con musica mientras pinta.
+C 0x4E1F E1A3: a la habitacion 1 de la fase 1 (p00:4F52)
+C 0x4E26 cola nueva con las dos tareas fijas
+C 0x4E37 el color 0 = verde 7
+C 0x4E3E fuera los sprites menos los de Lupin
+C 0x4E41 y los dos de C2A4/C2A8
+C 0x4E4C C183 = 2: la interrupcion, solo musica
+C 0x4E52 por la tabla de detras segun A
+L 0x4E63 empieza_fase
+C 0x4E63 el numero de la fase en el marcador (p00:599F)
+C 0x4E66 la paleta de la fase: E590 + 32*(fase-1)
+C 0x4E8A la ficha de la fase (tabla E4E0)
+C 0x4E9B DAB4 = su banco
+C 0x4EA0 DAB6 = filas de la rejilla
+C 0x4EA6 DAB5 = columnas (15 quiere decir 1Dh)
+C 0x4EB9 DAB8/DABB = fila de salida
+C 0x4EC2 DAB7/DABA = columna de salida
+C 0x4ED1 DAB2 = la rejilla de habitaciones
+L 0x4ED8 sube_habitacion
+C 0x4ED8 guarda la columna; la fila de arriba (si no es la 1)
+L 0x4EE4 baja_habitacion
+C 0x4EE4 la fila de abajo (si no es la ultima)
+L 0x4F01 habitacion_izquierda
+C 0x4F01 la columna de la izquierda (si no es la 1)
+L 0x4F0D habitacion_derecha
+C 0x4F0D la columna de la derecha (si no es la ultima)
+L 0x4F27 habitacion_1F
+C 0x4F27 calla y suena el 4; la habitacion 20h con E1A1, si no 1Fh + (E1CD & 1)
+L 0x4F43 habitacion_7
+C 0x4F43 calla, la musica 0 y la habitacion 7
+L 0x4F52 habitacion_1_fase_1
+C 0x4F53 la habitacion 1 del banco 6 (fase 1)...
+C 0x4F5D ...con la paleta de la fase 1
+L 0x4F71 busca_habitacion
+B 0x4F71 La habitacion de la fila DAB8 y columna DAB7 de la rejilla: FF es pared (no se mueve: vuelve
+B 0x4F71 lo de antes, p00:4FB1, A = 1); con el bit 7 es un paso: a la columna 5, habitacion 4 (bit 0 a 0)
+B 0x4F71 o a la columna 2, habitacion 1 (bit 0 a 1).
+C 0x4F71 (fila-1) * columnas...
+C 0x4F81 ...+ columna-1
+C 0x4F8D la habitacion
+C 0x4F8E FF: pared
+C 0x4F92 bit 7: un paso
+C 0x4FAC DAB9 = la habitacion, y a pintarla
+L 0x4FB1 no_se_mueve
+C 0x4FB1 repone fila y columna y vuelve con A = 1
+L 0x4FC0 guarda_columna
+L 0x4FC6 guarda_fila
+L 0x4FCD losetas_de_fase
+C 0x4FCD DABC = (A000): las losetas del banco de la fase
+L 0x4FD4 pinta_habitacion
+B 0x4FD4 Pinta la habitacion DAB9 del banco DAB4 (las de 1Fh en adelante: losetas del banco 11 y mapa
+B 0x4FD4 del 10): descomprime el mapa a DB42 y lo pinta loseta a loseta; luego la lista de la
+B 0x4FD4 habitacion (objetos a DA61 y el mapa de durezas encima de DB42). Formatos en tools/formatos.py.
+C 0x4FDB las losetas del banco 11...
+C 0x4FE3 ...y los mapas del 10
+C 0x4FF3 DA5D = la tabla de listas
+C 0x4FF9 el mapa de la habitacion (A004 + 2*DAB9)
+C 0x500F a DB42
+C 0x5016 EF: se acabo
+C 0x501E 00-7F: una loseta
+C 0x5026 80-BF: (n&3F)+1 veces la siguiente
+C 0x503D C0-FF: (n&3F)+1 veces la secuencia hasta FF
+C 0x506A R10 = 8...
+C 0x5070 E399: el color 0 a negro
+C 0x507D C183 = 2: solo musica mientras pinta
+C 0x5085 22 filas de 32 losetas desde 1200h (la linea 36)
+C 0x5093 C0-C3: losetas del banco 3 (33h + n)
+C 0x50C4 las demas, del banco de la fase
+C 0x50CC la fila siguiente
+C 0x50D2 E1A3: sin la lista
+C 0x50D7 enciende la pantalla
+C 0x50F6 la lista de la habitacion
+C 0x5104 n objetos
+C 0x510B a DA61 y el RLE a DB42 (p00:5115)
+L 0x5115 lista_habitacion
+C 0x5115 3n bytes de objetos a DA61
+C 0x5124 detras, el RLE: 00-7F el byte, 80+n n veces el siguiente, FF fin
+C 0x5148 limpia DA8E-DAAD
+L 0x520E objeto_tipo_0
+L 0x521B objeto_tipo_1
+L 0x522D objeto_tipo_2
+L 0x524A objeto_tipo_3
+L 0x5267 objeto_tipo_4
+L 0x5284 objeto_tipo_5
+L 0x52A8 objeto_tipo_6
+L 0x52C5 objeto_tipo_7
+L 0x52EE objeto_tipo_8_10
+L 0x530B objeto_tipo_9
+L 0x5328 objeto_tipo_11
+L 0x533A objeto_tipo_12
+L 0x5351 objeto_tipo_13
+L 0x535E objeto_tipo_14
+L 0x536C objeto_tipo_15
+L 0x538D objeto_tipo_16
+L 0x539B objeto_tipo_17
+L 0x53C2 objeto_tipo_18
+L 0x53E3 objeto_tipo_19
+L 0x5404 objeto_tipo_20
+L 0x5420 objeto_tipo_21
+L 0x5436 objeto_tipo_22
+L 0x5452 objeto_tipo_23
+L 0x5460 objeto_tipo_24
+L 0x547C objeto_tipo_25
+L 0x548A objeto_tipo_26
+L 0x54C7 objeto_tipo_27
+L 0x54E1 objeto_tipo_28
+L 0x5296 objeto_tipo_29
+C 0x514E limpia DA8E-DAAD: las marcas de tareas en marcha
+C 0x5151 E3E2-E3E9 (choques) y C2B1-C2B8 (casillas de enemigos) a 0
+C 0x5163 a 0 las variables de los objetos de la habitacion
+C 0x5194 DABC = 1
+C 0x5199 los DA5F objetos de la lista (3 bytes: tipo, D, E)...
+C 0x51A8 ...cada uno por su tipo (p00:51CF)
+C 0x51AF habitaciones de menos de 1Fh: su marca en E289 + 8*hab...
+C 0x51BA ...de 2 pasa a 1
+C 0x51C1 la habitacion 11h: E312 = 0
+L 0x51CF pon_objeto
+B 0x51CF Pone en marcha el objeto de tipo A (0-29, tabla de detras) en DE (D y E de la lista): casi
+B 0x51CF todos guardan DE en sus variables, marcan su casilla en DA8E-DAAD y encolan su tarea (la que
+B 0x51CF lo mueve cada cuadro). Si la tarea ya esta en marcha solo guardan la segunda posicion.
+C 0x520E tipo 0: E1A2 = D; tarea p02:8E86
+C 0x521B tipo 1: tarea p01:7661, DA8E
+C 0x522D tipo 2: tarea p01:78CE (DA90); si ya esta, la segunda posicion E1E9
+C 0x524A tipo 3: tarea p01:7A86 (DA92); si ya esta, E1F9
+C 0x5267 tipo 4: tarea p01:7B98 (DA94); si ya esta, E224
+C 0x5284 tipo 5: tarea p01:7D67 (DA96)
+C 0x5296 tipo 29: tarea p01:7EF2 (DAA1)
+C 0x52A8 tipo 6: tarea p02:810E (DA98); si ya esta, E1F9
+C 0x52C5 tipo 7: segun hacia donde mire Lupin (C22D bit 7), D = E0h o 08h; tarea p02:83AF (DA99)
+C 0x52EE tipos 8 y 10: tarea p02:865A (DA9B); si ya esta, E20D
+C 0x530B tipo 9: tarea p02:897B (DA9D); si ya esta, E21B
+C 0x5328 tipo 11: tarea p02:8B26 (DAA1)
+C 0x533A tipo 12: dos tareas, p02:8BFF y p02:999C (DA95, DAA2)
+C 0x5351 tipo 13: tarea p02:985C con E38D
+C 0x535E tipo 14: tarea p02:9589 (DAA7)
+C 0x536C tipo 15: si ya se cogio en esta habitacion (E3B4+hab), solo tapado; si no, tarea p02:9204 (DAAC)
+C 0x538D tipo 16: tarea p02:93C7 (DAA6)
+C 0x539B tipo 17: tarea p02:8EBF una vez (DAA7); cada uno apunta su DE en la lista de E252
+C 0x53C2 tipo 18: si no E1A1 ni el bit 0 de E1CD, tarea p02:9143 (DAA8)
+C 0x53E3 tipo 19: si no E1A1 ni el bit 1 de E1CD, tarea p02:916C (DAA9)
+C 0x5404 tipo 20: si no se cogio (E39C+hab), tarea p02:91B9 (DAAA)
+C 0x5420 tipo 21: tarea p02:949A (DAA7)
+C 0x5436 tipo 22: si no se cogio (E3A8+hab), tarea p02:91DE (DAAB)
+C 0x5452 tipo 23: tarea p02:97E8 (DAA5)
+C 0x5460 tipo 24: si no se cogio (E3C0+hab), tarea p02:922A (DAAD)
+C 0x547C tipo 25: tarea p02:9007 (DAA4)
+C 0x548A tipo 26: tarea p02:90B5 una vez (DA97); cada uno apunta su DE en la lista de E269 y su marca en E289+8*hab
+C 0x54C7 tipo 27: tarea p02:925E (DA9E); E1A1 de 3 pasa a 2
+C 0x54E1 tipo 28: tarea p02:8000 (DAA6) con E250
+L 0x54F3 ya_cogido
+C 0x54F3 A = el byte de HL + habitacion: si el objeto de esta habitacion ya se cogio
+L 0x54FC tapa_objeto
+B 0x54FC Tapa en la pantalla un objeto ya cogido: cuatro losetas en su sitio (D = fila, E = X): las
+B 0x54FC 37h-3Ah del banco 3, o en la fase 6 desde la habitacion 4, las 3Eh/61h/62h del banco 10.
+C 0x5500 la posicion en la VRAM: D*80h + E/2
+C 0x5517 la fase 6 tiene otras
+C 0x551F las del banco 3
+C 0x5535 vuelve con A = FFh
+L 0x5558 tapa_cogidos
+L 0x5586 marcas_habitacion
+C 0x5586 HL = E289 + 8*habitacion
+C 0x5558 los de la lista de E269 cuyo byte en E289+8*hab vale 0, tapados con p00:5500
+C 0x51CC tapa los objetos de E269 con su byte a 0 (p00:5558)
+L 0x5594 pinta_imagen
+B 0x5594 Pinta la imagen A (tools/formatos.py imagen): HL = donde en la VRAM y DE = (ancho-1, alto).
+B 0x5594 Pone la paleta a negro, descomprime y funde la paleta de la imagen. 0 Clarisse (banco 12),
+B 0x5594 1 el logo (banco 4), 2 el lago (banco 5); de 3 en adelante la terraza del banco 13 y encima
+B 0x5594 A-3 trozos (Lupin, Zenigata, Jigen, Goemon y Fujiko): la pantalla entre fases.
+C 0x5598 DF2B = la imagen
+C 0x559D R23 = 0: sin desplazamiento
+C 0x55AC 0-2, por la tabla de detras: su paleta
+L 0x55B5 paleta_imagen_0
+L 0x55BA paleta_imagen_1
+L 0x55BF paleta_imagen_2
+L 0x55C4 paleta_por_trozos
+C 0x55C7 DF2D = cuantos trozos (A-3), DF2E = 1 (el primero)
+C 0x55D5 la paleta (p00:5865) y la pantalla apagada
+C 0x55E2 0-2 por la tabla de detras; 3 en adelante, la terraza (p00:55FF)
+L 0x55EB imagen_0
+C 0x55EB el banco 12, desde A000
+L 0x55EF imagen_1
+C 0x55EF el banco 4, desde (A014)
+L 0x55FB imagen_2
+C 0x55FB el banco 5, desde A000
+L 0x55FF imagen_terraza
+C 0x55FF el banco 13, desde (A002)
+L 0x5613 descomprime
+B 0x5613 El RLE de las imagenes a la VRAM: un rectangulo de D+1 bytes por E lineas (80h por linea).
+B 0x5613 F0 fin; E0/B0/A0 sigue en el banco 13/14/15 desde su (A000); 00 n v n veces v; 01-0F v tantas
+B 0x5613 veces v; otro byte, el mismo una vez.
+C 0x5617 DF26 = ancho (D+1)
+C 0x561C NSTWRT: la esquina
+C 0x5621 el byte de la imagen
+C 0x5624 F0: se acabo
+C 0x5629 E0: sigue en el banco 13
+C 0x562E A0: en el 15
+C 0x5633 B0: en el 14
+C 0x5638 00 n v
+C 0x563B 01-0F v
+C 0x5654 al VDP; cuenta el ancho...
+C 0x565A ...y al acabar la linea, la siguiente (+80h); al acabar las lineas, fin
+L 0x5672 siguiente_trozo
+C 0x5672 de la 3 en adelante: si quedan trozos (DF2E-1 < DF2D)...
+C 0x5686 ...el siguiente, por la tabla de detras
+L 0x569D sin_mas_trozos
+L 0x56A0 trozo_lupin
+C 0x56A0 banco 13 (A004), en +1631h, 20x90h
+L 0x56B7 trozo_zenigata
+C 0x56B7 banco 14 (A002), en +1557h, 21x90h
+L 0x56C8 trozo_jigen
+C 0x56C8 banco 14 (A004), en +1B42h, 18x90h
+L 0x56D8 trozo_goemon
+C 0x56D8 banco 14 (A006), en +321Bh, 19x90h
+L 0x56E8 trozo_fujiko
+C 0x56E8 banco 14 (A008), en +1808h, 14x90h
+C 0x56F6 DF24 = las medidas, y a descomprimir
+L 0x56FD fin_imagen
+C 0x56FD enciende la pantalla
+L 0x5701 banco_14
+C 0x5701 el banco 14 y DE = (C185), la pagina
+L 0x570B sigue_en_13
+L 0x570F sigue_en_15
+L 0x5713 sigue_en_14
+C 0x5715 el banco nuevo y su (A000): por donde sigue la imagen
+L 0x571F logo_que_baja
+B 0x571F El logo (imagen 1) bajando: lo pinta y luego mueve R23 de 34h a 0 una linea cada vez; con
+B 0x571F espacio para y pone el logo en su sitio (p00:582B).
+B 0x571F El logo (imagen 1) subiendo: lo descomprime y, cada 80h bytes (una linea), sube R23 (el
+B 0x571F desplazamiento vertical) uno desde 34h; al acabar, 3Ah lineas mas. Pinta el copyright y espera
+B 0x571F 4 segundos o espacio; espacio a media subida la acaba de golpe. Vuelve con A = 0 si espacio.
+C 0x5724 la paleta del logo (E690)
+C 0x572A el logo: banco 4, desde (A014)
+C 0x5734 R23 = 34h
+C 0x573B DF2C cuenta los bytes de la linea, DF2D = R23
+C 0x574F el mismo RLE que p00:5613, sin cambios de banco
+C 0x577C cada 80h bytes, una linea mas de subida (p00:582B)
+C 0x579F al acabar, 3Ah lineas mas
+C 0x57B2 "(c)monki-panchi TMS YTV NTV" (EC68)
+C 0x57BD espera 4 segundos o espacio (p02:9B47)
+C 0x57C1 funde a negro
+C 0x57C5 A = 0 con espacio (FFh de p02:9B64 si no)
+L 0x57C7 funde_desde_E670
+L 0x57CC funde_desde_E6B0
+L 0x57D1 funde_desde_ED28
+L 0x57D6 funde_desde_E690
+L 0x57D9 funde_a_negro
+B 0x57D9 Funde a negro la paleta HL: la copia a DF2E y, 8 veces, baja en uno cada componente (R, B y G)
+B 0x57D9 de los 16 colores y la pone, con una espera entre paso y paso.
+C 0x57EB rojo (nibble alto) y azul (bajo) uno menos, sin bajar de 0
+C 0x57FD verde uno menos
+C 0x5806 el color C
+C 0x580D la espera
+L 0x581D espera_10FF
+L 0x5822 espera_FFFF
+C 0x5825 cuenta HL hasta que H es 0
+L 0x582B sube_una_linea
+C 0x582D espacio: se acaba (p00:5854)
+C 0x5834 R23 = DF2D, y DF2D uno mas
+C 0x5848 una espera
+L 0x5854 logo_de_golpe
+C 0x5854 la paleta, R23 = 0 (el logo en su sitio) y fuera de la rutina de arriba con A = FFh
+L 0x5865 pon_paleta
+C 0x5865 los 16 colores de HL (RB, G)
+L 0x5874 pinta_texto
+C 0x5874 B losetas desde DE (un texto) en HL, con las losetas del marcador
+L 0x5881 texto_lento_96
+L 0x5885 texto_lento_46
+C 0x5887 E3E0 = la espera entre letra y letra
+C 0x588F como p00:5874, letra a letra con una espera
+L 0x58A2 suma_puntos
+B 0x58A2 Suma los puntos A (tabla de 5927: 1 = 50, 2 = 100, 3 = 200, 4 = 300, 5 = 500, 6 = 5000,
+B 0x58A2 7 = 9000). La puntuacion son dos palabras: E163 las decenas de mil y E165 lo de debajo (0-9999).
+B 0x58A2 Luego el record, la vida extra y el marcador.
+C 0x58AD E165 + los puntos de la tabla (ix = 5925h + 2*A)
+C 0x58C7 al pasar de 9999...
+C 0x58CF ...le quita 10000 y E163 uno mas
+C 0x58EA el record (p00:5AAE), la vida extra (p00:5935) y a pintarla
+L 0x58FB pinta_puntos
+C 0x58FB las cifras de E165 a E176 y de E163 a E172 (p00:5AEA)
+C 0x5919 las 8 cifras en 0420h
+L 0x5935 vida_extra
+C 0x5935 si E163 (decenas de mil) llega a E167...
+C 0x5940 ...E167 += 4: una vida cada 40000 puntos (la primera a los 20000: E167 empieza en 2)
+C 0x5948 el sonido 11h
+L 0x594D una_vida_mas
+C 0x594D una vida mas, hasta 9
+L 0x5957 pinta_vidas
+C 0x5962 la cifra de las vidas (1Bh + E171) en 0040h
+L 0x596B suma_E16D
+C 0x596B E16D += 5
+L 0x5976 pinta_E16D
+C 0x5976 las cifras de E16D, las tres ultimas en 0C30h
+L 0x5998 losetas_banco_3
+C 0x5998 DABC = (A014) del banco 3: las losetas del marcador
+L 0x599F pinta_fase
+C 0x59AA la cifra de la fase (1Bh + DAB1) en 0020h
+L 0x59B3 pinta_E16F
+C 0x59B3 las tres ultimas cifras de E16F en 0C14h
+L 0x59D5 barra_life_nueva
+C 0x59D5 la barra LIFE desde el principio (C185 + D9h) con E18E puntos
+L 0x59EA barra_life_llena
+C 0x59EA la barra LIFE con 30 (1Eh) puntos
+C 0x59EC un punto mas en la barra (p00:5B14, E = 0)
+L 0x5A04 quita_vida
+B 0x5A04 Sube (A = 0) o baja (A = 1) un punto de la barra LIFE; al quedarse en 0 o menos, Lupin muere
+B 0x5A04 (DAAE = 1).
+C 0x5A19 sin vida: muerte
+L 0x5A26 barra_cup_nueva
+C 0x5A26 la barra CUP desde el principio (C185 + 4D9h) con E18B puntos
+L 0x5A3D barra_cup
+L 0x5A59 baja_cup
+C 0x5A59 baja la barra CUP E18B puntos
+L 0x5A77 cup_a_life
+C 0x5A77 pasa la barra CUP a la LIFE punto a punto (una espera entre cada uno)
+L 0x5AAE record
+C 0x5AAE si la puntuacion (E163, E165) pasa del record (E169, E16B), es el record
+L 0x5AD5 cifras_record
+C 0x5AD5 las cifras del record a E17A y E17E
+L 0x5AEA cifras
+C 0x5AEA las 4 cifras de HL (losetas 1Bh+cifra) en IX: millares, centenas, decenas...
+C 0x5AFC ...y unidades
+L 0x5B03 una_cifra
+C 0x5B03 cuantas veces cabe BC en HL
+L 0x5B14 punto_de_barra
+C 0x5B14 E = 0 LIFE, 1 CUP; A = 0 suma, 1 resta: por la tabla de detras
+L 0x5B1B suma_punto_barra
+C 0x5B1B como mucho 30 puntos
+C 0x5B28 una columna de 6 lineas: 33h (LIFE) o 44h (CUP)
+C 0x5B46 la columna siguiente
+L 0x5B4A resta_punto_barra
+C 0x5B4F la columna anterior, borrada con 77h (6 lineas)
+L 0x5B72 suelta_objeto
+B 0x5B72 Un enemigo suelta el objeto A (tabla de detras: la clase que sale), en la posicion IX: suena el
+B 0x5B72 0Fh y se pone el sprite. La clase (E19B) decide que hace al cogerlo (p00:5D1E).
+L 0x5BA1 suelta_al_azar
+B 0x5BA1 Como p00:5B72 pero al azar: la mitad de las veces nada (solo el destello de p00:5C08); si no,
+B 0x5BA1 una de las 32 entradas de la tabla de detras (azar & 1Fh; la 33 de la tabla no se puede sacar).
+C 0x5BA1 el sonido 23h
+C 0x5BB2 azar par: nada
+C 0x5BBE una de 32
+L 0x5C08 sin_objeto
+L 0x5C1A clase_0
+L 0x5C1D clase_1
+L 0x5C21 clase_2
+L 0x5C25 clase_3
+L 0x5C29 clase_4
+L 0x5C2D clase_5
+L 0x5C31 clase_8
+L 0x5C35 clase_9_o_3
+C 0x5C35 una vez de cada 16, la 9 (una vida); si no, la 3
+L 0x5C42 clase_10
+L 0x5C46 clase_11_o_12
+C 0x5C46 la 11 si aun no se tiene (E1CA), si no la 12
+L 0x5C54 clase_13_o_12
+L 0x5C5E clase_16
+L 0x5C66 pon_objeto_suelto
+C 0x5C66 dos sprites (C29C y C2A0) en la Y-1 y X de IX, patrones E0h y E4h
+C 0x5C8B C2B7 = 1: la casilla 7 de los choques (p00:4820)
+L 0x5C90 tarea_objeto
+B 0x5C90 Tarea del objeto suelto: si Lupin lo toca (E3E8 = 1) lo coge (sonido 0Eh y su efecto); si no,
+B 0x5C90 a los 4 segundos desaparece. El destello (E3D6) dura 1 segundo alternando dos cuadros.
+C 0x5CA2 E3E8 = 1: lo toca Lupin
+C 0x5CA9 el sonido 0Eh
+C 0x5CAE los sprites a una esquina de la pantalla
+C 0x5CC7 su efecto (p00:5D1E)
+C 0x5CCA se encola para el cuadro siguiente
+C 0x5CDE el destello: cuadro 8 o 9 alternando
+C 0x5CF9 C193: los segundos (4, o 1 el destello)
+C 0x5CFF se acabo: fuera los sprites
+L 0x5D1E efecto_objeto
+C 0x5D1E segun la clase E19B, por la tabla de detras
+L 0x5D46 efecto_cup_2
+C 0x5D46 clase 0: dos puntos de CUP
+L 0x5D4A efecto_cup_1
+C 0x5D4A clase 1: un punto de CUP
+L 0x5D50 efecto_cup_a_life
+C 0x5D50 clase 2: el sonido 13h y la CUP pasa a la LIFE
+L 0x5D5A efecto_E16D_5
+C 0x5D5A clase 3: el contador del marcador de E16D, +5
+L 0x5D5E efecto_E1C4
+C 0x5D5E clase 4: el sonido 14h, E1C4 = 1 (con su reloj C195 a 0): Lupin no se hiere (p00:4855)
+L 0x5D6D efecto_E16F_6
+C 0x5D6D clases 5-7: el contador de E16F, +6
+L 0x5D79 efecto_E19F
+C 0x5D79 clase 8: el sonido 12h, E19F = 1 (reloj C196)
+L 0x5D88 efecto_vida
+C 0x5D88 clase 9: el sonido 11h y una vida
+L 0x5D91 efecto_E1CF
+C 0x5D91 clase 10: E1CF = 1 (reloj C194)
+L 0x5D9B efecto_E1CA
+C 0x5D9B clase 11: E1CA = 1, 500 puntos y sus losetas 4E-51 en el marcador
+L 0x5DAC efecto_E1D4
+C 0x5DAC clase 12: E1D4 = 1 y sus losetas 4A-4D en el marcador
+L 0x5DB8 efecto_E1C7
+C 0x5DB8 clase 13: con E1C2 como la 3; si no, E1C7 = 1
+L 0x5DC9 efecto_parpadeo
+C 0x5DC9 clases 14-16: E1CB = 1 (Lupin parpadea), el sonido 15h, reloj C194
+L 0x5DD8 titulo
+B 0x5DD8 El titulo: "TOHO CINEFILE-SOFT LIBRARY PRESENTS" con su fundido (p00:4930); si no se pulsa espacio,
+B 0x5DD8 el logo que sube (p00:571F) y Clarisse (imagen 0) con la musica 1, 50 segundos; sin tecla, otra vez
+B 0x5DD8 desde el principio. Con espacio en cualquier punto, al menu.
+C 0x5DD8 calla la musica, R10 = 8
+C 0x5DE4 limpia la VRAM de la pagina
+C 0x5DEE p01:6742 y enciende la pantalla
+C 0x5DF4 el color 0 a negro
+C 0x5DFB "TOHO CINEFILE-SOFT LIBRARY"
+C 0x5E06 "PRESENTS"
+C 0x5E11 el fundido (sale con 0 si espacio)
+C 0x5E15 el color 15 a 77h, 7
+C 0x5E1E espacio: al menu
+C 0x5E21 el logo que sube
+C 0x5E2E espacio: al menu
+C 0x5E30 Clarisse (imagen 0) en 8000h, pantalla entera
+C 0x5E3D la musica 1
+C 0x5E42 50 segundos o espacio (p02:9B3F)
+C 0x5E46 funde a negro
+C 0x5E4E sin tecla, otra vuelta
+L 0x5E51 prepara_menu
+C 0x5E51 calla, borra la pagina con 77h y pinta el logo (imagen 1) en 9800h
+C 0x5E66 R8 = 8
+L 0x5E6D menu
+B 0x5E6D El menu: "PLEASE GAME SELECT", "GAME START", "PASS WORD START" y la flecha (loseta 32h); arriba y
+B 0x5E6D abajo la mueven (DEDB 0 o 1) y espacio elige: GAME START empieza la fase 1 (p01:649B); PASS WORD
+B 0x5E6D vuelve con DEDB = 1 (el bucle principal va a la pantalla de contrasena).
+C 0x5E70 "PLEASE GAME SELECT"
+C 0x5E7B "GAME START"
+C 0x5E86 "PASS WORD START"
+C 0x5E94 la flecha en GAME START
+C 0x5E97 C199: la direccion
+C 0x5EA3 arriba: a GAME START
+C 0x5EB2 abajo: a PASS WORD START
+C 0x5EC2 la flecha de un sitio a otro
+C 0x5ED1 C198: espacio
+C 0x5EE2 PASS WORD: vuelve
+C 0x5EE7 GAME START: funde, la fase 1...
+C 0x5EEF ...y a jugar
+L 0x5EF2 flecha_en_start
+L 0x5F06 escena_zantetsuken
+B 0x5F06 La escena de la fase 2 (p01:7658): en la habitacion 1 de la fase 1, con un dibujo de 12 losetas del
+B 0x5F06 banco 15 y otro de la fase 1, entran Lupin y Goemon; luego el dialogo de p01:6048 ("I WILL GIVE YOU
+B 0x5F06 MY ZANTETSUKEN...") y a la fase 3.
+C 0x5F06 fuera los sprites menos los de Lupin, y a la VRAM
+C 0x5F0F E1A3 = 2: la habitacion 1 de la fase 1 sin lista (p00:4F52)
+C 0x5F1F 12 losetas del banco 15 (A002) en 4338h: 4 filas de 3
+C 0x5F44 12 losetas de la fase 1 (sus numeros en (A014) del banco 6) en 5E38h
+C 0x5F6B R8 = 8 y enciende
+C 0x5F74 Lupin en (A4h, 90h)...
+C 0x5F85 ...con los dibujos del juego 4
+C 0x5F90 el otro en (A4h, D0h)
+C 0x5FAC cola nueva
+C 0x5FBC dos objetos de tipo 17 en 9678h
+C 0x5FC8 E3D2 = E3D4 = 0102h: la espera de cada paso
+C 0x5FD1 las tareas de la escena (p01:60D7) y del objeto (p02:8E86)
+C 0x5FE9 hasta que la X del sprite de C24D llega a A8h
+C 0x5FF3 calla
+C 0x4010 sin interrupciones mientras trabaja
+C 0x4027 C183 como estaba
+C 0x4032 C183 = 0 durante el reloj, las teclas y los sprites
+C 0x4046 vuelve (la BIOS repone los registros)
+C 0x4051 SETPLT del color D (A y E a 0: negro)
+C 0x4054 el color siguiente
+C 0x4060 (el `jp` y...)
+C 0x4063 ...la direccion de la interrupcion
+C 0x4075 bits 2-3: el slot primario de la pagina 1
+C 0x4078 C = slot primario
+C 0x407E HL = FCC1 + slot: EXPTBL
+C 0x4080 bit 7: el slot esta expandido
+C 0x4083 C = slot | expandido
+C 0x4086 +4: SLTTBL (FCC5 + slot), los subslots
+C 0x408A bits 2-3: el subslot de la pagina 1
+C 0x408C A = slot completo (F000SSPP)
+C 0x4093 ya se puede interrumpir
+C 0x40A4 a 0 (p00:45B5)
+C 0x40B6 F200-F207 = las 4 palabras de B000 (p02:9B68)
+C 0x40B9 los 32 sprites fuera
+C 0x40C5 E16B = 0 (record bajo)
+C 0x40CA E169 = 2 (record alto: 20000 puntos)
+C 0x40D8 E171 = 2 vidas
+C 0x40DB E167 = 2: la primera vida extra a las 2 decenas de mil
+C 0x40E3 E1C7 = 1
+C 0x40E6 limpia las marcas de las habitaciones (E289)
+C 0x40F5 E163 = 0 (decenas de mil)
+C 0x40F8 E165 = 0 (puntos)
+C 0x40FB E16D = 0 (el contador de la loseta 30h del marcador)
+C 0x4101 E16F = 6 (el de la loseta 2Eh)
+C 0x4104 E18F/E18C: donde van las barras LIFE y CUP
+C 0x4108 E3D6 = 0 (sin destello de objeto)
+C 0x410E E18B = 0: la barra CUP vacia
+C 0x4111 E18E = 0: la barra LIFE vacia
+C 0x4120 E22D = 0
+C 0x4123 las marcas de muerte, GAME OVER y demas a 0
+C 0x4192 B = el azar de antes
+C 0x4193 R: el contador de refresco del Z80
+C 0x4196 C191 = azar + R
+C 0x419B sin interrupciones mientras se toca la cola
+C 0x419F (la tarea corre con ellas)
+C 0x41AC 43h patrones...
+C 0x41AE ...a C50E (el buffer de Lupin)
+C 0x41B4 A = 1: C50D = 1 (p00:41C7)
+C 0x41C2 C183 = 1: la interrupcion vuelve a trabajar
+C 0x41E1 una vida menos
+C 0x41E7 la cifra de vidas
+C 0x41EA E18F: el principio de la barra LIFE
+C 0x41F0 E18E = 0 puntos...
+C 0x41F4 ...y la barra LIFE llena otra vez (30 puntos)
+C 0x41FC entra en la habitacion como al empezarla
+C 0x41FF o conservando E1A1 (= 3)
+C 0x4209 C50D = 0
+C 0x421D DE4D: 7Ch bytes (31 sprites)
+C 0x4228 EE00: 512 bytes
+C 0x422E LDIRMV de la VRAM (C18B, los colores de sprites) a RAM
+C 0x4236 dos sprites desde (Y 30h, X 70h) con los patrones B0h...
+C 0x4244 ...y dos desde (Y 30h, X 80h) con B8h
+C 0x4252 sus dibujos: juego 2, cuadro 0Eh, 1 sprite (C = 10h? ver p00:4ABA) desde B0h
+C 0x425D y el cuadro 0Fh desde B8h
+C 0x426C espera de 256 x 256 vueltas
+C 0x4280 sin interrupcion del VDP mientras repone
+C 0x4291 LDIRVM a (C18B): los colores de sprites
+C 0x429E espera
+C 0x42AF fase 1: Lupin en X 80h, Y A4h
+C 0x42B8 juego 1 a CDA6
+C 0x42CF fase 2: Lupin en X 10h, Y 9Ch
+C 0x42DB fase 3: Lupin en X 10h, Y 54h
+C 0x42E4 juego 8 a CDA6
+C 0x42EC fase 4: Lupin en X 18h, Y 2Ch
+C 0x430E fase 5: Lupin en X 10h, Y A4h
+C 0x4317 juego 1 a CDA6
+C 0x4333 fase 6: Lupin en X 08h, Y 44h
+C 0x433C juego 8 a CDA6
+C 0x4358 fase 7: Lupin en X 40h, Y A4h
+C 0x436B juego 8 a CDA6
+C 0x436F la musica de la fase
+C 0x437B p02:9946
+C 0x4389 fase acabada
+C 0x438F ni una cosa ni otra: siguiente tarea
+C 0x4391 muerte: al bucle principal
+C 0x4397 lo de acabar la fase (p01:65EE), salvo en la 7
+C 0x43A0 E39A-E3C9 a 0: los objetos cogidos de la fase
+C 0x43A8 en la 7, su paleta (p01:671D)
+C 0x43AF DAB1 = fase + 1
+C 0x43B3 E1A1 = 0
+C 0x43B6 E1CD = 0
+C 0x43B9 las marcas a 0 (y sigue en p00:43BC)
+C 0x43BF 255 bytes: 8 por habitacion
+C 0x43C8 13 patrones...
+C 0x43CA ...a CDA6
+C 0x43D3 21 patrones...
+C 0x43D5 ...a CDA6
+C 0x43DE patrones desde 0
+C 0x43E0 la tabla de sprites de Lupin
+C 0x43EA E1AB = 80h
+C 0x43F1 sin direccion...
+C 0x43F4 ...ni botones guardados
+C 0x43F7 sin parpadeo
+C 0x43FA DAB0 = 0: la fase sin acabar
+C 0x4403 C192-C197 a 0
+C 0x440B el cuadro 0 del juego 0 (Lupin)...
+C 0x440E ...un sprite, al patron 0: el primer dibujo de Lupin
+C 0x441A DAAE = 0 (sin muerte)
+C 0x441D DAAF = 0 (sin GAME OVER)
+C 0x4423 E1CC = 0
+C 0x4426 E1CB = 0 (sin parpadeo)
+C 0x4441 E1CA: si es 1 se queda
+C 0x4445 si no, a 0
+C 0x4451 el registro
+C 0x4452 FF: fin de la lista
+C 0x4457 el valor
+C 0x445C el siguiente
+C 0x445F otra vez el banco 15 (WRTVDP no lo cambia, pero por si acaso)
+C 0x4467 a C185: pagina (C185), atributos (C187), patrones (C189), colores (C18B) de sprites y C18D
+C 0x447D sin interrupciones mientras se toca la pila
+C 0x4482 (con acarreo a H)
+C 0x4488 D = el byte alto
+C 0x448E con interrupciones otra vez
+C 0x4491 acarreo a 0: IE0 a 1
+C 0x449A acarreo a 1: IE0 a 0
+C 0x44A5 IE0 a 1...
+C 0x44A9 ...o a 0 con acarreo
+C 0x44AC R1
+C 0x44C1 32 KB
+C 0x44C6 apaga mientras rellena
+C 0x44C9 A = el byte de relleno
+C 0x44D3 y enciende
+C 0x44DE HL = 0: desde el principio de la tabla
+C 0x44EC B = 0: el primero
+C 0x44EE de 8 en 8 bytes, B veces
+C 0x4508 la tabla de colores de sprites
+C 0x4513 B = 0: el primero
+C 0x4516 de 4 en 4 bytes, B veces
+C 0x4524 E = bytes de cada objeto, B = cuantos
+C 0x452C HL = cuantos * bytes
+C 0x453E menos de 256 bytes: B = H (el resto)
+C 0x4545 si no, vueltas de 256
+C 0x4549 un byte al VDP
+C 0x454D otra vuelta de 256
+C 0x4555 C50D = 1
+C 0x456A la loseta A, de 32 en 32 bytes, desde (DABC)
+C 0x4571 HL = el sitio en la VRAM
+C 0x4577 sin interrupciones mientras se escribe en los puertos
+C 0x4578 C = puerto 99h (el de control)
+C 0x4594 bits 8-13 con el bit 6 (escritura)
+C 0x45B6 el primero a 0...
+C 0x45B8 ...y ldir lo copia en los BC-1 siguientes
+C 0x45BE sin interrupciones: la musica la toca tambien la interrupcion
+C 0x45C0 el banco 15
+C 0x45C4 la cancion A en el motor
+C 0x45C7 el banco de antes
+C 0x45DB la copia...
+C 0x45DE ...y el registro
+C 0x45E6 el banco 13
+C 0x45EC E480-ED7F (900h bytes)
+C 0x45FA en pausa, nada
+C 0x45FE menos de 59...
+C 0x4604 C192 = 0
+C 0x460A C192 = cuadro + 1
+C 0x4611 los cinco contadores
+C 0x4616 menos de 59: uno mas
+C 0x461A 59: vuelve a 0
+C 0x4620 el siguiente
+C 0x462C por debajo de 25h: fila 0
+C 0x4631 A = Y - 24h
+C 0x4639 B = Y/8
+C 0x463D (+1: la fila de debajo)
+C 0x4640 C = X/8
+C 0x4647 el bit 7 de A: la segunda tabla
+C 0x4655 la columna de la izquierda...
+C 0x4658 la de la izquierda y la fila de abajo...
+C 0x465E con el bit 7, por la segunda tabla
+C 0x4669 la fila de abajo y dos columnas a la derecha
+C 0x466E la fila de abajo y una columna a la derecha
+C 0x4673 32 losetas por fila, B filas
+C 0x467B + columna
+C 0x467D acarreo si < 7
+C 0x4692 bit 6 de R1 (BL) a 0
+C 0x469E bit 6 de R1 a 1
+C 0x46A8 E18E = 0
+C 0x46AB E18B = 0
+C 0x46B0 E171 = 2 vidas
+C 0x46B6 E16F = 6
+C 0x46B9 el marcador
+C 0x46BC la LIFE llena
+C 0x46C1 el marcador...
+C 0x46C4 ...con las barras como estaban...
+C 0x46CA ...y la puntuacion
+C 0x46CD las vidas, la fase y los dos contadores
+C 0x46DD donde van las barras
+C 0x46E0 con las losetas del banco 3
+C 0x46EC la loseta de la plantilla
+C 0x46F1 32 por fila
+C 0x46F9 4 filas
+C 0x46FC 32 mas
+C 0x4704 losetas en blanco
+C 0x470D la pieza de E1D4 si se tiene
+C 0x4714 la pieza de E1CA si se tiene
+C 0x4724 E18F = 80D9h: la barra LIFE
+C 0x472A E18C = 84D9h: la barra CUP
+C 0x4737 un dibujo de 2x2 losetas (p02:9987)
+C 0x4744 un dibujo de 2x2 losetas (p02:9987)
+C 0x474C para el cuadro siguiente
+C 0x4754 parado: a mirar las 8 casillas
+C 0x4757 cuenta 1, 2, 3...
+C 0x475C ...y al 4 se para (E394 = 0)
+C 0x4767 las 8 casillas: C2B1-C2B8
+C 0x4770 viva: 5 en su E3E2+i
+C 0x477A solo la casilla 7 (el objeto suelto)
+C 0x4780 casilla B-1 (de 7 a 0)
+C 0x4799 sin enemigo, nada
+C 0x479C tres sprites
+C 0x47A2 toca?
+C 0x47A7 el primero que toque
+C 0x47A9 el siguiente sprite
+C 0x47BF toca?
+C 0x47CF tres sprites
+C 0x47D5 toca?
+C 0x47F2 toca?
+C 0x4805 toca?
+C 0x4818 toca?
+C 0x4829 toca? (el objeto suelto: p00:5CA2)
+C 0x483A toca?
+C 0x4841 la casilla siguiente
+C 0x4849 toca a Lupin?
+C 0x4855 E1C4: el objeto de la clase 4 (no se hiere)
+C 0x485B E1C7
+C 0x4861 2: hiere a Lupin
+C 0x4867 toca C234?
+C 0x486D 1: toca, pero no hiere
+C 0x4876 toca C240?
+C 0x487F 4 - E1C7 (0 si E1C7 = 3)
+C 0x488F toca C248?
+C 0x4897 E1B9 = 4
+C 0x489E Y del uno y del otro
+C 0x48A9 la diferencia...
+C 0x48AE ...en valor absoluto
+C 0x48B8 ahora la X
+C 0x48C5 la diferencia...
+C 0x48CA ...en valor absoluto
+C 0x48D4 1: estan cerca
+C 0x48D8 0: no
+C 0x48DE dos sprites (22h) desde el patron 0
+C 0x48E7 juego 4
+C 0x48EF tres y dos sprites (32h)
+C 0x48F8 juego 5
+C 0x4900 tres y tres (33h)
+C 0x4909 juego 6
+C 0x490F el primer patron (D) y el cuadro de E191/E193
+C 0x491F C = la Y (iy+2)...
+C 0x4923 ...E = Y + 16
+C 0x4926 B = D = la X (iy+3)
+C 0x492B H = (E192)
+C 0x4934 E1BF = 0 (paso)
+C 0x4937 E1C0 = 0 (subiendo)
+C 0x4941 FF: no se mira
+C 0x494A espacio
+C 0x494F 4 cuadros
+C 0x4957 bajando
+C 0x495D un paso mas
+C 0x4962 aun no arriba
+C 0x4966 arriba: E1C0 = 1, a bajar
+C 0x496D con E1C9, se acaba arriba
+C 0x4972 un paso menos
+C 0x4977 abajo del todo: FFh
+C 0x4981 2 bytes por color
+C 0x4985 la tabla de E930
+C 0x498E SETPLT
+C 0x4991 otros 4 cuadros
+C 0x4994 C198 = 0
+C 0x4997 C199 = 0
+C 0x49B3 lo leido, en A
+C 0x4AF5 bit 7 del cuadro (C2BE): mirando al otro lado...
+C 0x4AFC ...los patrones espejados del buffer de RAM de ese juego (tabla de detras)
+L 0x4B2E patrones_de_la_rom
+C 0x4B2E sin el bit 7: los patrones tal cual, de la palabra 0 de la ficha
+B 0x4ABA Monta los dibujos de A sprites del juego B (tabla E6F0) en la VRAM desde el patron D: los patrones
+B 0x4ABA del cuadro C (de la lista de cuadros del juego) y sus colores (RLE de banderas de la ficha). Con el
+B 0x4ABA bit 7 de C el cuadro mira al otro lado y los patrones salen del buffer de RAM donde p00:4BFB los
+B 0x4ABA dejo espejados (tabla de detras, por juego); sin el, de la ROM.
+C 0x49B7 C = lo leido
+C 0x49BB sin direccion, C199 se queda como estaba
+C 0x49C1 los bits 4-5...
+C 0x49C9 ...a los bits 0-1
+C 0x49DC del mando, si hay algo
+C 0x49DD si no, del teclado
+C 0x49EE F1 solo: DE4A = 1
+C 0x49F3 E = 0
+C 0x49FE E bit 1 = GRAPH
+C 0x4A0B espacio al bit 0 de...
+C 0x4A0C ...y todo cuatro bits arriba: bits 4-5
+C 0x4A17 los cursores...
+C 0x4A19 ...corridos 5 (con el signo: la derecha cae en el bit 3)
+C 0x4A23 arriba (0), abajo (1) y derecha (3)
+C 0x4A28 izquierda...
+C 0x4A2A ...al bit 2
+C 0x4A33 1 = pulsada
+C 0x4A37 unas vueltas
+C 0x4A49 C183 = 0: la interrupcion no toca nada mientras tanto
+C 0x4A4F 4AB9 (`ret`) en la primera casilla
+C 0x4A56 y en las 256 por copia
+C 0x4A61 lectura = 0
+C 0x4A64 escritura = 0
+C 0x4A69 C183 = 1
+C 0x4A72 + el puntero de lectura
+C 0x4A7E la tarea a la pila
+C 0x4A82 la casilla vuelve a `ret`
+C 0x4A8E +2...
+C 0x4A90 ...dando la vuelta a 0 en 200h
+C 0x4A96 HL = la tarea
+C 0x4A99 la cola
+C 0x4A9D + el puntero de escritura
+C 0x4AA3 la tarea HL en la casilla
+C 0x4AAF +2...
+C 0x4AB1 ...dando la vuelta a 0 en 200h
+C 0x4ABD C2BA = C2BB = A: cuantos quedan
+C 0x4ACC 4 bytes por juego
+C 0x4AD6 el banco del juego en 0xA000
+C 0x4AE6 la palabra (indice) del directorio
+C 0x4AF1 C2C2 = la ficha
+C 0x4B1D (C50A = buffer) y sigue
+C 0x4B3A el cuadro sin el bit 7...
+C 0x4B3C ...+1 veces...
+C 0x4B40 ...el numero de sprites (cada cuadro tiene uno por sprite)
+C 0x4B48 (cuadro+1) * sprites...
+C 0x4B4B ...menos uno: donde empieza el cuadro
+C 0x4B4D C506 y C508: la lista del cuadro
+C 0x4B56 C2C0: donde se copian los patrones
+C 0x4B5A tantos como sprites
+C 0x4B61 el numero de patron
+C 0x4B64 0: no hay mas
+C 0x4B67 n-1
+C 0x4B69 el siguiente numero
+C 0x4B6D *32
+C 0x4B78 + el buffer
+C 0x4B7E 32 bytes
+C 0x4B83 C2C0 avanza
+C 0x4B88 el siguiente
+C 0x4B8F C2B9 = los que habia
+C 0x4B96 B = el primer patron de la VRAM
+C 0x4B97 desde C2C4...
+C 0x4B9F ...a la tabla de patrones (A = 0)
+C 0x4BA2 los colores a C444
+C 0x4BA9 el numero de patron otra vez
+C 0x4BAC 0: se acabo
+C 0x4BB4 *2: su palabra en la ficha
+C 0x4BBB (+2: detras de la palabra 0)
+C 0x4BBE la direccion de sus colores
+C 0x4BC6 el byte de banderas
+C 0x4BCC bandera a 1: color nuevo
+C 0x4BCE el color de la linea
+C 0x4BD3 8 lineas por byte de banderas
+C 0x4BD7 dos grupos (16 lineas)
+C 0x4BDD el siguiente sprite
+C 0x4BEC el primer patron...
+C 0x4BED ...es el primer color (B-1)
+C 0x4BEE desde C444
+C 0x4BF5 a la tabla de colores (A = 1)
+C 0x4BFE C2BA = el juego
+C 0x4C02 C2BB = cuantos patrones
+C 0x4C05 C2BC = donde, en RAM
+C 0x4C0B 4 bytes por juego
+C 0x4C15 su banco
+C 0x4C1A su indice *2...
+C 0x4C1C ...en el directorio
+C 0x4C20 la ficha
+C 0x4C26 su palabra 0: los patrones
+C 0x4C2C IX = donde se copian
+C 0x4C36 +16: la columna derecha primero
+C 0x4C37 16 bytes
+C 0x4C3B un byte...
+C 0x4C3C ...al reves
+C 0x4C41 a RAM
+C 0x4C4E -32: a la columna izquierda
+C 0x4C50 16 bytes
+C 0x4C54 un byte...
+C 0x4C55 ...al reves
+C 0x4C5A a RAM
+C 0x4C66 un patron menos
+C 0x4C6C +16: al patron siguiente
+C 0x4C7A C2B9 = cuantos sprites
+C 0x4C7D C2BC = BC (lo que se mueve)
+C 0x4C81 C2BE = la tabla de sprites
+C 0x4C86 C50C = 0: sin borde
+C 0x4C89 cuanto en Y
+C 0x4C8C 0: nada
+C 0x4C91 bit 7: hacia arriba
+C 0x4C93 D = cuanto
+C 0x4C98 la Y del primero
+C 0x4CA2 Y >= 30h con el bit 7 (por debajo de B0h)...
+C 0x4CA9 ...C50C = 2: abajo
+C 0x4CAF Y + D...
+C 0x4CB1 ...al siguiente sprite
+C 0x4CB5 todos
+C 0x4CBB D = cuanto
+C 0x4CC5 Y < 8...
+C 0x4CCC ...C50C = 1: arriba
+C 0x4CD2 Y - D
+C 0x4CD4 al siguiente
+C 0x4CE1 HL = la X del primero
+C 0x4CE2 cuanto en X
+C 0x4CE9 bit 7: a la izquierda
+C 0x4CF5 X >= F0h...
+C 0x4CFC ...C50C = 4: derecha
+C 0x4D02 X + D
+C 0x4D0C D = cuanto
+C 0x4D18 X < 4...
+C 0x4D1C ...C50C = 3: izquierda
+C 0x4D22 X - D
+C 0x4D2A con borde, A = FFh
+C 0x4D38 A>>4: los de la primera fila
+C 0x4D42 ninguno
+C 0x4D44 DE = BC: Y en E, X en D
+C 0x4D47 Y
+C 0x4D4A X
+C 0x4D4D patron
+C 0x4D50 el siguiente
+C 0x4D57 A&15: los de la segunda fila, en el DE de la llamada
+C 0x4D5C Y
+C 0x4D5F X
+C 0x4D62 patron
+C 0x4D65 el siguiente
+C 0x4D6D 4 bytes por sprite
+C 0x4D73 4 patrones de 8x8 por sprite de 16x16
+C 0x4D7B D8h: el VDP no pinta sprites desde este
+C 0x4D7D 32 sprites
+C 0x4D8F D8h
+C 0x4D91 28 sprites (los 4 de Lupin no)
+C 0x4D9E Y = D8h en las dos tablas
+C 0x4DA8 todos
+C 0x4DAA vuelve la interrupcion del VDP
+C 0x4DAE C50D: copiar sprites
+C 0x4DB2 no: nada
+C 0x4DB5 la tabla de trabajo
+C 0x4DB9 la copia que va a la VRAM
+C 0x4DC3 o E1CC
+C 0x4DC7 sin parpadeo, C = 0
+C 0x4DCC cuenta 0-7...
+C 0x4DD2 ...y C = 1 en la mitad (4-7)
+C 0x4DE0 los demas, siempre visibles
+C 0x4DE9 desde la copia
+C 0x4DF2 128 bytes a la VRAM
+C 0x4DF8 la Y
+C 0x4DFD sin sprite: oculto
+C 0x4DFF Y...
+C 0x4E05 ...X...
+C 0x4E0B ...patron
+C 0x4E0F C: oculto (parpadeo)
+C 0x4E12 Y = EFh: debajo de la pantalla
+C 0x4E17 al siguiente
+C 0x4E23 E1A3: la habitacion 1 de la fase 1
+C 0x4E2A la tarea de Lupin (p01:674F)
+C 0x4E30 la de los choques (p00:4748)
+C 0x4E43 los sprites de C2A4 y C2A8 fuera
+C 0x4E49 la tabla a la VRAM
+C 0x4E51 A: por donde se entra
+C 0x4E69 (fase-1)*32
+C 0x4E78 + E590
+C 0x4E7C 16 colores
+C 0x4E80 RB
+C 0x4E82 G
+C 0x4E84 SETPLT del color D
+C 0x4E8D (fase-1)*2
+C 0x4E92 la tabla de fichas
+C 0x4E96 HL = la ficha
+C 0x4E9F columnas<<4 | filas
+C 0x4EAF 15 columnas quiere decir 29
+C 0x4EB8 columna<<4 | fila de salida
+C 0x4ED2 DAB2 = la rejilla (detras)
+C 0x4EDB la fila
+C 0x4EDF la 1: no se sube
+C 0x4EEA cuantas filas
+C 0x4EF5 la ultima...
+C 0x4EF8 ...pasada: no se baja
+C 0x4EFB DAB8 = la fila nueva
+C 0x4F04 la columna
+C 0x4F08 la 1: no se va
+C 0x4F10 cuantas columnas
+C 0x4F1E pasada: no se va
+C 0x4F21 DAB7 = la columna nueva
+C 0x4F2A el sonido 4
+C 0x4F2F E1A1: la 20h
+C 0x4F39 si no, 1Fh...
+C 0x4F3E ...+ el bit 0 de E1CD
+C 0x4F47 la musica 0
+C 0x4F4A la habitacion 7
+C 0x4F55 DAB9 = 1
+C 0x4F58 DAB4 = 6: el banco de la fase 1
+C 0x4F60 16 colores
+C 0x4F68 SETPLT
+C 0x4F74 fila 1: sin filas de antes
+C 0x4F7D (fila-1)*columnas
+C 0x4F85 + columna-1
+C 0x4F89 en la rejilla
+C 0x4F90 FF: pared
+C 0x4F94 sin el bit 7: una habitacion normal
+C 0x4F9C columna 5...
+C 0x4FA1 ...habitacion 4
+C 0x4FA5 columna 2...
+C 0x4FAA ...habitacion 1
+C 0x4FB4 la fila de antes
+C 0x4FB7 la columna de antes
+C 0x4FBD A = 1: no se ha movido
+C 0x4FC3 DABA = la columna, por si hay que volver
+C 0x4FC9 DABB = la fila
+C 0x4FD7 desde 1Fh...
+C 0x4FDD ...el banco 11 (sus losetas)
+C 0x4FE5 y el banco 10 (sus mapas)
+C 0x4FED el banco de la fase
+C 0x4FF6 DA5D = la tabla de listas (A002)
+C 0x4FFC habitacion*2
+C 0x5006 el mapa
+C 0x500C DABE = el mapa
+C 0x5019 EF: fin
+C 0x5020 bit 7 a 0: una loseta
+C 0x5024 bit 6: secuencia
+C 0x5028 n&3F + 1 veces...
+C 0x502C ...la siguiente
+C 0x5037 la loseta
+C 0x503F n&3F + 1 veces...
+C 0x5043 ...desde aqui...
+C 0x5049 ...hasta FF
+C 0x5056 otra vuelta
+C 0x5059 detras del FF
+C 0x5061 desde 1Fh: el banco 11
+C 0x5073 E399
+C 0x5077 el color 0 a negro
+C 0x507F C183 = 2
+C 0x5082 apaga mientras pinta
+C 0x5087 desde la linea 36 (1200h)
+C 0x508A el mapa de DB42
+C 0x508E 32 losetas por fila
+C 0x5090 la loseta
+C 0x5095 bit 7 a 0: de la fase
+C 0x5099 bit 6 a 0: de la fase
+C 0x509B C0-C3...
+C 0x509D ...las 33h-36h del banco 3
+C 0x50A7 guarda DABC
+C 0x50AD las losetas del banco 3
+C 0x50B1 la pinta
+C 0x50B5 DABC como estaba
+C 0x50BF el banco de la fase
+C 0x5212 sin interrupciones mientras se toca la cola
+C 0x5213 su tarea: p02:8E86
+C 0x5216 a la cola
+C 0x521F sin interrupciones mientras se toca la cola
+C 0x5220 su tarea: p01:7661
+C 0x5223 a la cola
+C 0x5229 DA8E = 1: la tarea en marcha
+C 0x5233 la posicion (D, E) en E1E9
+C 0x5238 la posicion (D, E) en E1E7
+C 0x523C sin interrupciones mientras se toca la cola
+C 0x523D su tarea: p01:78CE
+C 0x5240 a la cola
+C 0x5246 DA90 = 1: la tarea en marcha
+C 0x5250 la posicion (D, E) en E1F9
+C 0x5255 la posicion (D, E) en E1F7
+C 0x5259 sin interrupciones mientras se toca la cola
+C 0x525A su tarea: p01:7A86
+C 0x525D a la cola
+C 0x5263 DA92 = 1: la tarea en marcha
+C 0x526D la posicion (D, E) en E224
+C 0x5272 la posicion (D, E) en E222
+C 0x5278 DA94 = 1: la tarea en marcha
+C 0x527B sin interrupciones mientras se toca la cola
+C 0x527C su tarea: p01:7B98
+C 0x527F a la cola
+C 0x528A DA96 = 1: la tarea en marcha
+C 0x528D sin interrupciones mientras se toca la cola
+C 0x528E su tarea: p01:7D67
+C 0x5291 a la cola
+C 0x529C DAA1 = 1: la tarea en marcha
+C 0x529F sin interrupciones mientras se toca la cola
+C 0x52A0 su tarea: p01:7EF2
+C 0x52A3 a la cola
+C 0x52AE la posicion (D, E) en E1F9
+C 0x52B3 la posicion (D, E) en E1F7
+C 0x52B9 DA98 = 1: la tarea en marcha
+C 0x52BC sin interrupciones mientras se toca la cola
+C 0x52BD su tarea: p02:810E
+C 0x52C0 a la cola
+C 0x52D8 la posicion (D, E) en E22E
+C 0x52DC la posicion (D, E) en E234
+C 0x52E2 DA99 = 1: la tarea en marcha
+C 0x52E5 sin interrupciones mientras se toca la cola
+C 0x52E6 su tarea: p02:83AF
+C 0x52E9 a la cola
+C 0x52F4 la posicion (D, E) en E20D
+C 0x52F9 la posicion (D, E) en E20B
+C 0x52FF DA9B = 1: la tarea en marcha
+C 0x5302 sin interrupciones mientras se toca la cola
+C 0x5303 su tarea: p02:865A
+C 0x5306 a la cola
+C 0x5311 la posicion (D, E) en E21B
+C 0x5316 la posicion (D, E) en E219
+C 0x531C DA9D = 1: la tarea en marcha
+C 0x531F sin interrupciones mientras se toca la cola
+C 0x5320 su tarea: p02:897B
+C 0x5323 a la cola
+C 0x532A DAA1 = 1: la tarea en marcha
+C 0x5331 sin interrupciones mientras se toca la cola
+C 0x5332 su tarea: p02:8B26
+C 0x5335 a la cola
+C 0x533C DA95 = 1: la tarea en marcha
+C 0x5342 sin interrupciones mientras se toca la cola
+C 0x5343 su tarea: p02:8BFF
+C 0x5346 a la cola
+C 0x5349 su tarea: p02:999C
+C 0x534C a la cola
+C 0x5355 sin interrupciones mientras se toca la cola
+C 0x5356 su tarea: p02:985C
+C 0x5359 a la cola
+C 0x5360 DAA7 = 1: la tarea en marcha
+C 0x5363 sin interrupciones mientras se toca la cola
+C 0x5364 su tarea: p02:9589
+C 0x5367 a la cola
+C 0x5372 su tarea: p02:E3B4
+C 0x5378 ya cogido: solo se tapa
+C 0x537B la posicion (D, E) en E3B2
+C 0x5381 DAAC = 1: la tarea en marcha
+C 0x5384 sin interrupciones mientras se toca la cola
+C 0x5385 su tarea: p02:9204
+C 0x5388 a la cola
+C 0x538F DAA6 = 1: la tarea en marcha
+C 0x5392 sin interrupciones mientras se toca la cola
+C 0x5393 su tarea: p02:93C7
+C 0x5396 a la cola
+C 0x53A1 sin interrupciones mientras se toca la cola
+C 0x53A2 su tarea: p02:8EBF
+C 0x53A5 a la cola
+C 0x53AB DAA7 = 1: la tarea en marcha
+C 0x53B7 su tarea: p02:E252
+C 0x53C6 ya cogido: solo se tapa
+C 0x53CE ya cogido: solo se tapa
+C 0x53D1 la posicion (D, E) en E389
+C 0x53D7 DAA8 = 1: la tarea en marcha
+C 0x53DA sin interrupciones mientras se toca la cola
+C 0x53DB su tarea: p02:9143
+C 0x53DE a la cola
+C 0x53E7 ya cogido: solo se tapa
+C 0x53EF ya cogido: solo se tapa
+C 0x53F2 la posicion (D, E) en E38B
+C 0x53F8 DAA9 = 1: la tarea en marcha
+C 0x53FB sin interrupciones mientras se toca la cola
+C 0x53FC su tarea: p02:916C
+C 0x53FF a la cola
+C 0x5407 cogido en esta habitacion?
+C 0x540B ya cogido: solo se tapa
+C 0x540E la posicion (D, E) en E39A
+C 0x5414 DAAA = 1: la tarea en marcha
+C 0x5417 sin interrupciones mientras se toca la cola
+C 0x5418 su tarea: p02:91B9
+C 0x541B a la cola
+C 0x5424 la posicion (D, E) en E3CC
+C 0x542A DAA7 = 1: la tarea en marcha
+C 0x542D sin interrupciones mientras se toca la cola
+C 0x542E su tarea: p02:949A
+C 0x5431 a la cola
+C 0x5439 cogido en esta habitacion?
+C 0x543D ya cogido: solo se tapa
+C 0x5440 la posicion (D, E) en E3A6
+C 0x5446 DAAB = 1: la tarea en marcha
+C 0x5449 sin interrupciones mientras se toca la cola
+C 0x544A su tarea: p02:91DE
+C 0x544D a la cola
+C 0x5454 DAA5 = 1: la tarea en marcha
+C 0x5457 sin interrupciones mientras se toca la cola
+C 0x5458 su tarea: p02:97E8
+C 0x545B a la cola
+C 0x5463 cogido en esta habitacion?
+C 0x5467 ya cogido: solo se tapa
+C 0x546A la posicion (D, E) en E3BE
+C 0x5470 DAAD = 1: la tarea en marcha
+C 0x5473 sin interrupciones mientras se toca la cola
+C 0x5474 su tarea: p02:922A
+C 0x5477 a la cola
+C 0x547E DAA4 = 1: la tarea en marcha
+C 0x5481 sin interrupciones mientras se toca la cola
+C 0x5482 su tarea: p02:9007
+C 0x5485 a la cola
+C 0x5490 sin interrupciones mientras se toca la cola
+C 0x5491 su tarea: p02:90B5
+C 0x5494 a la cola
+C 0x549A DA97 = 1: la tarea en marcha
+C 0x54A7 su tarea: p02:E269
+C 0x54C9 DA9E = 1: la tarea en marcha
+C 0x54D8 sin interrupciones mientras se toca la cola
+C 0x54D9 su tarea: p02:925E
+C 0x54DC a la cola
+C 0x54E7 DAA6 = 1: la tarea en marcha
+C 0x54EA sin interrupciones mientras se toca la cola
+C 0x54EB su tarea: p02:8000
+C 0x54EE a la cola
+C 0x50C7 la loseta siguiente del mapa
+C 0x50C9 32 por fila
+C 0x50CF la fila siguiente de la VRAM
+C 0x50D0 22 filas
+C 0x50D6 E1A3: sin lista, se acaba aqui
+C 0x50DC C183 = 1
+C 0x50DF R8 = 8
+C 0x50E8 desde 1Fh, el banco 10
+C 0x50F9 habitacion*2
+C 0x50FD en la tabla de listas
+C 0x5101 la lista
+C 0x5105 detras del numero
+C 0x5108 DA5F = cuantos objetos
+C 0x5110 C183 = 1
+C 0x5113 A = 0: pintada
+C 0x5117 3*n bytes
+C 0x511D a DA61
+C 0x5125 detras de las fichas
+C 0x512B sobre el mapa de DB42
+C 0x512E un byte
+C 0x512F FF: fin
+C 0x5135 80+n: racha
+C 0x5137 el byte tal cual
+C 0x513C n veces...
+C 0x5140 ...el siguiente
+C 0x514B 32 bytes
+C 0x5154 los 8 resultados de los choques
+C 0x515D las 8 casillas de enemigos
+C 0x5196 DABC = 1
+C 0x519C cuantos
+C 0x519D desde la primera ficha
+C 0x51A0 el tipo...
+C 0x51A2 ...D...
+C 0x51A4 ...E
+C 0x51AD la siguiente
+C 0x51B2 de 1Fh en adelante no
+C 0x51B9 la marca de la habitacion
+C 0x51C4 la 11h
+C 0x51CF por el tipo
+C 0x520F E1A2 = D
+C 0x54F9 + habitacion
+C 0x54FC E267 = (fila, X) del objeto
+C 0x5504 fila * 80h
+C 0x550D + X/2
+C 0x551A la fase 6...
+C 0x5521 el banco 3
+C 0x552A las losetas 37h, 38h, 39h y 3Ah
+C 0x5530 en 2x2 (p02:9987)
+C 0x5538 ...desde la habitacion 4
+C 0x5541 el banco 10 y sus losetas
+C 0x554A las 3Eh, 3Eh, 61h y 62h
+C 0x5555 A = FFh
+C 0x555C ninguno
+C 0x555E la marca del objeto B
+C 0x5565 E265 = donde esta
+C 0x556A distinta de 0: se queda
+C 0x556E su posicion en la lista de E269 (2*B-1)
+C 0x557A E267 = la posicion
+C 0x557F tapado
+C 0x5583 el anterior
+C 0x5589 habitacion*8
+C 0x5594 DF24 = las medidas
+C 0x559F R23...
+C 0x55A8 de la 3 en adelante...
+C 0x55B5 imagen 0: Clarisse
+C 0x55BA imagen 1: el logo
+C 0x55BF imagen 2: el lago
+C 0x55C4 las de trozos
+C 0x55CA DF2D = imagen - 3
+C 0x55D2 DF2E = 1
+C 0x55D8 apaga
+C 0x55F1 el banco 4
+C 0x55F4 IX = (A014)
+C 0x5601 el banco 13
+C 0x5604 IX = (A002): la terraza
+C 0x560B el banco de la imagen
+C 0x560E IX = A000
+C 0x5613 D = ancho-1, E = alto
+C 0x561F por defecto, una vez
+C 0x5642 00: la cuenta...
+C 0x5647 ...y el byte
+C 0x564C el siguiente byte de la imagen
+C 0x5656 un byte menos en la linea
+C 0x565F una linea menos
+C 0x5660 rectangulo lleno: se acaba
+C 0x5663 la linea de abajo
+C 0x566D otra vez el mismo byte
+C 0x566F el siguiente
+C 0x5677 0-2: no hay trozos
+C 0x567A trozos que tocan
+C 0x567E el que va
+C 0x5683 el ultimo: se acabo
+C 0x568A el siguiente
+C 0x56A2 el banco 13
+C 0x56A5 el trozo de A004
+C 0x56A9 sobre la pagina de pintar
+C 0x56B1 21 bytes x 90h lineas
+C 0x56BA el trozo de A002
+C 0x56C2 33 x 90h
+C 0x56CB el trozo de A004
+C 0x56D3 24 x 90h
+C 0x56DB el trozo de A006
+C 0x56E3 25 x 90h
+C 0x56EB el trozo de A008
+C 0x56F3 20 x 90h
+C 0x5703 el banco 14
+C 0x5706 DE = la pagina
+C 0x570B el 13
+C 0x570F el 15
+C 0x5713 el 14
+C 0x5718 IX = su A000
+C 0x571C y sigue con el mismo rectangulo
+C 0x5727 la paleta
+C 0x572F IX = (A014)
+C 0x5736 R23
+C 0x5751 un byte de la imagen
+C 0x5754 F0: fin
+C 0x575A 00: cuenta y byte
+C 0x575C 01-0F: cuenta
+C 0x5779 al VDP
+C 0x5780 bytes de esta linea
+C 0x5789 una columna menos
+C 0x578D el ancho otra vez
+C 0x5793 una linea menos
+C 0x5794 lleno: fin
+C 0x5796 otra vez el mismo
+C 0x57A1 espera...
+C 0x57AB ...y una linea mas de subida
+C 0x57AF 3Ah veces
+C 0x57B8 20 losetas
+C 0x57D9 la paleta a DF2E (32 bytes)
+C 0x57E2 DF4E = paso 0
+C 0x57E5 16 colores, desde el 0 (C)
+C 0x57EC rojo...
+C 0x57F0 ...uno menos
+C 0x57F4 azul...
+C 0x57F8 ...uno menos
+C 0x57FB guardado
+C 0x57FE verde...
+C 0x5801 ...uno menos
+C 0x5809 el color siguiente
+C 0x5810 el paso siguiente
+C 0x5817 8 pasos
+C 0x5830 espacio...
+C 0x5832 ...el logo de golpe
+C 0x5838 R23 = la linea
+C 0x583E DF2C = 0: otra linea de 80h bytes
+C 0x5844 la siguiente subida
+C 0x584A espera
+C 0x5857 R23 = 0
+C 0x585E A = FFh...
+C 0x5860 ...y fuera de p00:571F (y de su llamada a esta)
+C 0x5867 desde el color 0
+C 0x5869 RB
+C 0x586B G
+C 0x5870 el siguiente
+C 0x5875 con las losetas del marcador
+C 0x5879 la loseta del texto
+C 0x587E B losetas
+C 0x588B con las losetas del marcador
+C 0x5894 la espera
+C 0x589F la letra siguiente
+C 0x58A9 IY = la puntuacion
+C 0x58B0 HL = E165
+C 0x58B4 la tabla de puntos (5927, desde A = 1)
+C 0x58BE los puntos
+C 0x58C4 sumados
+C 0x58CB 10000
+C 0x58CD no llega: se guarda
+C 0x58D2 E165 = lo que sobra
+C 0x58DB E163 + 1
+C 0x58E4 E165 = la suma
+C 0x58ED la vida extra
+C 0x58F0 el marcador
+C 0x58FF E165 a cifras (E176)
+C 0x5909 E163 a cifras (E172)
+C 0x5911 el banco 3
+C 0x5914 8 cifras
+C 0x591C desde E172
+C 0x5938 E167: la siguiente vida extra
+C 0x593F aun no
+C 0x5941 +4 (40000 puntos)
+C 0x594A el sonido 11h
+C 0x5951 hasta 9
+C 0x5954 E171 = vidas + 1
+C 0x595F en 0040h
+C 0x5965 la cifra
+C 0x596E +5
+C 0x597A E16D...
+C 0x597D ...a cifras (E182)
+C 0x5985 las 3 ultimas
+C 0x598A en 0C30h
+C 0x598D desde E183
+C 0x599B DABC = las losetas del marcador
+C 0x59A7 en 0020h
+C 0x59AD la cifra de la fase
+C 0x59B7 E16F...
+C 0x59BA ...a cifras (E186)
+C 0x59C2 las 3 ultimas
+C 0x59C7 en 0C14h
+C 0x59D8 C = los puntos que tenia
+C 0x59DA desde 0
+C 0x59DD la barra en +D9h
+C 0x59EF los puntos de ahora
+C 0x59F4 la LIFE
+C 0x59F6 uno mas
+C 0x5A00 C puntos
+C 0x5A0D la LIFE
+C 0x5A0F uno mas o uno menos
+C 0x5A1B negativo: muerte
+C 0x5A1F 0: muerte
+C 0x5A22 DAAE = 1
+C 0x5A2A vacia: nada
+C 0x5A2D desde 0
+C 0x5A30 la barra en +4D9h
+C 0x5A3E 0: la CUP pasa a la LIFE
+C 0x5A40 C = puntos a sumar
+C 0x5A49 la CUP
+C 0x5A4B uno mas
+C 0x5A55 C puntos
+C 0x5A65 restar...
+C 0x5A67 ...de la CUP
+C 0x5A74 B veces
+C 0x5A7B CUP vacia: nada
+C 0x5A84 un punto mas de LIFE...
+C 0x5A97 ...y uno menos de CUP
+C 0x5AA6 CUP vacia: fin
+C 0x5AA7 una espera
+C 0x5AB2 decenas de mil de la puntuacion...
+C 0x5AB6 ...contra las del record
+C 0x5ABA mas: es record
+C 0x5ABD iguales: los puntos
+C 0x5AC7 menos: no
+C 0x5AC8 el record = la puntuacion
+C 0x5AD9 E169 a cifras (E17A)
+C 0x5AE3 E16B a cifras (E17E)
+C 0x5AED millares
+C 0x5AF0 centenas
+C 0x5AF6 decenas
+C 0x5AFD unidades
+C 0x5B04 resta mientras quepa...
+C 0x5B08 ...contando
+C 0x5B0B lo de mas, devuelto
+C 0x5B0C la loseta de la cifra
+C 0x5B1E 30: llena
+C 0x5B21 un punto mas
+C 0x5B25 sin interrupcion del VDP
+C 0x5B31 E: LIFE o CUP
+C 0x5C60 E19B = la clase; su cuadro (C = clase) del juego 16
+C 0x5C83 sus dibujos: juego B (16, o 17 el destello), cuadro C, desde el patron E0h
+C 0x5C08 E3D6 = 1: solo un destello en IX (cuadros 8 y 9 del juego 17)
+C 0x5B35 CUP: 44h
+C 0x5B39 LIFE: 33h
+C 0x5B3B dos puntos de ese color
+C 0x5B3E la linea de abajo
+C 0x5B43 6 lineas
+C 0x5B4C vacia
+C 0x5B50 un punto menos
+C 0x5B61 77h: el fondo
+C 0x5B69 6 lineas
+C 0x5B73 el sonido 0Fh
+C 0x5B79 C193 = 0 (segundos)
+C 0x5B7C E3D6 = 0, E19A = 0
+C 0x5B84 E199 = 1: hay objeto
+C 0x5B88 la clase por la tabla
+C 0x5BAA C193 = 0
+C 0x5BAF E199 = 1
+C 0x5BB7 par: nada
+C 0x5BBB E19A = 0
+C 0x5BC3 una de las 32
+C 0x5C0E E3D6 = 1: destello
+C 0x5C11 E19A = 1
+C 0x5C14 juego 17, cuadro 8
+C 0x5C1A clase 0
+C 0x5C1D clase 1
+C 0x5C21 clase 2
+C 0x5C25 clase 3
+C 0x5C29 clase 4
+C 0x5C2D clase 5
+C 0x5C31 clase 8
+C 0x5C3E clase 9
+C 0x5C42 clase 10
+C 0x5C4C clase 11
+C 0x5C50 clase 12
+C 0x5C54 E1C2...
+C 0x5C5A clase 13
+C 0x5C5E clase 16
+C 0x5C64 juego 16
+C 0x5C69 Y-1
+C 0x5C70 X
+C 0x5C79 patron E0h...
+C 0x5C7E ...y E4h
+C 0x5C90 destello?
+C 0x5C97 E199: hay objeto?
+C 0x5C9C E19A: ya cogido o desapareciendo
+C 0x5CB6 a X 90h, Y 0Fh
+C 0x5CBF C193 = 0
+C 0x5CC4 E19A = 1: cogido
+C 0x5CD3 4 segundos
+C 0x5CE1 cuadro 8 o 9...
+C 0x5CEA ...del juego 17
+C 0x5CF7 1 segundo
+C 0x5CFD aun no: otro cuadro
+C 0x5D01 Y = D8h: fuera
+C 0x5D0B E198: el bit 0 a 0
+C 0x5D1A C2B7 = 0: casilla 7 libre
+C 0x5D4C A puntos de CUP
 
 # ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
 D 0x4000 0x4010 cabecera  Cabecera del cartucho: "AB", INIT = 0x4048 y STATEMENT, DEVICE, TEXT y reservado a 0
