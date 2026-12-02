@@ -650,6 +650,8 @@ DATA_lista_hab_07:
 	defb 002h,0c0h,000h,0ffh	; bff0
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xbff4..0xc000  (12 bytes)
-DATA_BFF4:
+; DATOS relleno_final: Relleno hasta el final del banco: 12 bytes, solo 00 y
+;   FF; nada lo lee (ninguna zona de las de arriba llega aqui)
+;   0xbff4..0xc000  (12 bytes)
+DATA_relleno_final:
 	defb 000h,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bff4  ............

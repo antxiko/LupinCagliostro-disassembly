@@ -23,6 +23,47 @@ FIN = "# ---- fin de las zonas de tools/zonas.py ----"
 # habitaciones de cada banco de fase: las palabras de A004 hasta el primer
 # dato (el banco 6 tiene 8: su palabra de A014 es otra tabla, la de p00:5F52)
 HABITACIONES = {6: 8, 7: 10, 8: 11, 9: 9, 10: 33, 11: 8}
+# Lo de los bancos de codigo que no es ni codigo trazado ni tabla de saltos,
+# leido a mano. "Sin referencia": ningun operando lo apunta y el trazado no
+# tiene puntos ciegos (todos los saltos indirectos estan resueltos), asi que
+# ningun camino del programa llega ahi.
+SIN_REF = ("; sin referencia: ningun operando del codigo apunta aqui y el trazado no tiene "
+           "puntos ciegos, asi que ningun camino llega")
+SUELTOS = [
+    (0, 0x45CC, 0x45CF, "resto_45CC", "`pop af / ei / ret` detras del `ret` de p00:45CB" + SIN_REF),
+    (0, 0x4A46, 0x4A47, "resto_4A46", "Un `ret` detras del `jp 0093h` de p00:4A43" + SIN_REF),
+    (0, 0x5AAD, 0x5AAE, "resto_5AAD", "Un `ret` detras del `jr` de p00:5AAB" + SIN_REF),
+    (0, 0x5FFD, 0x6000, "ld_ix_partido", "`ld ix,0C29Ch` que empieza aqui y acaba en p01:6000: el codigo "
+     "sigue de largo del banco 0 al 1 (es codigo; el trazado por bancos no puede verla entera)"),
+    (1, 0x6000, 0x6001, "ld_ix_partido_fin", "Ultimo byte del `ld ix,0C29Ch` de p00:5FFD"),
+    (1, 0x643B, 0x643E, "resto_643B", "`jp 649Bh` detras del `jp 0000h` de p01:6438" + SIN_REF),
+    (1, 0x7D41, 0x7D47, "resto_7D41", "`push af / ld a,(0C26Dh) / jr 7D51h`: otra entrada como las de "
+     "p01:7D47 y p01:7D4D, con el contador de animacion de C26D" + SIN_REF),
+    (2, 0x890A, 0x8913, "resto_890A", "`ld a,(0DA9Bh) / cp 4 / jr z / jr`" + SIN_REF),
+    (2, 0x9B3B, 0x9B3F, "resto_9B3B", "`ld b,5 / jr 9B49h`: otra espera de segundos como las de "
+     "p02:9B3F (50), 9B43 (8) y 9B47 (4)" + SIN_REF),
+    (2, 0x9B67, 0x9B68, "resto_9B67", "Un byte (45h) entre el `ret` de p02:9B66 y la rutina de p02:9B68"
+     + SIN_REF),
+    (2, 0x9FFE, 0xA000, "resto_9FFE", "`3A FF`: el principio de un `ld a,(nnnn)` cortado por el final "
+     "del banco" + SIN_REF),
+    (0, 0x499B, 0x49A1, "texto_499B", "Seis losetas del marcador que p01:64B9 pinta con p00:5874 en "
+     "6228h (b = 6)"),
+    (0, 0x49A1, 0x49A5, "cuadros_49A1", "Cuatro numeros de sprite: p01:7D47 coge el (C28D>>2)&3 "
+     "(p02:8450 le da esta tabla) y se lo pasa a p00:4ABA"),
+    (0, 0x49A5, 0x49B3, "cuadros_49A5", "Numeros de sprite como los de 49A1, para p01:7D4D con el "
+     "contador C24D (p02:8B91 le da esta tabla); de los 14 bytes la rutina solo puede leer los 4 "
+     "primeros ((n>>2)&3)"),
+    (0, 0x5927, 0x5935, "tabla_5927", "Palabras que p00:58B4 recorre con ix = 5925h + 2*b (b >= 1): "
+     "se suman a HL"),
+    (1, 0x78CA, 0x78CE, "tabla_78CA", "Cuatro bytes que p01:784F indexa con A"),
+    (1, 0x7C66, 0x7C6A, "tabla_7C66", "Cuatro bytes que p01:7C4F pasa a p00:4ABA (b = 4)"),
+    (2, 0x896E, 0x897B, "tabla_896E", "Bytes que p02:87FF indexa con A y suma a E203 (p02:88DA lee "
+     "desde 8972h)"),
+    (2, 0x9B22, 0x9B2A, "tabla_9B22", "Ocho bytes que p02:99DB recorre con el contador E3D0 (0-7)"),
+    (2, 0x9EE0, 0x9EE8, "musica_canales", "Musica: el bit de cada canal (p02:9BB3, iy = 9EE0h + canal)"),
+    (2, 0x9EE8, 0x9F00, "musica_notas", "Musica: los periodos del PSG de las 12 notas de la octava "
+     "mas grave (p02:9D84; cada octava mas, un `srl b / rr c`)"),
+]
 NOMBRE_FASE = {6: "1", 7: "2", 8: "3 y 4", 9: "5", 10: "6", 11: "7"}
 
 
@@ -86,6 +127,22 @@ def zonas(rom):
                 pon(b, propios[0][0], max(f for i, f in propios), "colores_juego_%s" % juegos.replace(", ", "_"),
                     "Colores de los sprites del juego %s: por sprite dos bytes de banderas y los bytes "
                     "nuevos (p00:4BC6, 16 lineas)" % juegos)
+
+    # --- bancos de codigo: la cabecera y las tablas de saltos (src/pNN.nocode)
+    pon(0, 0x4000, 0x4010, "cabecera",
+        "Cabecera del cartucho: \"AB\", INIT = 0x%04X y STATEMENT, DEVICE, TEXT y reservado a 0"
+        % F.palabra16(rom, 0, 0x4002))
+    for b in range(3):
+        for ln in open(os.path.join(RAIZ, "src", "p%02d.nocode" % b), encoding="utf-8"):
+            ln = ln.split("#")[0].strip()
+            if ln:
+                i, f, txt = ln.split(None, 2)
+                pon(b, int(i, 16), int(f, 16), "tabla_%s" % i[2:].upper(),
+                    txt[0].upper() + txt[1:] + ": las palabras son destinos de salto (las sigue el trazado)")
+
+    # --- tablas pequenas y restos de los bancos de codigo, leidos uno a uno
+    for b, i, f, nom, txt in SUELTOS:
+        pon(b, i, f, nom, txt)
 
     # --- las losetas del marcador (banco 3 desde A014, p00:5998 / p00:4559)
     a = F.palabra(rom, 3, 0xA014)

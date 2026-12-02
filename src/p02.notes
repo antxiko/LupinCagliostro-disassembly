@@ -1,1 +1,44 @@
 # Notas del banco 02
+
+# ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
+D 0x8014 0x801a tabla_8014  Tabla en linea de 3 saltos (call de p02:8011): las palabras son destinos de salto (las sigue el trazado)
+D 0x807d 0x8089 tabla_807D  Tabla en linea de 6 saltos (call de p02:807A): las palabras son destinos de salto (las sigue el trazado)
+D 0x82e5 0x82ed tabla_82E5  Tabla en linea de 4 saltos (call de p02:82E2): las palabras son destinos de salto (las sigue el trazado)
+D 0x8300 0x8310 tabla_8300  Tabla en linea de 8 saltos (call de p02:82FD): las palabras son destinos de salto (las sigue el trazado)
+D 0x84da 0x84e6 tabla_84DA  Tabla en linea de 6 saltos (call de p02:84D7): las palabras son destinos de salto (las sigue el trazado)
+D 0x853c 0x8548 tabla_853C  Tabla en linea de 6 saltos (call de p02:8539): las palabras son destinos de salto (las sigue el trazado)
+D 0x869c 0x86a8 tabla_869C  Tabla en linea de 6 saltos (call de p02:8699): las palabras son destinos de salto (las sigue el trazado)
+D 0x87b8 0x87c4 tabla_87B8  Tabla en linea de 6 saltos (call de p02:87B5): las palabras son destinos de salto (las sigue el trazado)
+D 0x88b6 0x88c2 tabla_88B6  Tabla en linea de 6 saltos (call de p02:88B3): las palabras son destinos de salto (las sigue el trazado)
+D 0x890a 0x8913 resto_890A  `ld a,(0DA9Bh) / cp 4 / jr z / jr`; sin referencia: ningun operando del codigo apunta aqui y el trazado no tiene puntos ciegos, asi que ningun camino llega
+D 0x896e 0x897b tabla_896E  Bytes que p02:87FF indexa con A y suma a E203 (p02:88DA lee desde 8972h)
+D 0x898f 0x899b tabla_898F  Tabla en linea de 6 saltos (call de p02:898C): las palabras son destinos de salto (las sigue el trazado)
+D 0x8a5f 0x8a6b tabla_8A5F  Tabla en linea de 6 saltos (call de p02:8A5C): las palabras son destinos de salto (las sigue el trazado)
+D 0x8ac1 0x8acd tabla_8AC1  Tabla en linea de 6 saltos (call de p02:8ABE): las palabras son destinos de salto (las sigue el trazado)
+D 0x8b2c 0x8b34 tabla_8B2C  Tabla en linea de 4 saltos (call de p02:8B29): las palabras son destinos de salto (las sigue el trazado)
+D 0x8c05 0x8c13 tabla_8C05  Tabla en linea de 7 saltos (call de p02:8C02): las palabras son destinos de salto (las sigue el trazado)
+D 0x8e8c 0x8e98 tabla_8E8C  Tabla en linea de 6 saltos (call de p02:8E89): las palabras son destinos de salto (las sigue el trazado)
+D 0x8ec5 0x8ecb tabla_8EC5  Tabla en linea de 3 saltos (call de p02:8EC2): las palabras son destinos de salto (las sigue el trazado)
+D 0x900d 0x9015 tabla_900D  Tabla en linea de 4 saltos (call de p02:900A): las palabras son destinos de salto (las sigue el trazado)
+D 0x9043 0x904b tabla_9043  Tabla en linea de 4 saltos (call de p02:9040): las palabras son destinos de salto (las sigue el trazado)
+D 0x9082 0x908a tabla_9082  Tabla en linea de 4 saltos (call de p02:907F): las palabras son destinos de salto (las sigue el trazado)
+D 0x9264 0x926c tabla_9264  Tabla en linea de 4 saltos (call de p02:9261): las palabras son destinos de salto (las sigue el trazado)
+D 0x93cd 0x93d5 tabla_93CD  Tabla en linea de 4 saltos (call de p02:93CA): las palabras son destinos de salto (las sigue el trazado)
+D 0x93f2 0x93fe tabla_93F2  Tabla en linea de 6 saltos (call de p02:93EF): las palabras son destinos de salto (las sigue el trazado)
+D 0x944c 0x9458 tabla_944C  Tabla en linea de 6 saltos (call de p02:9449): las palabras son destinos de salto (las sigue el trazado)
+D 0x94a0 0x94aa tabla_94A0  Tabla en linea de 5 saltos (call de p02:949D): las palabras son destinos de salto (las sigue el trazado)
+D 0x95ac 0x95b8 tabla_95AC  Tabla en linea de 6 saltos (call de p02:95A9): las palabras son destinos de salto (las sigue el trazado)
+D 0x95c0 0x95c8 tabla_95C0  Tabla en linea de 4 saltos (call de p02:95BD): las palabras son destinos de salto (las sigue el trazado)
+D 0x9625 0x962d tabla_9625  Tabla en linea de 4 saltos (call de p02:9622): las palabras son destinos de salto (las sigue el trazado)
+D 0x9689 0x968d tabla_9689  Tabla en linea de 2 saltos (call de p02:9686): las palabras son destinos de salto (las sigue el trazado)
+D 0x970d 0x971b tabla_970D  Tabla en linea de 7 saltos (call de p02:970A): las palabras son destinos de salto (las sigue el trazado)
+D 0x99aa 0x99b0 tabla_99AA  Tabla en linea de 3 saltos (call de p02:99A7): las palabras son destinos de salto (las sigue el trazado)
+D 0x9b22 0x9b2a tabla_9B22  Ocho bytes que p02:99DB recorre con el contador E3D0 (0-7)
+D 0x9b3b 0x9b3f resto_9B3B  `ld b,5 / jr 9B49h`: otra espera de segundos como las de p02:9B3F (50), 9B43 (8) y 9B47 (4); sin referencia: ningun operando del codigo apunta aqui y el trazado no tiene puntos ciegos, asi que ningun camino llega
+D 0x9b67 0x9b68 resto_9B67  Un byte (45h) entre el `ret` de p02:9B66 y la rutina de p02:9B68; sin referencia: ningun operando del codigo apunta aqui y el trazado no tiene puntos ciegos, asi que ningun camino llega
+D 0x9d59 0x9d69 tabla_9D59  Tabla de 8 palabras que salta p02:9C52 (bytes de musica por sus 3 bits altos): las palabras son destinos de salto (las sigue el trazado)
+D 0x9dca 0x9dea tabla_9DCA  Tabla de 16 palabras que salta p02:9DF6 (ordenes de musica E0-FF): las palabras son destinos de salto (las sigue el trazado)
+D 0x9ee0 0x9ee8 musica_canales  Musica: el bit de cada canal (p02:9BB3, iy = 9EE0h + canal)
+D 0x9ee8 0x9f00 musica_notas  Musica: los periodos del PSG de las 12 notas de la octava mas grave (p02:9D84; cada octava mas, un `srl b / rr c`)
+D 0x9ffe 0xa000 resto_9FFE  `3A FF`: el principio de un `ld a,(nnnn)` cortado por el final del banco; sin referencia: ningun operando del codigo apunta aqui y el trazado no tiene puntos ciegos, asi que ningun camino llega
+# ---- fin de las zonas de tools/zonas.py ----

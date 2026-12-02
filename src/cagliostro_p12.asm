@@ -516,8 +516,10 @@ DATA_imagen0_clarisse:
 	defb 0e0h	; bf30
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xbf31..0xc000  (207 bytes)
-DATA_BF31:
+; DATOS relleno_final: Relleno hasta el final del banco: 207 bytes, solo 00 y
+;   FF; nada lo lee (ninguna zona de las de arriba llega aqui)
+;   0xbf31..0xc000  (207 bytes)
+DATA_relleno_final:
 	defb 000h,000h,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bf31  ................
 	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bf41  ................
 	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bf51  ................

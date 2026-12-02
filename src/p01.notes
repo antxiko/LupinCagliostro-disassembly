@@ -1,1 +1,40 @@
 # Notas del banco 01
+
+# ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
+D 0x6000 0x6001 ld_ix_partido_fin  Ultimo byte del `ld ix,0C29Ch` de p00:5FFD
+D 0x643b 0x643e resto_643B  `jp 649Bh` detras del `jp 0000h` de p01:6438; sin referencia: ningun operando del codigo apunta aqui y el trazado no tiene puntos ciegos, asi que ningun camino llega
+D 0x6503 0x6515 tabla_6503  Tabla en linea de 9 saltos (call de p01:6500): las palabras son destinos de salto (las sigue el trazado)
+D 0x6596 0x65a8 tabla_6596  Tabla en linea de 9 saltos (call de p01:6593): las palabras son destinos de salto (las sigue el trazado)
+D 0x666d 0x667f tabla_666D  Tabla en linea de 9 saltos (call de p01:666A): las palabras son destinos de salto (las sigue el trazado)
+D 0x6764 0x676c tabla_6764  Tabla en linea de 4 saltos (call de p01:6761): las palabras son destinos de salto (las sigue el trazado)
+D 0x685b 0x6863 tabla_685B  Tabla en linea de 4 saltos (call de p01:6858): las palabras son destinos de salto (las sigue el trazado)
+D 0x687a 0x6890 tabla_687A  Tabla en linea de 11 saltos (call de p01:6877): las palabras son destinos de salto (las sigue el trazado)
+D 0x68b9 0x68cf tabla_68B9  Tabla en linea de 11 saltos (call de p01:68B6): las palabras son destinos de salto (las sigue el trazado)
+D 0x68fc 0x6904 tabla_68FC  Tabla en linea de 4 saltos (call de p01:68F9): las palabras son destinos de salto (las sigue el trazado)
+D 0x6966 0x696e tabla_6966  Tabla en linea de 4 saltos (call de p01:6963): las palabras son destinos de salto (las sigue el trazado)
+D 0x69bd 0x69c5 tabla_69BD  Tabla en linea de 4 saltos (call de p01:69BA): las palabras son destinos de salto (las sigue el trazado)
+D 0x6a44 0x6a5a tabla_6A44  Tabla en linea de 11 saltos (call de p01:6A41): las palabras son destinos de salto (las sigue el trazado)
+D 0x6caf 0x6cc3 tabla_6CAF  Tabla en linea de 10 saltos (call de p01:6CAC): las palabras son destinos de salto (las sigue el trazado)
+D 0x6df0 0x6df8 tabla_6DF0  Tabla en linea de 4 saltos (call de p01:6DED): las palabras son destinos de salto (las sigue el trazado)
+D 0x6e3e 0x6e44 tabla_6E3E  Tabla en linea de 3 saltos (call de p01:6E3B): las palabras son destinos de salto (las sigue el trazado)
+D 0x6fa6 0x6fae tabla_6FA6  Tabla en linea de 4 saltos (call de p01:6FA3): las palabras son destinos de salto (las sigue el trazado)
+D 0x708a 0x70a2 tabla_708A  Tabla en linea de 12 saltos (call de p01:7087): las palabras son destinos de salto (las sigue el trazado)
+D 0x72b9 0x72c1 tabla_72B9  Tabla en linea de 4 saltos (call de p01:72B6): las palabras son destinos de salto (las sigue el trazado)
+D 0x738e 0x7394 tabla_738E  Tabla en linea de 3 saltos (call de p01:738B): las palabras son destinos de salto (las sigue el trazado)
+D 0x739a 0x73aa tabla_739A  Tabla en linea de 8 saltos (call de p01:7397): las palabras son destinos de salto (las sigue el trazado)
+D 0x743a 0x7442 tabla_743A  Tabla en linea de 4 saltos (call de p01:7437): las palabras son destinos de salto (las sigue el trazado)
+D 0x74c6 0x74ce tabla_74C6  Tabla en linea de 4 saltos (call de p01:74C3): las palabras son destinos de salto (las sigue el trazado)
+D 0x757f 0x7587 tabla_757F  Tabla en linea de 4 saltos (call de p01:757C): las palabras son destinos de salto (las sigue el trazado)
+D 0x75d0 0x75d8 tabla_75D0  Tabla en linea de 4 saltos (call de p01:75CD): las palabras son destinos de salto (las sigue el trazado)
+D 0x7667 0x7677 tabla_7667  Tabla en linea de 8 saltos (call de p01:7664): las palabras son destinos de salto (las sigue el trazado)
+D 0x77c8 0x77d4 tabla_77C8  Tabla en linea de 6 saltos (call de p01:77C5): las palabras son destinos de salto (las sigue el trazado)
+D 0x78ca 0x78ce tabla_78CA  Cuatro bytes que p01:784F indexa con A
+D 0x79bf 0x79cb tabla_79BF  Tabla en linea de 6 saltos (call de p01:79BC): las palabras son destinos de salto (las sigue el trazado)
+D 0x7c66 0x7c6a tabla_7C66  Cuatro bytes que p01:7C4F pasa a p00:4ABA (b = 4)
+D 0x7d24 0x7d30 tabla_7D24  Tabla en linea de 6 saltos (call de p01:7D21): las palabras son destinos de salto (las sigue el trazado)
+D 0x7d41 0x7d47 resto_7D41  `push af / ld a,(0C26Dh) / jr 7D51h`: otra entrada como las de p01:7D47 y p01:7D4D, con el contador de animacion de C26D; sin referencia: ningun operando del codigo apunta aqui y el trazado no tiene puntos ciegos, asi que ningun camino llega
+D 0x7d74 0x7d7c tabla_7D74  Tabla en linea de 4 saltos (call de p01:7D71): las palabras son destinos de salto (las sigue el trazado)
+D 0x7e93 0x7e9f tabla_7E93  Tabla en linea de 6 saltos (call de p01:7E90): las palabras son destinos de salto (las sigue el trazado)
+D 0x7eff 0x7f05 tabla_7EFF  Tabla en linea de 3 saltos (call de p01:7EFC): las palabras son destinos de salto (las sigue el trazado)
+D 0x7fbc 0x7fc8 tabla_7FBC  Tabla en linea de 6 saltos (call de p01:7FB9): las palabras son destinos de salto (las sigue el trazado)
+# ---- fin de las zonas de tools/zonas.py ----

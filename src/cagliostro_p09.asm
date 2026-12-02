@@ -642,8 +642,10 @@ DATA_lista_hab_08:
 	defb 09eh,000h,082h,002h,0ffh	; bf82
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xbf87..0xc000  (121 bytes)
-DATA_BF87:
+; DATOS relleno_final: Relleno hasta el final del banco: 121 bytes, solo 00 y
+;   FF; nada lo lee (ninguna zona de las de arriba llega aqui)
+;   0xbf87..0xc000  (121 bytes)
+DATA_relleno_final:
 	defb 000h,000h,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bf87  ................
 	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bf97  ................
 	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bfa7  ................

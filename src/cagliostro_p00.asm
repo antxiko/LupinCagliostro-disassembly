@@ -10,8 +10,10 @@
 
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4000..0x4010  (16 bytes)
-DATA_4000:
+; DATOS cabecera: Cabecera del cartucho: "AB", INIT = 0x4048 y STATEMENT,
+;   DEVICE, TEXT y reservado a 0
+;   0x4000..0x4010  (16 bytes)
+DATA_cabecera:
 	defb 041h,042h,048h,040h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 4000  ABH@............
 
 ; ======================================================================
@@ -169,8 +171,10 @@ L_4151:
 	call L_447D		;4158
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x415b..0x416b  (16 bytes)
-DATA_415B:
+; DATOS tabla_415B: Tabla en linea de 8 saltos (call de p00:4158): las
+;   palabras son destinos de salto (las sigue el trazado)
+;   0x415b..0x416b  (16 bytes)
+DATA_tabla_415B:
 	defb 06bh,041h,070h,041h,075h,041h,07ah,041h,07fh,041h,084h,041h,089h,041h,008h,042h	; 415b  kApAuAzA.A.A.A.B
 
 ; ======================================================================
@@ -622,8 +626,10 @@ L_44D7:
 	call L_447D		;44e1
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x44e4..0x44ea  (6 bytes)
-DATA_44E4:
+; DATOS tabla_44E4: Tabla en linea de 3 saltos (call de p00:44E1): las
+;   palabras son destinos de salto (las sigue el trazado)
+;   0x44e4..0x44ea  (6 bytes)
+DATA_tabla_44E4:
 	defb 0eah,044h,0feh,044h,012h,045h	; 44e4
 
 ; ======================================================================
@@ -792,8 +798,11 @@ L_45BE:
 	ret			;45cb
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x45cc..0x45cf  (3 bytes)
-DATA_45CC:
+; DATOS resto_45CC: `pop af / ei / ret` detras del `ret` de p00:45CB; sin
+;   referencia: ningun operando del codigo apunta aqui y el trazado no tiene
+;   puntos ciegos, asi que ningun camino llega
+;   0x45cc..0x45cf  (3 bytes)
+DATA_resto_45CC:
 	defb 0f1h,0fbh,0c9h	; 45cc
 
 ; ======================================================================
@@ -884,8 +893,10 @@ L_4633:
 	call L_447D		;464a
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x464d..0x4655  (8 bytes)
-DATA_464D:
+; DATOS tabla_464D: Tabla en linea de 4 saltos (call de p00:464A): las
+;   palabras son destinos de salto (las sigue el trazado)
+;   0x464d..0x4655  (8 bytes)
+DATA_tabla_464D:
 	defb 055h,046h,058h,046h,059h,046h,070h,046h	; 464d  UFXFYFpF
 
 ; ======================================================================
@@ -906,8 +917,10 @@ L_465C:
 	call L_447D		;465e
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4661..0x4669  (8 bytes)
-DATA_4661:
+; DATOS tabla_4661: Tabla en linea de 4 saltos (call de p00:465E): las
+;   palabras son destinos de salto (las sigue el trazado)
+;   0x4661..0x4669  (8 bytes)
+DATA_tabla_4661:
 	defb 06ah,046h,069h,046h,06eh,046h,06fh,046h	; 4661  jFiFnFoF
 
 ; ======================================================================
@@ -1082,8 +1095,10 @@ L_477F:
 	call L_447D		;4782
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4785..0x4795  (16 bytes)
-DATA_4785:
+; DATOS tabla_4785: Tabla en linea de 8 saltos (call de p00:4782): las
+;   palabras son destinos de salto (las sigue el trazado)
+;   0x4785..0x4795  (16 bytes)
+DATA_tabla_4785:
 	defb 095h,047h,0b5h,047h,0c8h,047h,0e8h,047h,0fbh,047h,00eh,048h,020h,048h,031h,048h	; 4785  .G.G.G.G.G.H H1H
 
 ; ======================================================================
@@ -1384,10 +1399,26 @@ L_4993:
 	ret			;499a
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x499b..0x49b3  (24 bytes)
-DATA_499B:
-	defb 00dh,009h,013h,013h,000h,057h,002h,001h,002h,001h,014h,014h,00eh,008h,008h,000h	; 499b  .....W..........
-	defb 000h,088h,088h,08eh,094h,094h,098h,098h	; 49ab  ........
+; DATOS texto_499B: Seis losetas del marcador que p01:64B9 pinta con p00:5874
+;   en 6228h (b = 6)
+;   0x499b..0x49a1  (6 bytes)
+DATA_texto_499B:
+	defb 00dh,009h,013h,013h,000h,057h	; 499b
+
+; ----------------------------------------------------------------------
+; DATOS cuadros_49A1: Cuatro numeros de sprite: p01:7D47 coge el (C28D>>2)&3
+;   (p02:8450 le da esta tabla) y se lo pasa a p00:4ABA
+;   0x49a1..0x49a5  (4 bytes)
+DATA_cuadros_49A1:
+	defb 002h,001h,002h,001h	; 49a1
+
+; ----------------------------------------------------------------------
+; DATOS cuadros_49A5: Numeros de sprite como los de 49A1, para p01:7D4D con el
+;   contador C24D (p02:8B91 le da esta tabla); de los 14 bytes la rutina solo
+;   puede leer los 4 primeros ((n>>2)&3)
+;   0x49a5..0x49b3  (14 bytes)
+DATA_cuadros_49A5:
+	defb 014h,014h,00eh,008h,008h,000h,000h,088h,088h,08eh,094h,094h,098h,098h	; 49a5  ..............
 
 ; ======================================================================
 ; CODIGO 0x49b3..0x4a46  (147 bytes)
@@ -1485,8 +1516,11 @@ L_4A41:
 	jp 00093h		;4a43   ; BIOS WRTPSG - Writes data to PSG-register
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4a46..0x4a47  (1 bytes)
-DATA_4A46:
+; DATOS resto_4A46: Un `ret` detras del `jp 0093h` de p00:4A43; sin
+;   referencia: ningun operando del codigo apunta aqui y el trazado no tiene
+;   puntos ciegos, asi que ningun camino llega
+;   0x4a46..0x4a47  (1 bytes)
+DATA_resto_4A46:
 	defb 0c9h	; 4a46
 
 ; ======================================================================
@@ -1587,8 +1621,10 @@ L_4ABA:
 	call L_447D		;4aff
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4b02..0x4b1a  (24 bytes)
-DATA_4B02:
+; DATOS tabla_4B02: Tabla en linea de 12 saltos (call de p00:4AFF): las
+;   palabras son destinos de salto (las sigue el trazado)
+;   0x4b02..0x4b1a  (24 bytes)
+DATA_tabla_4B02:
 	defb 01ah,04bh,01fh,04bh,024h,04bh,029h,04bh,029h,04bh,01fh,04bh,01fh,04bh,024h,04bh	; 4b02  .K.K$K)K)K.K.K$K
 	defb 01fh,04bh,024h,04bh,029h,04bh,024h,04bh	; 4b12  .K$K)K$K
 
@@ -2071,8 +2107,10 @@ L_4E1E:
 	call L_447D		;4e52
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4e55..0x4e63  (14 bytes)
-DATA_4E55:
+; DATOS tabla_4E55: Tabla en linea de 7 saltos (call de p00:4E52): las
+;   palabras son destinos de salto (las sigue el trazado)
+;   0x4e55..0x4e63  (14 bytes)
+DATA_tabla_4E55:
 	defb 063h,04eh,0d8h,04eh,0e4h,04eh,001h,04fh,00dh,04fh,027h,04fh,043h,04fh	; 4e55  cN.N.N.O.O'OCO
 
 ; ======================================================================
@@ -2560,8 +2598,10 @@ L_51CF:
 	call L_447D		;51cf
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x51d2..0x520e  (60 bytes)
-DATA_51D2:
+; DATOS tabla_51D2: Tabla en linea de 30 saltos (call de p00:51CF): las
+;   palabras son destinos de salto (las sigue el trazado)
+;   0x51d2..0x520e  (60 bytes)
+DATA_tabla_51D2:
 	defb 00eh,052h,01bh,052h,02dh,052h,04ah,052h,067h,052h,084h,052h,0a8h,052h,0c5h,052h	; 51d2  .R.R-RJRgR.R.R.R
 	defb 0eeh,052h,00bh,053h,0eeh,052h,028h,053h,03ah,053h,051h,053h,05eh,053h,06ch,053h	; 51e2  .R.S.R(S:SQS^SlS
 	defb 08dh,053h,09bh,053h,0c2h,053h,0e3h,053h,004h,054h,020h,054h,036h,054h,052h,054h	; 51f2  .S.S.S.S.T T6TRT
@@ -3074,8 +3114,10 @@ L_5594:
 	call L_447D		;55ac
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x55af..0x55b5  (6 bytes)
-DATA_55AF:
+; DATOS tabla_55AF: Tabla en linea de 3 saltos (call de p00:55AC): las
+;   palabras son destinos de salto (las sigue el trazado)
+;   0x55af..0x55b5  (6 bytes)
+DATA_tabla_55AF:
 	defb 0b5h,055h,0bah,055h,0bfh,055h	; 55af
 
 ; ======================================================================
@@ -3110,8 +3152,10 @@ L_55D5:
 	call L_447D		;55e2
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x55e5..0x55eb  (6 bytes)
-DATA_55E5:
+; DATOS tabla_55E5: Tabla en linea de 3 saltos (call de p00:55E2): las
+;   palabras son destinos de salto (las sigue el trazado)
+;   0x55e5..0x55eb  (6 bytes)
+DATA_tabla_55E5:
 	defb 0ebh,055h,0efh,055h,0fbh,055h	; 55e5
 
 ; ======================================================================
@@ -3213,8 +3257,10 @@ L_5672:
 	call L_447D		;568e
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x5691..0x569d  (12 bytes)
-DATA_5691:
+; DATOS tabla_5691: Tabla en linea de 6 saltos (call de p00:568E): las
+;   palabras son destinos de salto (las sigue el trazado)
+;   0x5691..0x569d  (12 bytes)
+DATA_tabla_5691:
 	defb 09dh,056h,0a0h,056h,0c8h,056h,0d8h,056h,0e8h,056h,0b7h,056h	; 5691  .V.V.V.V.V.V
 
 ; ======================================================================
@@ -3590,8 +3636,10 @@ L_591F:
 	ret			;5926
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x5927..0x5935  (14 bytes)
-DATA_5927:
+; DATOS tabla_5927: Palabras que p00:58B4 recorre con ix = 5925h + 2*b (b >=
+;   1): se suman a HL
+;   0x5927..0x5935  (14 bytes)
+DATA_tabla_5927:
 	defb 032h,000h,064h,000h,0c8h,000h,02ch,001h,0f4h,001h,088h,013h,028h,023h	; 5927  2.d...,.....(#
 
 ; ======================================================================
@@ -3801,8 +3849,11 @@ L_5AA9:
 	jr L_5A7C		;5aab
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x5aad..0x5aae  (1 bytes)
-DATA_5AAD:
+; DATOS resto_5AAD: Un `ret` detras del `jr` de p00:5AAB; sin referencia:
+;   ningun operando del codigo apunta aqui y el trazado no tiene puntos
+;   ciegos, asi que ningun camino llega
+;   0x5aad..0x5aae  (1 bytes)
+DATA_resto_5AAD:
 	defb 0c9h	; 5aad
 
 ; ======================================================================
@@ -3866,8 +3917,10 @@ L_5B14:
 	call L_447D		;5b14
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x5b17..0x5b1b  (4 bytes)
-DATA_5B17:
+; DATOS tabla_5B17: Tabla en linea de 2 saltos (call de p00:5B14): las
+;   palabras son destinos de salto (las sigue el trazado)
+;   0x5b17..0x5b1b  (4 bytes)
+DATA_tabla_5B17:
 	defb 01bh,05bh,04ah,05bh	; 5b17
 
 ; ======================================================================
@@ -3947,8 +4000,10 @@ L_5B72:
 	call L_447D		;5b88
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x5b8b..0x5ba1  (22 bytes)
-DATA_5B8B:
+; DATOS tabla_5B8B: Tabla en linea de 11 saltos (call de p00:5B88): las
+;   palabras son destinos de salto (las sigue el trazado)
+;   0x5b8b..0x5ba1  (22 bytes)
+DATA_tabla_5B8B:
 	defb 046h,05ch,021h,05ch,02dh,05ch,046h,05ch,021h,05ch,02dh,05ch,046h,05ch,02dh,05ch	; 5b8b  F\!\-\F\!\-\F\-\
 	defb 054h,05ch,01ah,05ch,01dh,05ch	; 5b9b
 
@@ -3975,8 +4030,10 @@ L_5BA1:
 	call L_447D		;5bc3
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x5bc6..0x5c08  (66 bytes)
-DATA_5BC6:
+; DATOS tabla_5BC6: Tabla en linea de 33 saltos (call de p00:5BC3): las
+;   palabras son destinos de salto (las sigue el trazado)
+;   0x5bc6..0x5c08  (66 bytes)
+DATA_tabla_5BC6:
 	defb 008h,05ch,025h,05ch,01ah,05ch,029h,05ch,008h,05ch,025h,05ch,008h,05ch,025h,05ch	; 5bc6  .\%\.\)\.\%\.\%\
 	defb 01dh,05ch,025h,05ch,008h,05ch,050h,05ch,035h,05ch,008h,05ch,01dh,05ch,031h,05ch	; 5bd6  .\%\.\P\5\.\.\1\
 	defb 025h,05ch,025h,05ch,008h,05ch,025h,05ch,029h,05ch,029h,05ch,029h,05ch,029h,05ch	; 5be6  %\%\.\%\)\)\)\)\
@@ -4138,8 +4195,10 @@ L_5D1E:
 	call L_447D		;5d21
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x5d24..0x5d46  (34 bytes)
-DATA_5D24:
+; DATOS tabla_5D24: Tabla en linea de 17 saltos (call de p00:5D21): las
+;   palabras son destinos de salto (las sigue el trazado)
+;   0x5d24..0x5d46  (34 bytes)
+DATA_tabla_5D24:
 	defb 046h,05dh,04ah,05dh,050h,05dh,05ah,05dh,05eh,05dh,06dh,05dh,06dh,05dh,06dh,05dh	; 5d24  F]J]P]Z]^]m]m]m]
 	defb 079h,05dh,088h,05dh,091h,05dh,09bh,05dh,0ach,05dh,0b8h,05dh,0c9h,05dh,0c9h,05dh	; 5d34  y].].].].].].].]
 	defb 0c9h,05dh	; 5d44
@@ -4473,6 +4532,9 @@ L_5FE9:
 	ld h,0e0h		;5ffb
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x5ffd..0x6000  (3 bytes)
-DATA_5FFD:
+; DATOS ld_ix_partido: `ld ix,0C29Ch` que empieza aqui y acaba en p01:6000: el
+;   codigo sigue de largo del banco 0 al 1 (es codigo; el trazado por bancos
+;   no puede verla entera)
+;   0x5ffd..0x6000  (3 bytes)
+DATA_ld_ix_partido:
 	defb 0ddh,021h,09ch	; 5ffd

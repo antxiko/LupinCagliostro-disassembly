@@ -33,7 +33,7 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from z80trace import BASE_LEN, ED_LEN4, IDX_DISP, JP_CC, CALL_CC, JR_CC  # noqa: E402
 from cartucho_datos import (SEMILLAS, COPIA, TABLAS, NO_VUELVE,  # noqa: E402
-                            CAMBIA_BANCOS, VUELVE_CON_COPIA, PONE_BANCO, TABLA_EN_LINEA, ENCOLA,
+                            CAMBIA_BANCOS, VUELVE_CON_COPIA, PONE_BANCO, TABLA_EN_LINEA, ENCOLA, CODIGO_EN,
                             TEXTO_EN_LINEA, VARIABLES, ZONAS_TABLA)
 
 TAM = 0x2000
@@ -317,16 +317,23 @@ class Cartucho:
 
     def tabla_en_linea(self, ini, ranuras, banco, pc):
         """Las palabras detras de un `call TABLA_EN_LINEA`. La tabla acaba
-        donde empieza el primero de sus destinos (el codigo va pegado detras),
-        o en la primera palabra que no apunta a una ranura con codigo."""
+        donde empieza el primero de sus destinos que van DETRAS de ella (el
+        codigo va pegado), o en la primera palabra que no apunta al codigo
+        (CODIGO_EN: las ranuras donde hay codigo en este cartucho). Los
+        destinos de antes de la tabla tambien valen: hay saltos hacia atras."""
         dest, k = [], ini
-        while not dest or k < min(dest):
+        while True:
+            delante = [t for t in dest if t >= ini]
+            if delante and k >= min(delante):
+                break
             lo, hi = self.lee(k, ranuras), self.lee(k + 1, ranuras)
             if lo is None or hi is None:
                 break
             t = lo | hi << 8
-            if not 0x4000 <= t < 0xC000 or self.donde(t, ranuras) is None or t < k:
+            if not CODIGO_EN[0] <= t < CODIGO_EN[1] or self.donde(t, ranuras) is None:
                 break
+            if ini <= t < k + 2:
+                break                  # apuntaria dentro de la propia tabla
             dest.append(t)
             k += 2
         d = self.donde(ini, ranuras)

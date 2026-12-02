@@ -30,6 +30,8 @@ VUELVE_CON_COPIA = {0x45D3: (3,)}
 # saca la direccion de vuelta (`ex (sp),hl`), coge la palabra A y la deja en la
 # pila en su lugar; el `ret` salta ahi. No vuelve detras del call.
 TABLA_EN_LINEA = {0x447D}
+# Donde hay codigo en este cartucho: los bancos 0, 1 y 2 (nadie salta a 0xA000).
+CODIGO_EN = (0x4000, 0xA000)
 
 # El planificador: p00:4A98 mete HL en la cola circular de tareas de 0xDF53
 # (256 palabras, puntero de escritura 0xDA5B) y p00:419B saca la siguiente

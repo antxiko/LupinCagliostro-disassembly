@@ -39,26 +39,29 @@
 0x865a   # tarea encolada en p02:8BD1
 0x86a8   # tabla en linea de p02:8699
 0x86b4   # tabla en linea de p02:8699
+0x86d1   # tabla en linea de p02:88B3
 0x86e0   # tabla en linea de p02:8699
 0x8741   # tabla en linea de p02:8699
 0x8787   # tabla en linea de p02:8699
 0x87c4   # tabla en linea de p02:87B5
-0x8837   # tabla en linea de p02:87B5
-0x883e   # tabla en linea de p02:87B5
-0x8845   # tabla en linea de p02:87B5
-0x8857   # tabla en linea de p02:87B5
+0x8837   # tabla en linea de p02:88B3
+0x883e   # tabla en linea de p02:88B3
+0x8845   # tabla en linea de p02:88B3
+0x8857   # tabla en linea de p02:88B3
 0x885a   # tabla en linea de p02:87B5
 0x886e   # tabla en linea de p02:8699
 0x88c2   # call desde p01:7C14
 0x897b   # tarea encolada en p00:5320
 0x899b   # tabla en linea de p02:898C
 0x89a7   # tabla en linea de p02:898C
+0x89c1   # tabla en linea de p02:8ABE
 0x89ca   # tabla en linea de p02:898C
 0x8a21   # tabla en linea de p02:898C
 0x8a59   # tabla en linea de p02:898C
 0x8a6b   # tabla en linea de p02:8A5C
-0x8ad6   # tabla en linea de p02:8A5C
-0x8add   # tabla en linea de p02:8A5C
+0x8acd   # tabla en linea de p02:8ABE
+0x8ad6   # tabla en linea de p02:8ABE
+0x8add   # tabla en linea de p02:8ABE
 0x8af1   # tabla en linea de p02:8A5C
 0x8af4   # tabla en linea de p02:8A5C
 0x8b00   # tabla en linea de p02:898C
@@ -135,9 +138,9 @@
 0x9601   # tabla en linea de p02:95BD
 0x961d   # tabla en linea de p02:95A9
 0x962d   # tabla en linea de p02:9622
-0x962e   # tabla en linea de p02:9622
+0x962e   # tabla en linea de p02:9686
 0x964a   # tabla en linea de p02:9622
-0x9666   # tabla en linea de p02:9622
+0x9666   # tabla en linea de p02:9686
 0x9681   # tabla en linea de p02:95A9
 0x971b   # tabla en linea de p02:970A
 0x9728   # tabla en linea de p02:970A

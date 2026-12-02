@@ -271,3 +271,9 @@ def ficha_juego(rom, n):
         a = palabra(rom, banco, ficha + 2 + 2 * i)
         cols.append((a, colores_sprite(rom, banco, a)[1]))
     return banco, ficha, pat, cuantos, cols
+
+
+def palabra16(rom, banco, a):
+    """Una palabra de un banco de codigo (0-2), por su direccion de ejecucion."""
+    o = banco * TAM + (a - (0x4000, 0x6000, 0x8000)[banco])
+    return rom[o] | rom[o + 1] << 8
