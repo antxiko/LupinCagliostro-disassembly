@@ -57,6 +57,44 @@ def zonas(rom):
             (14, 0xA008, "trozo_fujiko", "Imagen 8, trozo 5: Fujiko (p00:56EB)")):
         img(b, F.palabra(rom, b, d), nom, que, alto=255)
 
+    # --- sprites (tabla E6F0; p00:4BFB patrones, p00:4BB8 colores)
+    fichas = defaultdict(dict)
+    for n in range(19):
+        b, ficha, pat, c, cols = F.ficha_juego(rom, n)
+        fichas[b].setdefault(ficha, []).append((n, pat, c, cols))
+    for b, fs in fichas.items():
+        orden = sorted(fs)
+        n_dir = (orden[0] - 0xA000) // 2
+        pon(b, 0xA000, orden[0], "directorio_sprites",
+            "Directorio del banco %d: %d palabras, las fichas de los juegos de sprites (indice de la "
+            "tabla E6F0, p00:4AEA y p00:4C1C)%s" % (
+                b, n_dir, "; la de A014 son las losetas del marcador (p00:5998)" if b == 3 else
+                "; la de A014 es la imagen 1 (p00:55F4)"))
+        for k, ficha in enumerate(orden):
+            n, pat, c, cols = fs[ficha][0]
+            juegos = ", ".join(str(x[0]) for x in fs[ficha])
+            sig = orden[k + 1] if k + 1 < len(orden) else None
+            propios = sorted((i, f) for i, f in cols if pat <= i and (sig is None or i < sig))
+            fin_pat = propios[0][0] if propios else (sig if sig else pat + 32 * c)
+            pon(b, ficha, pat, "ficha_juego_%s" % juegos.replace(", ", "_"),
+                "Ficha del juego de sprites %s: la palabra 0 apunta a los patrones y una palabra por "
+                "patron con sus colores (p00:4BB8)" % juegos)
+            pon(b, pat, fin_pat, "patrones_juego_%s" % juegos.replace(", ", "_"),
+                "Patrones de 16x16 del juego %s (32 bytes, columna izquierda y derecha), %d; p00:4BFB "
+                "los copia espejados a RAM" % (juegos, (fin_pat - pat) // 32))
+            if propios:
+                pon(b, propios[0][0], max(f for i, f in propios), "colores_juego_%s" % juegos.replace(", ", "_"),
+                    "Colores de los sprites del juego %s: por sprite dos bytes de banderas y los bytes "
+                    "nuevos (p00:4BC6, 16 lineas)" % juegos)
+
+    # --- las losetas del marcador (banco 3 desde A014, p00:5998 / p00:4559)
+    a = F.palabra(rom, 3, 0xA014)
+    n = (0xC000 - a) // 32
+    pon(3, a, a + 32 * n, "losetas_marcador",
+        "Losetas de 8x8 del marcador y de los textos (%d, 32 bytes cada una): p00:5998 pone su "
+        "principio en DABC y p00:4559 pinta la que toca (la 0x1B+fase en p00:59AD, las 0x33-0x36 "
+        "de los mapas en p00:509D)" % n)
+
     # --- bancos de fase (p00:4FD4): directorio, losetas, mapas, listas
     for b, n in HABITACIONES.items():
         fa = NOMBRE_FASE[b]
@@ -84,9 +122,26 @@ def zonas(rom):
     return z
 
 
+def colas(rom, z):
+    """Lo que queda al final de cada banco de datos detras de la ultima zona:
+    si son solo 00 y FF, el relleno con el que se grabo la EPROM."""
+    for b in range(3, 16):
+        if not z.get(b):
+            continue
+        fin = max(f for i, f, n, t in z[b])
+        if fin >= 0xC000:
+            continue
+        cola = bytes(F.byte(rom, b, x) for x in range(fin, 0xC000))
+        if set(cola) <= {0x00, 0xFF}:
+            z[b].append((fin, 0xC000, "relleno_final",
+                         "Relleno hasta el final del banco: %d bytes, solo 00 y FF; nada lo lee "
+                         "(ninguna zona de las de arriba llega aqui)" % len(cola)))
+
+
 def main(argv):
     rom = F.carga_rom()
     z = zonas(rom)
+    colas(rom, z)
     if argv[1:] == ["lista"]:
         for b in sorted(z):
             for i, f, nom, txt in sorted(z[b]):

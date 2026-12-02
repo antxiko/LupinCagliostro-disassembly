@@ -241,3 +241,33 @@ def lista(rom, banco, h):
         else:
             out += [byte(rom, banco, ix + 1)] * (v & 0x7F)
             ix += 2
+
+
+def colores_sprite(rom, banco, a):
+    """Los 16 bytes de color de un sprite (p00:4BC6): dos grupos de 8, cada uno
+    con su byte de banderas; bandera a 1 = byte nuevo, a 0 = se repite el
+    anterior (el primero de todos arranca de lo que hubiera en D). Devuelve
+    (colores, fin)."""
+    out, d = [], 0
+    for _ in range(2):
+        m = byte(rom, banco, a)
+        a += 1
+        for k in range(8):
+            if m & (0x80 >> k):
+                d = byte(rom, banco, a)
+                a += 1
+            out.append(d)
+    return out, a
+
+
+def ficha_juego(rom, n):
+    """La ficha del juego n: (banco, ficha, patrones, cuantos, [(ini, fin) de
+    los colores de cada patron]). Cuantos = las palabras entre la 0 y los
+    patrones, una por patron (p00:4BB8 lee la del patron i en ficha+2+2i)."""
+    banco, idx, ram, ficha, pat = juego(rom, n)
+    cuantos = (pat - ficha - 2) // 2
+    cols = []
+    for i in range(cuantos):
+        a = palabra(rom, banco, ficha + 2 + 2 * i)
+        cols.append((a, colores_sprite(rom, banco, a)[1]))
+    return banco, ficha, pat, cuantos, cols

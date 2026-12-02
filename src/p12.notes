@@ -2,4 +2,5 @@
 
 # ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
 D 0xa000 0xbf31 imagen0_clarisse  Imagen 0 (Clarisse, la del titulo), de p00:560E, RLE de p00:5613; acaba en F0
+D 0xbf31 0xc000 relleno_final  Relleno hasta el final del banco: 207 bytes, solo 00 y FF; nada lo lee (ninguna zona de las de arriba llega aqui)
 # ---- fin de las zonas de tools/zonas.py ----

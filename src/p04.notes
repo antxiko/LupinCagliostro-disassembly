@@ -1,5 +1,33 @@
 # Notas del banco 04
 
 # ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
+D 0xa000 0xa016 directorio_sprites  Directorio del banco 4: 11 palabras, las fichas de los juegos de sprites (indice de la tabla E6F0, p00:4AEA y p00:4C1C); la de A014 es la imagen 1 (p00:55F4)
+D 0xa016 0xa03a ficha_juego_6  Ficha del juego de sprites 6: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xa03a 0xa25a patrones_juego_6  Patrones de 16x16 del juego 6 (32 bytes, columna izquierda y derecha), 17; p00:4BFB los copia espejados a RAM
+D 0xa25a 0xa279 colores_juego_6  Colores de los sprites del juego 6: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xa279 0xa28b ficha_juego_10  Ficha del juego de sprites 10: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xa28b 0xa38b patrones_juego_10  Patrones de 16x16 del juego 10 (32 bytes, columna izquierda y derecha), 8; p00:4BFB los copia espejados a RAM
+D 0xa38b 0xa3b0 colores_juego_10  Colores de los sprites del juego 10: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xa3b0 0xa3ea ficha_juego_11  Ficha del juego de sprites 11: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xa3ea 0xa76a patrones_juego_11  Patrones de 16x16 del juego 11 (32 bytes, columna izquierda y derecha), 28; p00:4BFB los copia espejados a RAM
+D 0xa76a 0xa772 colores_juego_11  Colores de los sprites del juego 11: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xa772 0xa77e ficha_juego_12  Ficha del juego de sprites 12: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xa77e 0xa81e patrones_juego_12  Patrones de 16x16 del juego 12 (32 bytes, columna izquierda y derecha), 5; p00:4BFB los copia espejados a RAM
+D 0xa81e 0xa831 colores_juego_12  Colores de los sprites del juego 12: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xa831 0xa83b ficha_juego_13  Ficha del juego de sprites 13: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xa83b 0xa8bb patrones_juego_13  Patrones de 16x16 del juego 13 (32 bytes, columna izquierda y derecha), 4; p00:4BFB los copia espejados a RAM
+D 0xa8bb 0xa8cc colores_juego_13  Colores de los sprites del juego 13: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xa8cc 0xa8e2 ficha_juego_14_15  Ficha del juego de sprites 14, 15: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xa8e2 0xaa22 patrones_juego_14_15  Patrones de 16x16 del juego 14, 15 (32 bytes, columna izquierda y derecha), 10; p00:4BFB los copia espejados a RAM
+D 0xaa22 0xaa2e colores_juego_14_15  Colores de los sprites del juego 14, 15: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xaa2e 0xaa64 ficha_juego_16  Ficha del juego de sprites 16: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xaa64 0xada4 patrones_juego_16  Patrones de 16x16 del juego 16 (32 bytes, columna izquierda y derecha), 26; p00:4BFB los copia espejados a RAM
+D 0xada4 0xadf8 colores_juego_16  Colores de los sprites del juego 16: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xadf8 0xae24 ficha_juego_17  Ficha del juego de sprites 17: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xae24 0xb0a4 patrones_juego_17  Patrones de 16x16 del juego 17 (32 bytes, columna izquierda y derecha), 20; p00:4BFB los copia espejados a RAM
+D 0xb0a4 0xb0ee colores_juego_17  Colores de los sprites del juego 17: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xb0ee 0xb0fc ficha_juego_18  Ficha del juego de sprites 18: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xb0fc 0xb1bc patrones_juego_18  Patrones de 16x16 del juego 18 (32 bytes, columna izquierda y derecha), 6; p00:4BFB los copia espejados a RAM
 D 0xb1bc 0xbf58 imagen1_logo  Imagen 1 (el logo), de p00:55F4 y p00:572F, RLE de p00:5613; acaba en F0
+D 0xbf58 0xc000 relleno_final  Relleno hasta el final del banco: 168 bytes, solo 00 y FF; nada lo lee (ninguna zona de las de arriba llega aqui)
 # ---- fin de las zonas de tools/zonas.py ----

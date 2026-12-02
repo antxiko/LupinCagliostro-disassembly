@@ -20,4 +20,5 @@ D 0xbe97 0xbeee lista_hab_04  Lista de la habitacion 04 de la fase 1 (p00:5104):
 D 0xbeee 0xbf1f lista_hab_05  Lista de la habitacion 05 de la fase 1 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
 D 0xbf1f 0xbf80 lista_hab_06  Lista de la habitacion 06 de la fase 1 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
 D 0xbf80 0xbff4 lista_hab_07  Lista de la habitacion 07 de la fase 1 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
+D 0xbff4 0xc000 relleno_final  Relleno hasta el final del banco: 12 bytes, solo 00 y FF; nada lo lee (ninguna zona de las de arriba llega aqui)
 # ---- fin de las zonas de tools/zonas.py ----

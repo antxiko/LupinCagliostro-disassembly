@@ -1,1 +1,34 @@
 # Notas del banco 03
+
+# ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
+D 0xa000 0xa016 directorio_sprites  Directorio del banco 3: 11 palabras, las fichas de los juegos de sprites (indice de la tabla E6F0, p00:4AEA y p00:4C1C); la de A014 son las losetas del marcador (p00:5998)
+D 0xa016 0xa09e ficha_juego_0  Ficha del juego de sprites 0: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xa09e 0xa8fe patrones_juego_0  Patrones de 16x16 del juego 0 (32 bytes, columna izquierda y derecha), 67; p00:4BFB los copia espejados a RAM
+D 0xa8fe 0xa961 colores_juego_0  Colores de los sprites del juego 0: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xa961 0xa98d ficha_juego_1  Ficha del juego de sprites 1: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xa98d 0xac2d patrones_juego_1  Patrones de 16x16 del juego 1 (32 bytes, columna izquierda y derecha), 21; p00:4BFB los copia espejados a RAM
+D 0xac2d 0xac77 colores_juego_1  Colores de los sprites del juego 1: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xac77 0xac8f ficha_juego_2  Ficha del juego de sprites 2: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xac8f 0xadef patrones_juego_2  Patrones de 16x16 del juego 2 (32 bytes, columna izquierda y derecha), 11; p00:4BFB los copia espejados a RAM
+D 0xadef 0xadfc colores_juego_2  Colores de los sprites del juego 2: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xadfc 0xae08 ficha_juego_3  Ficha del juego de sprites 3: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xae08 0xaea8 patrones_juego_3  Patrones de 16x16 del juego 3 (32 bytes, columna izquierda y derecha), 5; p00:4BFB los copia espejados a RAM
+D 0xaea8 0xaeac colores_juego_3  Colores de los sprites del juego 3: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xaeac 0xaed0 ficha_juego_4  Ficha del juego de sprites 4: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xaed0 0xb0f0 patrones_juego_4  Patrones de 16x16 del juego 4 (32 bytes, columna izquierda y derecha), 17; p00:4BFB los copia espejados a RAM
+D 0xb0f0 0xb112 colores_juego_4  Colores de los sprites del juego 4: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xb112 0xb11c ficha_juego_5  Ficha del juego de sprites 5: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xb11c 0xb19c patrones_juego_5  Patrones de 16x16 del juego 5 (32 bytes, columna izquierda y derecha), 4; p00:4BFB los copia espejados a RAM
+D 0xb19c 0xb1a4 colores_juego_5  Colores de los sprites del juego 5: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xb1a4 0xb1b2 ficha_juego_7  Ficha del juego de sprites 7: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xb1b2 0xb272 patrones_juego_7  Patrones de 16x16 del juego 7 (32 bytes, columna izquierda y derecha), 6; p00:4BFB los copia espejados a RAM
+D 0xb272 0xb27e colores_juego_7  Colores de los sprites del juego 7: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xb27e 0xb294 ficha_juego_8  Ficha del juego de sprites 8: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xb294 0xb3d4 patrones_juego_8  Patrones de 16x16 del juego 8 (32 bytes, columna izquierda y derecha), 10; p00:4BFB los copia espejados a RAM
+D 0xb3d4 0xb3dc colores_juego_8  Colores de los sprites del juego 8: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xb3dc 0xb3ee ficha_juego_9  Ficha del juego de sprites 9: la palabra 0 apunta a los patrones y una palabra por patron con sus colores (p00:4BB8)
+D 0xb3ee 0xb4ee patrones_juego_9  Patrones de 16x16 del juego 9 (32 bytes, columna izquierda y derecha), 8; p00:4BFB los copia espejados a RAM
+D 0xb4ee 0xb4f2 colores_juego_9  Colores de los sprites del juego 9: por sprite dos bytes de banderas y los bytes nuevos (p00:4BC6, 16 lineas)
+D 0xb4f2 0xbff2 losetas_marcador  Losetas de 8x8 del marcador y de los textos (88, 32 bytes cada una): p00:5998 pone su principio en DABC y p00:4559 pinta la que toca (la 0x1B+fase en p00:59AD, las 0x33-0x36 de los mapas en p00:509D)
+D 0xbff2 0xc000 relleno_final  Relleno hasta el final del banco: 14 bytes, solo 00 y FF; nada lo lee (ninguna zona de las de arriba llega aqui)
+# ---- fin de las zonas de tools/zonas.py ----
