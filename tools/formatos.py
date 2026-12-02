@@ -127,3 +127,95 @@ def patron(rom, banco, a):
     """Un patron de 16x16 como 16 filas de 16 bits (columna izquierda, los 16
     bytes primeros; la derecha, los 16 siguientes)."""
     return [byte(rom, banco, a + y) << 8 | byte(rom, banco, a + 16 + y) for y in range(16)]
+
+
+# FASES Y HABITACIONES. La tabla E4E0 (banco 13, B760) da, por fase (DAB1-1),
+# la ficha (p00:4E8A): banco de la fase, columnas<<4|filas (15 columnas = 0x1D),
+# columna<<4|fila de salida, y la rejilla de habitaciones fila a fila (FF muro;
+# con el bit 7, paso especial de p00:4F92). Paleta: E590 + 32*(fase-1).
+# Directorio del banco de fase (p00:4FD4): A000 losetas, A002 listas de cada
+# habitacion, A004+2*h el mapa de la habitacion h. Mapa (p00:5016): EF fin,
+# 00-7F loseta, 80-BF ((n&3F)+1) veces la siguiente, C0-FF (n&3F)+1 veces la
+# secuencia que sigue hasta FF. 32x22 losetas de 8x8 (32 bytes, 4 por linea),
+# pintadas desde la linea 36 (p00:5085). Las losetas C0-C3 se pintan con las
+# del banco 3 desde su (A014), la 0x33+(n&3) (p00:509B).
+def ram13(rom, a):
+    return byte(rom, 13, 0xB700 + (a - 0xE480))
+
+
+def fase(rom, n):
+    """La ficha de la fase n (1-7): (banco, columnas, filas, (col, fila) de
+    salida, rejilla, direccion de la ficha en RAM)."""
+    p = ram13(rom, 0xE4E0 + 2 * (n - 1)) | ram13(rom, 0xE4E1 + 2 * (n - 1)) << 8
+    banco = ram13(rom, p)
+    cols, filas = ram13(rom, p + 1) >> 4, ram13(rom, p + 1) & 15
+    cols = 0x1D if cols == 15 else cols
+    sal = (ram13(rom, p + 2) >> 4, ram13(rom, p + 2) & 15)
+    rej = [[ram13(rom, p + 3 + y * cols + x) for x in range(cols)] for y in range(filas)]
+    return banco, cols, filas, sal, rej, p
+
+
+def mapa(rom, banco, h):
+    """Las 32x22 losetas de la habitacion h y el tramo leido (ini, fin)."""
+    ini = ix = palabra(rom, banco, 0xA004 + 2 * h)
+    out = []
+    while True:
+        v = byte(rom, banco, ix)
+        if v == 0xEF:
+            return out, (ini, ix + 1)
+        if v < 0x80:
+            out.append(v)
+            ix += 1
+        elif v < 0xC0:
+            out += [byte(rom, banco, ix + 1)] * ((v & 0x3F) + 1)
+            ix += 2
+        else:
+            ix += 1
+            sec = []
+            while byte(rom, banco, ix) != 0xFF:
+                sec.append(byte(rom, banco, ix))
+                ix += 1
+            out += sec * ((v & 0x3F) + 1)
+            ix += 1
+
+
+def habitacion_vram(rom, banco, h):
+    """Los bytes que p00:5085 deja en la VRAM (desde 0x9200, 0x80 por linea):
+    176 lineas de 128 bytes."""
+    los, _ = mapa(rom, banco, h)
+    base = palabra(rom, 11 if h >= 0x1F else banco, 0xA000)
+    out = bytearray(128 * 176)
+    for k, t in enumerate(los[:32 * 22]):
+        ty, tx = divmod(k, 32)
+        if t & 0xC0 == 0xC0:
+            b, a = 3, palabra(rom, 3, 0xA014) + 32 * (0x33 + (t & 3))
+        else:
+            b, a = (11 if h >= 0x1F else banco), base + 32 * t
+        for y in range(8):
+            for x in range(4):
+                out[(ty * 8 + y) * 128 + tx * 4 + x] = byte(rom, b, a + 4 * y + x)
+    return bytes(out)
+
+
+def pinta_habitacion(rom, banco, h, n_fase):
+    """La habitacion como la deja p00:5085 en la VRAM: 256x176 puntos."""
+    from PIL import Image
+    los, _ = mapa(rom, banco, h)
+    base = palabra(rom, 11 if h >= 0x1F else banco, 0xA000)
+    cols = [ram13(rom, 0xE590 + 32 * (n_fase - 1) + i) for i in range(32)]
+    pal = [((cols[2 * i] >> 4) & 7, cols[2 * i + 1] & 7, cols[2 * i] & 7) for i in range(16)]
+    im = Image.new("RGB", (256, 176))
+    px = im.load()
+    for k, t in enumerate(los[:32 * 22]):
+        ty, tx = divmod(k, 32)
+        if t & 0xC0 == 0xC0:
+            b, a = 3, palabra(rom, 3, 0xA014) + 32 * (0x33 + (t & 3))
+        else:
+            b, a = (11 if h >= 0x1F else banco), base + 32 * t
+        for y in range(8):
+            for x in range(4):
+                v = byte(rom, b, a + 4 * y + x)
+                for j, c in enumerate((v >> 4, v & 15)):
+                    r, g, bb = pal[c]
+                    px[tx * 8 + 2 * x + j, ty * 8 + y] = (r * 255 // 7, g * 255 // 7, bb * 255 // 7)
+    return im
