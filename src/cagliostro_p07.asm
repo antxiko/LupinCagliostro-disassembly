@@ -655,8 +655,12 @@ DATA_lista_hab_09:
 	defb 002h,09fh,000h,002h,09fh,000h,0c1h,002h,0ffh	; bfa0  .........
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xbfa9..0xc000  (87 bytes)
-DATA_BFA9:
+; DATOS resto_listas: Resto detras de lo ultimo del banco, con la forma de el
+;   RLE de una lista de habitacion (80+n, n) y despues FF: no lo apunta
+;   ninguna palabra del directorio ni operando del codigo, y no es copia de
+;   otro banco
+;   0xbfa9..0xc000  (87 bytes)
+DATA_resto_listas:
 	defb 000h,000h,085h,002h,09bh,000h,085h,002h,08fh,000h,091h,002h,08fh,000h,002h,08bh	; bfa9  ................
 	defb 000h,085h,002h,08fh,000h,002h,08bh,000h,095h,002h,08bh,000h,085h,002h,09bh,000h	; bfb9  ................
 	defb 085h,002h,09bh,000h,085h,002h,09bh,000h,085h,002h,09bh,000h,085h,002h,09bh,000h	; bfc9  ................

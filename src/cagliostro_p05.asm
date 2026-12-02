@@ -515,8 +515,12 @@ DATA_imagen2_lago:
 	defb 033h,003h,066h,04ah,0a4h,048h,077h,094h,0a0h	; bf20  3.fJ.Hw..
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xbf29..0xc000  (215 bytes)
-DATA_BF29:
+; DATOS resto_imagen: Resto detras de lo ultimo del banco, con la forma de un
+;   final de imagen RLE (rachas 01-0F y un F0) y despues FF: no lo apunta
+;   ninguna palabra del directorio ni operando del codigo, y no es copia de
+;   otro banco
+;   0xbf29..0xc000  (215 bytes)
+DATA_resto_imagen:
 	defb 000h,000h,081h,011h,018h,003h,088h,081h,005h,011h,005h,088h,005h,011h,018h,004h	; bf29  ................
 	defb 088h,006h,011h,018h,005h,011h,081h,002h,011h,018h,004h,088h,004h,011h,018h,00bh	; bf39  ................
 	defb 088h,000h,010h,011h,081h,004h,011h,009h,088h,081h,005h,011h,004h,088h,0f0h,000h	; bf49  ................

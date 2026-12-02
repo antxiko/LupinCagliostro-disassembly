@@ -2,4 +2,5 @@
 
 # ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
 D 0xa000 0xbf29 imagen2_lago  Imagen 2 (el lago y el castillo), de p00:560E, RLE de p00:5613; acaba en F0
+D 0xbf29 0xc000 resto_imagen  Resto detras de lo ultimo del banco, con la forma de un final de imagen RLE (rachas 01-0F y un F0) y despues FF: no lo apunta ninguna palabra del directorio ni operando del codigo, y no es copia de otro banco
 # ---- fin de las zonas de tools/zonas.py ----

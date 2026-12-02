@@ -22,4 +22,5 @@ D 0xbe08 0xbe72 lista_hab_05  Lista de la habitacion 05 de la fase 2 (p00:5104):
 D 0xbe72 0xbf05 lista_hab_06_07  Lista de la habitacion 06, 07 de la fase 2 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
 D 0xbf05 0xbf40 lista_hab_08  Lista de la habitacion 08 de la fase 2 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
 D 0xbf40 0xbfa9 lista_hab_09  Lista de la habitacion 09 de la fase 2 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
+D 0xbfa9 0xc000 resto_listas  Resto detras de lo ultimo del banco, con la forma de el RLE de una lista de habitacion (80+n, n) y despues FF: no lo apunta ninguna palabra del directorio ni operando del codigo, y no es copia de otro banco
 # ---- fin de las zonas de tools/zonas.py ----

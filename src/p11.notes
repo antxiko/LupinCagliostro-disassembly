@@ -20,4 +20,5 @@ D 0xbae3 0xbb21 lista_hab_04  Lista de la habitacion 04 de la fase 7 (p00:5104):
 D 0xbb21 0xbb8a lista_hab_05  Lista de la habitacion 05 de la fase 7 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
 D 0xbb8a 0xbbe8 lista_hab_06  Lista de la habitacion 06 de la fase 7 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
 D 0xbbe8 0xbc44 lista_hab_07  Lista de la habitacion 07 de la fase 7 (p00:5104): n, n fichas de 3 bytes a DA61 y un RLE (80+n racha, FF fin) sobre DB42
+D 0xbc44 0xc000 copia_del_banco_10  Copia de lo que hay en el banco 10 en estas mismas direcciones (955 de 956 bytes iguales: las listas de sus habitaciones 05-1F y su relleno): el banco 11 se monto sobre la imagen del 10 y esto quedo detras de lo suyo. Ninguna palabra del directorio del 11 ni operando del codigo apunta aqui
 # ---- fin de las zonas de tools/zonas.py ----

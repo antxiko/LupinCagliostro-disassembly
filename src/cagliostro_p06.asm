@@ -19,9 +19,18 @@ DATA_directorio_fase:
 	defb 093h,0b9h,060h,0bbh	; a010
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xa014..0xa022  (14 bytes)
-DATA_A014:
-	defb 016h,0a0h,01bh,01ch,01dh,01eh,03dh,018h,019h,01ah,01bh,01ch,01dh,01eh	; a014  ......=.......
+; DATOS directorio_fase_A014: Palabra 10 del directorio del banco 6: las 12
+;   losetas que p00:5F52 pinta en 4 filas de 3
+;   0xa014..0xa016  (2 bytes)
+DATA_directorio_fase_A014:
+	defb 016h,0a0h	; a014
+
+; ----------------------------------------------------------------------
+; DATOS losetas_5F52: 12 numeros de loseta de la fase 1 que p00:5F5A pinta en
+;   4 filas de 3 (p00:5F56: bc = 0403h)
+;   0xa016..0xa022  (12 bytes)
+DATA_losetas_5F52:
+	defb 01bh,01ch,01dh,01eh,03dh,018h,019h,01ah,01bh,01ch,01dh,01eh	; a016  ....=.......
 
 ; ----------------------------------------------------------------------
 ; DATOS losetas_fase: Losetas de 8x8 de la fase 1, 32 bytes cada una (4 por

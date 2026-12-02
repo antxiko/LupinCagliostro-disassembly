@@ -1,5 +1,28 @@
 # Notas del banco 15
 
 # ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
+D 0xa000 0xa018 directorio_15  Directorio del banco 15: A000 donde sigue una imagen tras A0 (p00:5718), A002 losetas (p00:5F24), A004/A006 texto del final y su largo (p01:61D3), A008/A00A tablas por fase (p02:9279, p02:92E7), A00C sprites del final (p01:62A0), A00E/A010 texto y su largo (p01:604E), A012 direcciones de VRAM (p00:4464), A014 registros del VDP (p00:444E), A016 (p01:605F)
 D 0xa018 0xacb5 imagen2_lago_sigue  Imagen 2 (el lago y el castillo), de p00:560E, RLE de p00:5613; viene de otro banco por E0/B0/A0 (p00:5629); el F0 del final no se lee: p00:5660 acaba al llenar el rectangulo
+D 0xacb5 0xae35 losetas_5F24  12 losetas de 8x8 que p00:5F24 pone en DABC y p00:5F33 pinta en 4 filas de 3
+D 0xae35 0xae9f texto_final  Texto del final, 106 bytes que p01:61D3 copia a DB42 y p01:61EC.. pinta por trozos: "MERCI BEAUCOUP, LUPIN", "RIEN DE SERVICE", "LUPIN, VOUS VOYEZ LE TRESOR DU CHATEAU CALIOSTRO", "M,M,M ..."
+D 0xae9f 0xaed7 tabla_fase_A008  Ocho bytes por fase (p02:934E: (fase-1)*8): dos rangos (C22D y C22C, p02:9323) y una direccion (byte alto primero)
+D 0xaed7 0xaf03 tabla_fase_A00A  Fichas de 8 bytes como las de A008 para p02:92E7; caben 5 antes de la tabla de A00C
+D 0xaf03 0xaf1b sprites_final  24 bytes que p01:62A0 copia a C26C: seis sprites (Y, X, patron, color)
+D 0xaf1b 0xaf87 texto_EE00  Texto de 108 losetas que p01:604E copia a EE00
+D 0xaf87 0xaf91 vram_C185  Cinco direcciones de VRAM que p00:4464 copia a C185 (la pagina de pintar es la primera)
+D 0xaf91 0xafa6 registros_vdp  Parejas registro, valor del VDP que p00:4451 escribe hasta el FF: SCREEN 5 de 212 lineas
+D 0xafa6 0xafb8 tabla_EF80  18 bytes que p01:605F copia a EF80 (p01:606A los recorre con IX)
+D 0xafb8 0xb000 resto_AFB8  Bytes hasta la musica que no lee ninguna de las tablas de arriba (ni operando del codigo apunta aqui)
+D 0xb000 0xb008 musica_directorio  Directorio de la musica: INIT lo copia a F200 (p00:40B3 -> p02:9B68): canciones, duraciones y las dos tablas de envolventes
+D 0xb008 0xb054 musica_canciones  Las 38 entradas (p02:9B94): 0-9 musicas de tres voces (canales 80h-82h), 10-37 efectos
+D 0xb054 0xb074 musica_duraciones  Las 32 duraciones de los bytes 80-DF de las voces (p02:9DAD: indice n-80h)
+D 0xb074 0xb084 musica_envolventes_4  Ocho punteros a envolventes (p02:9F6D, orden E1): parejas (cuenta, valor) que recorre p02:9F84/9F9F
+D 0xb084 0xb094 musica_envolventes_6  Ocho punteros a envolventes (p02:9F56, orden E0): parejas (cuenta, valor) que recorre p02:9F84/9F9F
+D 0xb094 0xbb1e musica_voces_B094  Listas de voces de las canciones y sus voces: notas, duraciones y ordenes E0-EF (tools/formatos.py cancion y voz recorren cada una como p02:9BA8 y p02:9C43)
+D 0xbb1e 0xbb1f musica_sin_leer_BB1E  1 byte(s) FF entre dos voces: la de delante acaba en EF antes
+D 0xbb1f 0xbb2a musica_voces_BB1F  Listas de voces de las canciones y sus voces: notas, duraciones y ordenes E0-EF (tools/formatos.py cancion y voz recorren cada una como p02:9BA8 y p02:9C43)
+D 0xbb2a 0xbb2b musica_sin_leer_BB2A  1 byte(s) FF entre dos voces: la de delante acaba en EF antes
+D 0xbb2b 0xbdf6 musica_voces_BB2B  Listas de voces de las canciones y sus voces: notas, duraciones y ordenes E0-EF (tools/formatos.py cancion y voz recorren cada una como p02:9BA8 y p02:9C43)
+D 0xbdf6 0xbf36 musica_envolventes  Las 16 envolventes, parejas (cuenta, valor) sin fin: cada una acaba en `FF 00` (255 cuadros con el ultimo valor) y la siguiente empieza detras
+D 0xbf36 0xc000 relleno_final  Un C6 y FF hasta el final del banco: relleno, ninguna tabla llega aqui
 # ---- fin de las zonas de tools/zonas.py ----

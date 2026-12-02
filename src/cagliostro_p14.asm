@@ -10,8 +10,11 @@
 
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xa000..0xa00a  (10 bytes)
-DATA_A000:
+; DATOS directorio_14: Directorio del banco 14: A000 donde sigue el trozo de
+;   Lupin tras B0 (p00:5718) y los trozos de Zenigata, Jigen, Goemon y Fujiko
+;   (A002-A008, p00:56BA-56EB)
+;   0xa000..0xa00a  (10 bytes)
+DATA_directorio_14:
 	defb 00ah,0a0h,0f6h,0a4h,0dbh,0ach,03eh,0b2h,002h,0b8h	; a000  ......>...
 
 ; ----------------------------------------------------------------------
@@ -546,8 +549,12 @@ DATA_trozo_fujiko:
 	defb 0f0h	; bf22
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xbf23..0xc000  (221 bytes)
-DATA_BF23:
+; DATOS resto_imagen: Resto detras de lo ultimo del banco, con la forma de
+;   bytes de imagen RLE que acaban en `EF FF E0 00 00`, sin F0 y despues FF:
+;   no lo apunta ninguna palabra del directorio ni operando del codigo, y no
+;   es copia de otro banco
+;   0xbf23..0xc000  (221 bytes)
+DATA_resto_imagen:
 	defb 000h,000h,002h,05fh,055h,05fh,006h,055h,0f5h,009h,055h,0efh,0ffh,0e0h,000h,000h	; bf23  ..._U_.U..U.....
 	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bf33  ................
 	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bf43  ................

@@ -277,3 +277,78 @@ def palabra16(rom, banco, a):
     """Una palabra de un banco de codigo (0-2), por su direccion de ejecucion."""
     o = banco * TAM + (a - (0x4000, 0x6000, 0x8000)[banco])
     return rom[o] | rom[o + 1] << 8
+
+
+# TEXTOS: cadenas de numeros de loseta del marcador (banco 3, A014), que
+# p00:5874 pinta de una en una con p00:4559 (B = cuantas). Lo que dibuja cada
+# loseta, mirado en la hoja (work/fuente.png):
+GLIFO = {0x00: " ", 0x25: "-", 0x26: ".", 0x31: ",", 0x43: "モ", 0x44: "ン", 0x45: "キ",
+         0x46: "パ", 0x47: "チ", 0x48: "©", 0x49: "・", 0x56: "\"", 0x57: "!"}
+GLIFO.update({0x01 + i: chr(65 + i) for i in range(26)})
+GLIFO.update({0x1B + i: str(i) for i in range(10)})
+
+
+def texto(rom, dir_ram, n):
+    """Las n losetas de la cadena que esta en dir_ram de la copia del banco 13."""
+    return "".join(GLIFO.get(ram13(rom, dir_ram + i), "[%02X]" % ram13(rom, dir_ram + i))
+                   for i in range(n))
+
+
+# MUSICA (motor de p02:9B87 / 9C13; directorio en el banco 15, B000, que INIT
+# copia a F200-F207 en p00:40B3: F200 canciones, F202 duraciones, F204 y F206
+# para p02:9F56 y p02:9F6D). Cancion n: palabra F200+2n -> fichas de 3 bytes
+# (canal, puntero) hasta un byte con los bits 2-3 puestos (p02:9BAA). Voz: cada
+# byte por sus 3 bits altos (p02:9C43): 00-7F nota, 80-DF duracion (indice
+# n-80h en F202), E0-FF orden (nibble bajo; p02:9DCA). Bytes de cada orden,
+# contando ella, leidos en sus rutinas (p02:9DF8-9EC0):
+LARGO_ORDEN = {0x0: 2, 0x1: 2, 0x2: 2, 0x3: 4, 0x4: 1, 0x5: 3, 0x6: 3, 0x7: 5,
+               0x8: 2, 0x9: 1, 0xA: 3, 0xB: 1, 0xC: 3, 0xD: 2, 0xE: 2, 0xF: 1}
+# EA llama y EC salta a (direccion del byte que sigue al parametro) + palabra
+# del parametro (p02:9F3C: `add hl,bc`); EB vuelve de la llamada; E8 n abre
+# un bucle de n vueltas que cierra E9; EF acaba la voz.
+
+
+def _rel(rom, a):
+    return (a + 3 + palabra(rom, 15, a + 1)) & 0xFFFF
+
+
+def voz(rom, a):
+    """Recorre la voz que empieza en a como el motor, siguiendo llamadas y
+    saltos. Devuelve el conjunto de bytes leidos y como acaba ('EF' o 'vuelta':
+    un EC a algo ya recorrido, la voz se repite sin fin)."""
+    leidos, pila, visto = set(), [], set()
+    while True:
+        if a in visto and byte(rom, 15, a) & 0xF0 in (0xE0, 0xF0) and byte(rom, 15, a) & 15 == 0xC:
+            return leidos, "vuelta"
+        visto.add(a)
+        v = byte(rom, 15, a)
+        if v < 0xE0:
+            leidos.add(a)
+            a += 1
+            continue
+        o = v & 15
+        leidos.update(range(a, a + LARGO_ORDEN[o]))
+        if o == 0xF:
+            return leidos, "EF"
+        if o == 0xA:
+            pila.append(a + 3)
+            a = _rel(rom, a)
+        elif o == 0xB:
+            a = pila.pop() if pila else a + 1
+        elif o == 0xC:
+            t = _rel(rom, a)
+            if t in visto:
+                return leidos, "vuelta"
+            a = t
+        else:
+            a += LARGO_ORDEN[o]
+
+
+def cancion(rom, n):
+    """Las fichas (canal, puntero) de la cancion n y el tramo de su lista."""
+    ini = a = palabra(rom, 15, palabra(rom, 15, 0xB000) + 2 * n)
+    fichas = []
+    while not byte(rom, 15, a) & 0x0C:
+        fichas.append((byte(rom, 15, a), palabra(rom, 15, a + 1)))
+        a += 3
+    return fichas, (ini, a + 1)

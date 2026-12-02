@@ -1,7 +1,61 @@
 # Notas del banco 13
 
 # ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
+D 0xa000 0xa008 directorio_13  Directorio del banco 13: A000 donde sigue una imagen tras E0 (p00:5718), A002 la terraza (p00:5604), A004 el trozo de Lupin (p00:56A5), A006 las losetas de la pantalla de EC90 (p01:6623)
 D 0xa008 0xa139 imagen0_clarisse_sigue  Imagen 0 (Clarisse, la del titulo), de p00:560E, RLE de p00:5613; viene de otro banco por E0/B0/A0 (p00:5629); el F0 del final no se lee: p00:5660 acaba al llenar el rectangulo
 D 0xa139 0xb265 imagen3_terraza  Imagenes 3-8, la base: la terraza (p00:5604), RLE de p00:5613; acaba en F0
 D 0xb265 0xb496 trozo_lupin  Imagenes 4-8, trozo 1: Lupin (p00:56A5), RLE de p00:5613; acaba en F0
+D 0xb496 0xb6f6 losetas_EC90  19 losetas de 8x8 (32 bytes) que p01:6623 pone en DABC para pintar la pantalla de 32x4 de EC90 (p01:6632)
+D 0xb6f6 0xb700 losetas_EC90_resto  10 bytes detras de la ultima loseta entera, hasta la copia de RAM: medio dibujo que p00:4559 solo leeria con un numero de loseta que no aparece en EC90
+D 0xb700 0xb708 ram_E480  [RAM E480-E488, copia de p00:45E3] Cuatro palabras: p01:6894, 689D, 68D2 y 68DB ponen una en HL
+D 0xb708 0xb710 ram_E488  [RAM E488-E490, copia de p00:45E3] Ocho bytes indexados 0-7 (p01:6FF0: E1AC & 7; p01:6CCD y 6FE6) a E1BF
+D 0xb710 0xb714 ram_E490  [RAM E490-E494, copia de p00:45E3] Cuatro bytes que indexa p01:6DBE
+D 0xb714 0xb71b ram_E494  [RAM E494-E49B, copia de p00:45E3] Un byte por fase: la habitacion que p01:6B30 compara con DAB9
+D 0xb71b 0xb729 ram_E49B  [RAM E49B-E4A9, copia de p00:45E3] Dos bytes por fase (p01:6B43, (fase-1)*2): el primero se compara con C22D
+D 0xb729 0xb730 ceros_E4A9  [RAM E4A9-E4B0, copia de p00:45E3] Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)
+D 0xb730 0xb734 ram_E4B0  [RAM E4B0-E4B4, copia de p00:45E3] Cuatro bytes indexados con un contador & 3 (p01:7A25, p02:8A83)
+D 0xb734 0xb744 ram_E4B4  [RAM E4B4-E4C4, copia de p00:45E3] Dieciseis bytes que p02:8A21 recorre con E215 (0-0F)
+D 0xb744 0xb754 ram_E4C4  [RAM E4C4-E4D4, copia de p00:45E3] Dieciseis bytes que p02:8B00 recorre con E215 (hasta 10h)
+D 0xb754 0xb760 ceros_E4D4  [RAM E4D4-E4E0, copia de p00:45E3] Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)
+D 0xb760 0xb76e fases_punteros  [RAM E4E0-E4EE, copia de p00:45E3] Las fichas de las 7 fases (p00:4E92, (fase-1)*2; tools/formatos.py fase)
+D 0xb76e 0xb802 fases_fichas  [RAM E4EE-E582, copia de p00:45E3] Fichas de las 7 fases: banco, columnas/filas, salida y rejilla de habitaciones (p00:4E9B)
+D 0xb802 0xb810 ceros_E582  [RAM E582-E590, copia de p00:45E3] Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)
+D 0xb810 0xb8f0 paletas_fase  [RAM E590-E670, copia de p00:45E3] Paletas de las 7 fases, 16 colores RB,G (p00:4E78 y p01:671D: E590+32*(fase-1))
+D 0xb8f0 0xb970 paletas_imagenes  [RAM E670-E6F0, copia de p00:45E3] Paletas de las imagenes: E670 la 0, E690 la 1, E6B0 las 3-8, E6D0 la 2 (p00:55B5-55C4)
+D 0xb970 0xb9bc juegos_sprites  [RAM E6F0-E73C, copia de p00:45E3] Los 19 juegos de sprites: banco, indice del directorio, puntero a su lista de cuadros (p00:4AD1, p00:4C10)
+D 0xb9bc 0xbb30 cuadros_sprites  [RAM E73C-E8B0, copia de p00:45E3] Listas de cuadros de los juegos de sprites: los numeros de patron de cada cuadro (p00:4B5E), desde los punteros de E6F0
+D 0xbb30 0xbbb0 marcador_E8B0  [RAM E8B0-E930, copia de p00:45E3] El marcador: 32x4 losetas (STAGE, LUPIN, LIFE, SCORE, CUP...) que p00:46E3 pinta
+D 0xbbb0 0xbbe0 fundido_titulo  [RAM E930-E960, copia de p00:45E3] 24 colores (RB,G) del fundido del logo: p00:4985 coge el (E1BF-1), con tope 18h
+D 0xbbe0 0xbbe4 fundido_titulo_mas  [RAM E960-E964, copia de p00:45E3] Dos colores mas como los de E930 (77 07): el tope de 18h de p00:497A no deja leerlos
+D 0xbbe4 0xbbf0 ceros_E964  [RAM E964-E970, copia de p00:45E3] Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)
+D 0xbbf0 0xbd58 paletas_E970  [RAM E970-EAD8, copia de p00:45E3] 20 pasos de 9 colores (18 bytes): p01:627F los pone uno a uno (p01:62DB, colores 2-10)
+D 0xbd58 0xbd60 ceros_EAD8  [RAM EAD8-EAE0, copia de p00:45E3] Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)
+D 0xbd60 0xbd7a texto_toho  [RAM EAE0-EAFA, copia de p00:45E3] Texto "TOHO CINEFILE-SOFT LIBRARY" (26 losetas, p00:5DFE)
+D 0xbd7a 0xbd80 ceros_EAFA  [RAM EAFA-EB00, copia de p00:45E3] Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)
+D 0xbd80 0xbd88 texto_presents  [RAM EB00-EB08, copia de p00:45E3] Texto "PRESENTS" (p00:5E09)
+D 0xbd88 0xbd98 ceros_EB08  [RAM EB08-EB18, copia de p00:45E3] Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)
+D 0xbd98 0xbdaa texto_select  [RAM EB18-EB2A, copia de p00:45E3] Texto "PLEASE GAME SELECT" (p00:5E70)
+D 0xbdaa 0xbdb0 ceros_EB2A  [RAM EB2A-EB30, copia de p00:45E3] Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)
+D 0xbdb0 0xbdba texto_start  [RAM EB30-EB3A, copia de p00:45E3] Texto "GAME START" (p00:5E7B)
+D 0xbdba 0xbdc0 ceros_EB3A  [RAM EB3A-EB40, copia de p00:45E3] Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)
+D 0xbdc0 0xbdcf texto_password  [RAM EB40-EB4F, copia de p00:45E3] Texto "PASS WORD START" (p00:5E86)
+D 0xbdcf 0xbdd0 ceros_EB4F  [RAM EB4F-EB50, copia de p00:45E3] Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)
+D 0xbdd0 0xbdd9 texto_gameover  [RAM EB50-EB59, copia de p00:45E3] Texto "GAME OVER" (p01:6179)
+D 0xbdd9 0xbdf0 ceros_EB59  [RAM EB59-EB70, copia de p00:45E3] Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)
+D 0xbdf0 0xbe5e contrasenas  [RAM EB70-EBDE, copia de p00:45E3] Las 11 contrasenas, 10 bytes ASCII acabados en 0 (p01:63E6): AHO y BAKA reinician (p01:6438 `jp 0000h`), SQRAIQOMGO pone E1A7 (vidas sin fin, p00:41D4), YPJPMPPMR pone E1A6, y SQRPMRGO ... SQRDRBRMGO empiezan en las fases 1-7
+D 0xbe5e 0xbe69 texto_password_2  [RAM EBDE-EBE9, copia de p00:45E3] Texto "PASS WORD -" (p01:6356)
+D 0xbe69 0xbe70 ceros_EBE9  [RAM EBE9-EBF0, copia de p00:45E3] Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)
+D 0xbe70 0xbeb6 ram_EBF0  [RAM EBF0-EC36, copia de p00:45E3] Siete fichas de 10 bytes (p01:6731: EBF0 + 10*A)
+D 0xbeb6 0xbeb8 ceros_EC36  [RAM EC36-EC38, copia de p00:45E3] Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)
+D 0xbeb8 0xbec4 texto_password_3  [RAM EC38-EC44, copia de p00:45E3] Texto "PASS WORD - " (p01:6651)
+D 0xbec4 0xbec8 ceros_EC44  [RAM EC44-EC48, copia de p00:45E3] Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)
+D 0xbec8 0xbee8 ram_EC48  [RAM EC48-EC68, copia de p00:45E3] 16 parejas de bytes que p01:7E61 y p01:7F87 recorren con un contador & 0Fh
+D 0xbee8 0xbefc texto_copyright  [RAM EC68-EC7C, copia de p00:45E3] Texto "(c)monki-panchi TMS YTV NTV" en las losetas 43-49 (p00:57B5)
+D 0xbefc 0xbf00 ceros_EC7C  [RAM EC7C-EC80, copia de p00:45E3] Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)
+D 0xbf00 0xbf0b texto_hiscore  [RAM EC80-EC8B, copia de p00:45E3] Texto "HI SCORE - " (p01:6184); p01:619C pinta desde EC83 "SCORE - "
+D 0xbf0b 0xbf10 ceros_EC8B  [RAM EC8B-EC90, copia de p00:45E3] Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)
+D 0xbf10 0xbf90 pantalla_EC90  [RAM EC90-ED10, copia de p00:45E3] Pantalla de 32x4 losetas que p01:6629 pinta con las del banco 13 (A006); desde ECF8 es a la vez la lista de cuadros del juego 11 (E6F0)
+D 0xbf90 0xbfa8 cuadros_11_18  [RAM ED10-ED28, copia de p00:45E3] Sigue la lista de cuadros del juego 11 y desde ED1C la del 18 (punteros de E6F0)
+D 0xbfa8 0xbfc8 paleta_ED28  [RAM ED28-ED48, copia de p00:45E3] Paleta de 16 colores que p00:57D1 funde (p00:57D9)
+D 0xbfc8 0xc000 relleno_ED48  [RAM ED48-ED80, copia de p00:45E3] Un CD y FF hasta el final de la copia: relleno, ninguna rutina llega
 # ---- fin de las zonas de tools/zonas.py ----

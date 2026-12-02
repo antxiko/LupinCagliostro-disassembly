@@ -1,9 +1,11 @@
 # Notas del banco 14
 
 # ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
+D 0xa000 0xa00a directorio_14  Directorio del banco 14: A000 donde sigue el trozo de Lupin tras B0 (p00:5718) y los trozos de Zenigata, Jigen, Goemon y Fujiko (A002-A008, p00:56BA-56EB)
 D 0xa00a 0xa4f6 trozo_lupin_sigue  Imagenes 4-8, trozo 1: Lupin (p00:56A5), RLE de p00:5613; viene de otro banco por E0/B0/A0 (p00:5629); acaba en F0
 D 0xa4f6 0xacdb trozo_zenigata  Imagenes 5-8, trozo 2: Zenigata (p00:56BA), RLE de p00:5613; acaba en F0
 D 0xacdb 0xb23e trozo_jigen  Imagenes 6-8, trozo 3: Jigen (p00:56CB), RLE de p00:5613; acaba en F0
 D 0xb23e 0xb802 trozo_goemon  Imagenes 7-8, trozo 4: Goemon (p00:56DB), RLE de p00:5613; acaba en F0
 D 0xb802 0xbf23 trozo_fujiko  Imagen 8, trozo 5: Fujiko (p00:56EB), RLE de p00:5613; acaba en F0
+D 0xbf23 0xc000 resto_imagen  Resto detras de lo ultimo del banco, con la forma de bytes de imagen RLE que acaban en `EF FF E0 00 00`, sin F0 y despues FF: no lo apunta ninguna palabra del directorio ni operando del codigo, y no es copia de otro banco
 # ---- fin de las zonas de tools/zonas.py ----

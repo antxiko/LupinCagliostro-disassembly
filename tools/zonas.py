@@ -64,6 +64,62 @@ SUELTOS = [
     (2, 0x9EE8, 0x9F00, "musica_notas", "Musica: los periodos del PSG de las 12 notas de la octava "
      "mas grave (p02:9D84; cada octava mas, un `srl b / rr c`)"),
 ]
+# La copia de RAM E480-ED7F (banco 13, B700-BFFF; p00:45E3 la copia en el
+# arranque). Cada tabla con su lector; los huecos de ceros entre ellas, aparte.
+CEROS = "Ceros entre dos tablas; ninguna rutina los lee (las de al lado tienen su tamano medido)"
+RAM13 = [
+    (0xE480, 0xE488, "ram_E480", "Cuatro palabras: p01:6894, 689D, 68D2 y 68DB ponen una en HL"),
+    (0xE488, 0xE490, "ram_E488", "Ocho bytes indexados 0-7 (p01:6FF0: E1AC & 7; p01:6CCD y 6FE6) a E1BF"),
+    (0xE490, 0xE494, "ram_E490", "Cuatro bytes que indexa p01:6DBE"),
+    (0xE494, 0xE49B, "ram_E494", "Un byte por fase: la habitacion que p01:6B30 compara con DAB9"),
+    (0xE49B, 0xE4A9, "ram_E49B", "Dos bytes por fase (p01:6B43, (fase-1)*2): el primero se compara con C22D"),
+    (0xE4A9, 0xE4B0, "ceros_E4A9", CEROS),
+    (0xE4B0, 0xE4B4, "ram_E4B0", "Cuatro bytes indexados con un contador & 3 (p01:7A25, p02:8A83)"),
+    (0xE4B4, 0xE4C4, "ram_E4B4", "Dieciseis bytes que p02:8A21 recorre con E215 (0-0F)"),
+    (0xE4C4, 0xE4D4, "ram_E4C4", "Dieciseis bytes que p02:8B00 recorre con E215 (hasta 10h)"),
+    (0xE4D4, 0xE4E0, "ceros_E4D4", CEROS),
+    (0xE4E0, 0xE4EE, "fases_punteros", "Las fichas de las 7 fases (p00:4E92, (fase-1)*2; tools/formatos.py fase)"),
+    (0xE4EE, 0xE582, "fases_fichas", "Fichas de las 7 fases: banco, columnas/filas, salida y rejilla de habitaciones (p00:4E9B)"),
+    (0xE582, 0xE590, "ceros_E582", CEROS),
+    (0xE590, 0xE670, "paletas_fase", "Paletas de las 7 fases, 16 colores RB,G (p00:4E78 y p01:671D: E590+32*(fase-1))"),
+    (0xE670, 0xE6F0, "paletas_imagenes", "Paletas de las imagenes: E670 la 0, E690 la 1, E6B0 las 3-8, E6D0 la 2 (p00:55B5-55C4)"),
+    (0xE6F0, 0xE73C, "juegos_sprites", "Los 19 juegos de sprites: banco, indice del directorio, puntero a su lista de cuadros (p00:4AD1, p00:4C10)"),
+    (0xE73C, 0xE8B0, "cuadros_sprites", "Listas de cuadros de los juegos de sprites: los numeros de patron de cada cuadro (p00:4B5E), desde los punteros de E6F0"),
+    (0xE8B0, 0xE930, "marcador_E8B0", "El marcador: 32x4 losetas (STAGE, LUPIN, LIFE, SCORE, CUP...) que p00:46E3 pinta"),
+    (0xE930, 0xE960, "fundido_titulo", "24 colores (RB,G) del fundido del logo: p00:4985 coge el (E1BF-1), con tope 18h"),
+    (0xE960, 0xE964, "fundido_titulo_mas", "Dos colores mas como los de E930 (77 07): el tope de 18h de p00:497A no deja leerlos"),
+    (0xE964, 0xE970, "ceros_E964", CEROS),
+    (0xE970, 0xEAD8, "paletas_E970", "20 pasos de 9 colores (18 bytes): p01:627F los pone uno a uno (p01:62DB, colores 2-10)"),
+    (0xEAD8, 0xEAE0, "ceros_EAD8", CEROS),
+    (0xEAE0, 0xEAFA, "texto_toho", "Texto \"TOHO CINEFILE-SOFT LIBRARY\" (26 losetas, p00:5DFE)"),
+    (0xEAFA, 0xEB00, "ceros_EAFA", CEROS),
+    (0xEB00, 0xEB08, "texto_presents", "Texto \"PRESENTS\" (p00:5E09)"),
+    (0xEB08, 0xEB18, "ceros_EB08", CEROS),
+    (0xEB18, 0xEB2A, "texto_select", "Texto \"PLEASE GAME SELECT\" (p00:5E70)"),
+    (0xEB2A, 0xEB30, "ceros_EB2A", CEROS),
+    (0xEB30, 0xEB3A, "texto_start", "Texto \"GAME START\" (p00:5E7B)"),
+    (0xEB3A, 0xEB40, "ceros_EB3A", CEROS),
+    (0xEB40, 0xEB4F, "texto_password", "Texto \"PASS WORD START\" (p00:5E86)"),
+    (0xEB4F, 0xEB50, "ceros_EB4F", CEROS),
+    (0xEB50, 0xEB59, "texto_gameover", "Texto \"GAME OVER\" (p01:6179)"),
+    (0xEB59, 0xEB70, "ceros_EB59", CEROS),
+    (0xEB70, 0xEBDE, "contrasenas", "Las 11 contrasenas, 10 bytes ASCII acabados en 0 (p01:63E6): AHO y BAKA reinician (p01:6438 `jp 0000h`), SQRAIQOMGO pone E1A7 (vidas sin fin, p00:41D4), YPJPMPPMR pone E1A6, y SQRPMRGO ... SQRDRBRMGO empiezan en las fases 1-7"),
+    (0xEBDE, 0xEBE9, "texto_password_2", "Texto \"PASS WORD -\" (p01:6356)"),
+    (0xEBE9, 0xEBF0, "ceros_EBE9", CEROS),
+    (0xEBF0, 0xEC36, "ram_EBF0", "Siete fichas de 10 bytes (p01:6731: EBF0 + 10*A)"),
+    (0xEC36, 0xEC38, "ceros_EC36", CEROS),
+    (0xEC38, 0xEC44, "texto_password_3", "Texto \"PASS WORD - \" (p01:6651)"),
+    (0xEC44, 0xEC48, "ceros_EC44", CEROS),
+    (0xEC48, 0xEC68, "ram_EC48", "16 parejas de bytes que p01:7E61 y p01:7F87 recorren con un contador & 0Fh"),
+    (0xEC68, 0xEC7C, "texto_copyright", "Texto \"(c)monki-panchi TMS YTV NTV\" en las losetas 43-49 (p00:57B5)"),
+    (0xEC7C, 0xEC80, "ceros_EC7C", CEROS),
+    (0xEC80, 0xEC8B, "texto_hiscore", "Texto \"HI SCORE - \" (p01:6184); p01:619C pinta desde EC83 \"SCORE - \""),
+    (0xEC8B, 0xEC90, "ceros_EC8B", CEROS),
+    (0xEC90, 0xED10, "pantalla_EC90", "Pantalla de 32x4 losetas que p01:6629 pinta con las del banco 13 (A006); desde ECF8 es a la vez la lista de cuadros del juego 11 (E6F0)"),
+    (0xED10, 0xED28, "cuadros_11_18", "Sigue la lista de cuadros del juego 11 y desde ED1C la del 18 (punteros de E6F0)"),
+    (0xED28, 0xED48, "paleta_ED28", "Paleta de 16 colores que p00:57D1 funde (p00:57D9)"),
+    (0xED48, 0xED80, "relleno_ED48", "Un CD y FF hasta el final de la copia: relleno, ninguna rutina llega"),
+]
 NOMBRE_FASE = {6: "1", 7: "2", 8: "3 y 4", 9: "5", 10: "6", 11: "7"}
 
 
@@ -71,6 +127,8 @@ def zonas(rom):
     z = defaultdict(list)          # banco -> [(ini, fin, nombre, texto)]
 
     def pon(b, i, f, nom, txt):
+        if i >= f:
+            return
         z[b].append((i, f, nom, txt))
 
     # --- imagenes (p00:5594 elige, p00:5613 descomprime; tools/formatos.py)
@@ -140,6 +198,112 @@ def zonas(rom):
                 pon(b, int(i, 16), int(f, 16), "tabla_%s" % i[2:].upper(),
                     txt[0].upper() + txt[1:] + ": las palabras son destinos de salto (las sigue el trazado)")
 
+    # --- banco 13: directorio, losetas de la pantalla de EC90 y la copia de RAM
+    pon(13, 0xA000, 0xA008, "directorio_13",
+        "Directorio del banco 13: A000 donde sigue una imagen tras E0 (p00:5718), A002 la terraza "
+        "(p00:5604), A004 el trozo de Lupin (p00:56A5), A006 las losetas de la pantalla de EC90 (p01:6623)")
+    a = F.palabra(rom, 13, 0xA006)
+    n = (0xB700 - a) // 32
+    pon(13, a, a + 32 * n, "losetas_EC90",
+        "%d losetas de 8x8 (32 bytes) que p01:6623 pone en DABC para pintar la pantalla de 32x4 de EC90 "
+        "(p01:6632)" % n)
+    if a + 32 * n < 0xB700:
+        pon(13, a + 32 * n, 0xB700, "losetas_EC90_resto",
+            "%d bytes detras de la ultima loseta entera, hasta la copia de RAM: medio dibujo que "
+            "p00:4559 solo leeria con un numero de loseta que no aparece en EC90" % (0xB700 - a - 32 * n))
+    for r0, r1, nom, txt in RAM13:
+        pon(13, 0xB700 + r0 - 0xE480, 0xB700 + r1 - 0xE480, nom,
+            "[RAM %04X-%04X, copia de p00:45E3] %s" % (r0, r1, txt))
+
+    # --- banco 15: directorio, tablas del final y la musica
+    w = lambda i: F.palabra(rom, 15, 0xA000 + 2 * i)          # noqa: E731
+    pon(15, 0xA000, 0xA018, "directorio_15",
+        "Directorio del banco 15: A000 donde sigue una imagen tras A0 (p00:5718), A002 losetas (p00:5F24), "
+        "A004/A006 texto del final y su largo (p01:61D3), A008/A00A tablas por fase (p02:9279, p02:92E7), "
+        "A00C sprites del final (p01:62A0), A00E/A010 texto y su largo (p01:604E), A012 direcciones de VRAM "
+        "(p00:4464), A014 registros del VDP (p00:444E), A016 (p01:605F)")
+    pon(15, w(1), w(1) + 12 * 32, "losetas_5F24",
+        "12 losetas de 8x8 que p00:5F24 pone en DABC y p00:5F33 pinta en 4 filas de 3")
+    pon(15, w(1) + 12 * 32, w(2), "resto_tras_losetas_5F24",
+        "Bytes entre las 12 losetas de p00:5F33 y el texto de A004: ningun lector llega (p00:5F2F pinta 12)")
+    pon(15, w(2), w(2) + w(3), "texto_final",
+        "Texto del final, %d bytes que p01:61D3 copia a DB42 y p01:61EC.. pinta por trozos: \"MERCI BEAUCOUP, "
+        "LUPIN\", \"RIEN DE SERVICE\", \"LUPIN, VOUS VOYEZ LE TRESOR DU CHATEAU CALIOSTRO\", \"M,M,M ...\"" % w(3))
+    pon(15, w(4), w(5), "tabla_fase_A008",
+        "Ocho bytes por fase (p02:934E: (fase-1)*8): dos rangos (C22D y C22C, p02:9323) y una direccion "
+        "(byte alto primero)")
+    pon(15, w(5), w(6), "tabla_fase_A00A",
+        "Fichas de 8 bytes como las de A008 para p02:92E7; caben %d antes de la tabla de A00C" % ((w(6) - w(5)) // 8))
+    pon(15, w(6), w(6) + 0x18, "sprites_final",
+        "24 bytes que p01:62A0 copia a C26C: seis sprites (Y, X, patron, color)")
+    pon(15, w(7), w(7) + w(8), "texto_EE00",
+        "Texto de %d losetas que p01:604E copia a EE00" % w(8))
+    pon(15, w(9), w(9) + 10, "vram_C185",
+        "Cinco direcciones de VRAM que p00:4464 copia a C185 (la pagina de pintar es la primera)")
+    a = w(10)
+    while F.byte(rom, 15, a) != 0xFF:
+        a += 2
+    pon(15, w(10), a + 1, "registros_vdp",
+        "Parejas registro, valor del VDP que p00:4451 escribe hasta el FF: SCREEN 5 de 212 lineas")
+    pon(15, w(11), w(11) + 0x12, "tabla_EF80",
+        "18 bytes que p01:605F copia a EF80 (p01:606A los recorre con IX)")
+    pon(15, w(11) + 0x12, 0xB000, "resto_AFB8",
+        "Bytes hasta la musica que no lee ninguna de las tablas de arriba (ni operando del codigo apunta aqui)")
+    pon(15, 0xB000, 0xB008, "musica_directorio",
+        "Directorio de la musica: INIT lo copia a F200 (p00:40B3 -> p02:9B68): canciones, duraciones y "
+        "las dos tablas de envolventes")
+    tc = F.palabra(rom, 15, 0xB000)
+    pon(15, tc, tc + 2 * 38, "musica_canciones",
+        "Las 38 entradas (p02:9B94): 0-9 musicas de tres voces (canales 80h-82h), 10-37 efectos")
+    pon(15, F.palabra(rom, 15, 0xB002), F.palabra(rom, 15, 0xB002) + 32, "musica_duraciones",
+        "Las 32 duraciones de los bytes 80-DF de las voces (p02:9DAD: indice n-80h)")
+    for k, q in ((4, "p02:9F6D, orden E1"), (6, "p02:9F56, orden E0")):
+        t = F.palabra(rom, 15, 0xB000 + k)
+        pon(15, t, t + 16, "musica_envolventes_%d" % k,
+            "Ocho punteros a envolventes (%s): parejas (cuenta, valor) que recorre p02:9F84/9F9F" % q)
+    env = sorted({F.palabra(rom, 15, F.palabra(rom, 15, 0xB000 + k) + 2 * i) for k in (4, 6) for i in range(8)})
+    fin_env = env[-1] + 2
+    pon(15, env[0], fin_env, "musica_envolventes",
+        "Las 16 envolventes, parejas (cuenta, valor) sin fin: cada una acaba en `FF 00` (255 cuadros con "
+        "el ultimo valor) y la siguiente empieza detras")
+    cov = set()
+    for n in range(38):
+        fichas, (i, e) = F.cancion(rom, n)
+        cov |= set(range(i, e))
+        for ch, p in fichas:
+            cov |= F.voz(rom, p)[0]
+    tramos, ini = [], None
+    for x in range(min(cov), max(cov) + 2):
+        if x in cov and ini is None:
+            ini = x
+        elif x not in cov and ini is not None:
+            tramos.append((ini, x))
+            ini = None
+    for i, f in tramos:
+        pon(15, i, f, "musica_voces_%04X" % i,
+            "Listas de voces de las canciones y sus voces: notas, duraciones y ordenes E0-EF "
+            "(tools/formatos.py cancion y voz recorren cada una como p02:9BA8 y p02:9C43)")
+    for (i, f), (i2, f2) in zip(tramos, tramos[1:]):
+        if f < i2:
+            pon(15, f, i2, "musica_sin_leer_%04X" % f,
+                "%d byte(s) FF entre dos voces: la de delante acaba en EF antes" % (i2 - f))
+    pon(15, fin_env, 0xC000, "relleno_final",
+        "Un C6 y FF hasta el final del banco: relleno, ninguna tabla llega aqui")
+
+    # --- lo que queda de los bancos de datos, mirado uno a uno
+    a = F.palabra(rom, 6, 0xA014)
+    pon(6, 0xA014, 0xA016, "directorio_fase_A014",
+        "Palabra 10 del directorio del banco 6: las 12 losetas que p00:5F52 pinta en 4 filas de 3")
+    pon(6, a, a + 12, "losetas_5F52",
+        "12 numeros de loseta de la fase 1 que p00:5F5A pinta en 4 filas de 3 (p00:5F56: bc = 0403h)")
+    pon(14, 0xA000, 0xA00A, "directorio_14",
+        "Directorio del banco 14: A000 donde sigue el trozo de Lupin tras B0 (p00:5718) y los trozos de "
+        "Zenigata, Jigen, Goemon y Fujiko (A002-A008, p00:56BA-56EB)")
+    pon(11, 0xBC44, 0xC000, "copia_del_banco_10",
+        "Copia de lo que hay en el banco 10 en estas mismas direcciones (955 de 956 bytes iguales: las "
+        "listas de sus habitaciones 05-1F y su relleno): el banco 11 se monto sobre la imagen del 10 y esto "
+        "quedo detras de lo suyo. Ninguna palabra del directorio del 11 ni operando del codigo apunta aqui")
+
     # --- tablas pequenas y restos de los bancos de codigo, leidos uno a uno
     for b, i, f, nom, txt in SUELTOS:
         pon(b, i, f, nom, txt)
@@ -179,6 +343,11 @@ def zonas(rom):
     return z
 
 
+RESTOS = {5: ("resto_imagen", "un final de imagen RLE (rachas 01-0F y un F0)"),
+          7: ("resto_listas", "el RLE de una lista de habitacion (80+n, n)"),
+          14: ("resto_imagen", "bytes de imagen RLE que acaban en `EF FF E0 00 00`, sin F0")}
+
+
 def colas(rom, z):
     """Lo que queda al final de cada banco de datos detras de la ultima zona:
     si son solo 00 y FF, el relleno con el que se grabo la EPROM."""
@@ -189,7 +358,13 @@ def colas(rom, z):
         if fin >= 0xC000:
             continue
         cola = bytes(F.byte(rom, b, x) for x in range(fin, 0xC000))
-        if set(cola) <= {0x00, 0xFF}:
+        if b in RESTOS:
+            nom, forma = RESTOS[b]
+            z[b].append((fin, 0xC000, nom,
+                         "Resto detras de lo ultimo del banco, con la forma de %s y despues FF: no lo "
+                         "apunta ninguna palabra del directorio ni operando del codigo, y no es copia de "
+                         "otro banco" % forma))
+        elif set(cola) <= {0x00, 0xFF}:
             z[b].append((fin, 0xC000, "relleno_final",
                          "Relleno hasta el final del banco: %d bytes, solo 00 y FF; nada lo lee "
                          "(ninguna zona de las de arriba llega aqui)" % len(cola)))

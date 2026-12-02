@@ -586,8 +586,13 @@ DATA_lista_hab_07:
 	defb 002h,09fh,000h,087h,002h,082h,000h,098h,002h,0c1h,000h,0ffh	; bc38  ............
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xbc44..0xc000  (956 bytes)
-DATA_BC44:
+; DATOS copia_del_banco_10: Copia de lo que hay en el banco 10 en estas mismas
+;   direcciones (955 de 956 bytes iguales: las listas de sus habitaciones
+;   05-1F y su relleno): el banco 11 se monto sobre la imagen del 10 y esto
+;   quedo detras de lo suyo. Ninguna palabra del directorio del 11 ni operando
+;   del codigo apunta aqui
+;   0xbc44..0xc000  (956 bytes)
+DATA_copia_del_banco_10:
 	defb 042h,000h,0ffh,004h,000h,003h,000h,009h,0c0h,0d4h,009h,0c0h,0d4h,01ah,0a8h,054h	; bc44  B..............T
 	defb 0feh,000h,0feh,000h,0feh,000h,086h,000h,0a0h,001h,0feh,000h,0feh,000h,0a4h,000h	; bc54  ................
 	defb 0ffh,005h,000h,003h,000h,009h,0b0h,0d4h,009h,0c0h,0d4h,018h,0a8h,054h,01ah,050h	; bc64  .............T.P

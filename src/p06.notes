@@ -2,6 +2,8 @@
 
 # ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
 D 0xa000 0xa014 directorio_fase  Directorio del banco de la fase 1 (p00:4FD4): losetas (A000, p00:4FCD), tabla de listas (A002, p00:4FF3) y los mapas de las 8 habitaciones (A004+2*h, p00:5000)
+D 0xa014 0xa016 directorio_fase_A014  Palabra 10 del directorio del banco 6: las 12 losetas que p00:5F52 pinta en 4 filas de 3
+D 0xa016 0xa022 losetas_5F52  12 numeros de loseta de la fase 1 que p00:5F5A pinta en 4 filas de 3 (p00:5F56: bc = 0403h)
 D 0xa022 0xaee2 losetas_fase  Losetas de 8x8 de la fase 1, 32 bytes cada una (4 por linea, 2 puntos por byte): 118. p00:4559 pinta la que pide el mapa desde (DABC)
 D 0xaee2 0xb0e0 mapa_hab_00  Mapa de la habitacion 00 de la fase 1: RLE de p00:5016 (EF fin, 80-BF racha, C0-FF secuencia hasta FF) a DB42, 32x22 losetas
 D 0xb0e0 0xb278 mapa_hab_01  Mapa de la habitacion 01 de la fase 1: RLE de p00:5016 (EF fin, 80-BF racha, C0-FF secuencia hasta FF) a DB42, 32x22 losetas

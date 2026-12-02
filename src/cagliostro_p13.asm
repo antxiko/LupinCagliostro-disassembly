@@ -10,8 +10,11 @@
 
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xa000..0xa008  (8 bytes)
-DATA_A000:
+; DATOS directorio_13: Directorio del banco 13: A000 donde sigue una imagen
+;   tras E0 (p00:5718), A002 la terraza (p00:5604), A004 el trozo de Lupin
+;   (p00:56A5), A006 las losetas de la pantalla de EC90 (p01:6623)
+;   0xa000..0xa008  (8 bytes)
+DATA_directorio_13:
 	defb 008h,0a0h,039h,0a1h,065h,0b2h,096h,0b4h	; a000  ..9.e...
 
 ; ----------------------------------------------------------------------
@@ -365,8 +368,10 @@ DATA_trozo_lupin:
 	defb 0b0h	; b495
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xb496..0xc000  (2922 bytes)
-DATA_B496:
+; DATOS losetas_EC90: 19 losetas de 8x8 (32 bytes) que p01:6623 pone en DABC
+;   para pintar la pantalla de 32x4 de EC90 (p01:6632)
+;   0xb496..0xb6f6  (608 bytes)
+DATA_losetas_EC90:
 	defb 0cch,0cch,0cch,0cch,0cch,0cch,077h,077h,0cch,0cch,077h,077h,0cch,0cch,077h,077h	; b496  ......ww..ww..ww
 	defb 0cch,0c1h,011h,011h,0cch,0c1h,011h,011h,0c7h,077h,077h,077h,0cch,077h,077h,077h	; b4a6  .........www.www
 	defb 0cch,0cch,0cch,0cch,077h,07ch,0cch,0cch,077h,077h,0cch,0cch,077h,077h,0cch,0cch	; b4b6  ....w|..ww..ww..
@@ -405,148 +410,487 @@ DATA_B496:
 	defb 0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch	; b6c6  ................
 	defb 0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch	; b6d6  ................
 	defb 0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch,0cch	; b6e6  ................
-	defb 07bh,009h,066h,000h,024h,099h,055h,002h,05fh,055h,085h,080h,006h,000h,086h,080h	; b6f6  {.f.$.U._U......
-	defb 005h,000h,002h,002h,001h,001h,003h,003h,001h,001h,00ah,00bh,00ch,00ch,007h,009h	; b706  ................
-	defb 004h,002h,008h,0ffh,007h,018h,058h,08ch,0ach,058h,074h,008h,028h,0a8h,0c0h,000h	; b716  ......X..Xt.(...
-	defb 0ffh,008h,058h,000h,000h,000h,000h,000h,000h,000h,000h,001h,000h,002h,0a0h,0a0h	; b726  ..X.............
-	defb 09ch,090h,08ch,088h,084h,082h,082h,000h,002h,002h,004h,008h,008h,008h,090h,08ch	; b736  ................
-	defb 088h,084h,082h,082h,080h,002h,002h,004h,008h,00ch,010h,01ch,020h,020h,000h,000h	; b746  ............  ..
-	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,0eeh,0e4h,000h,0e5h,00fh,0e5h	; b756  ................
-	defb 018h,0e5h,021h,0e5h,033h,0e5h,070h,0e5h,006h,053h,033h,0ffh,0ffh,0ffh,007h,0ffh	; b766  ..!.3.p..S3.....
-	defb 0ffh,004h,005h,006h,0ffh,0ffh,000h,001h,002h,003h,007h,062h,011h,000h,001h,002h	; b776  ...........b....
-	defb 003h,004h,005h,0ffh,0ffh,0ffh,007h,008h,009h,008h,061h,021h,0f0h,001h,002h,003h	; b786  ..........a!....
-	defb 004h,0f1h,008h,061h,011h,005h,006h,007h,008h,009h,00ah,009h,053h,013h,0ffh,0ffh	; b796  ...a........S...
-	defb 0ffh,0ffh,008h,0ffh,0ffh,003h,0ffh,007h,000h,001h,002h,005h,006h,00ah,0f2h,011h	; b7a6  ................
-	defb 000h,001h,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; b7b6  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,002h,003h,004h	; b7c6  ................
-	defb 005h,006h,007h,008h,009h,00ah,00bh,00ch,00dh,00eh,00fh,010h,011h,012h,013h,014h	; b7d6  ................
-	defb 015h,016h,017h,018h,019h,01ah,01bh,01ch,01dh,01eh,00bh,035h,025h,006h,004h,007h	; b7e6  ...........5%...
-	defb 005h,003h,0ffh,0ffh,002h,0ffh,0ffh,001h,0ffh,0ffh,000h,0ffh,000h,000h,000h,000h	; b7f6  ................
-	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,011h,000h,072h,004h	; b806  ..............r.
-	defb 020h,007h,070h,007h,062h,001h,007h,003h,000h,000h,055h,005h,037h,002h,033h,003h	; b816   .p.b.....U.7.3.
-	defb 061h,006h,024h,001h,047h,006h,014h,004h,077h,007h,000h,000h,011h,000h,072h,004h	; b826  a.$.G...w.....r.
-	defb 020h,007h,070h,007h,062h,001h,071h,003h,000h,000h,030h,000h,000h,002h,034h,004h	; b836   .p.b.q...0...4.
-	defb 054h,004h,030h,002h,013h,000h,033h,003h,077h,007h,000h,000h,011h,000h,072h,004h	; b846  T.0...3.w.....r.
-	defb 020h,007h,070h,007h,062h,001h,012h,002h,000h,000h,010h,001h,050h,004h,033h,003h	; b856   .p.b.......P.3.
-	defb 022h,002h,055h,006h,043h,004h,021h,002h,066h,006h,000h,000h,011h,000h,072h,004h	; b866  ".U.C.!.f.....r.
-	defb 020h,007h,070h,007h,062h,001h,004h,005h,000h,000h,010h,001h,050h,004h,033h,003h	; b876   .p.b.......P.3.
-	defb 022h,002h,055h,006h,043h,004h,021h,002h,066h,006h,000h,000h,011h,000h,072h,004h	; b886  ".U.C.!.f.....r.
-	defb 020h,007h,070h,007h,062h,001h,023h,002h,000h,000h,067h,006h,030h,002h,045h,004h	; b896   .p.b.#...g.0.E.
-	defb 042h,002h,003h,000h,042h,003h,032h,002h,077h,007h,000h,000h,011h,000h,072h,004h	; b8a6  B...B.2.w.....r.
-	defb 020h,007h,070h,007h,062h,001h,012h,002h,000h,000h,014h,000h,020h,002h,040h,007h	; b8b6   .p.b....... .@.
-	defb 055h,005h,016h,003h,042h,004h,001h,003h,077h,007h,000h,000h,011h,000h,072h,004h	; b8c6  U...B...w.....r.
-	defb 020h,007h,070h,007h,062h,001h,052h,004h,000h,000h,022h,002h,044h,004h,023h,003h	; b8d6   .p.b.R...".D.#.
-	defb 021h,002h,041h,002h,012h,001h,072h,006h,066h,006h,000h,000h,033h,003h,005h,005h	; b8e6  !.A...r.f...3...
-	defb 027h,005h,065h,005h,057h,006h,007h,007h,076h,006h,074h,004h,037h,005h,060h,004h	; b8f6  '.e.W...v.t.7.`.
-	defb 074h,003h,066h,006h,050h,004h,034h,004h,077h,007h,000h,000h,000h,000h,000h,000h	; b906  t.f.P.4.w.......
-	defb 000h,000h,000h,000h,040h,000h,030h,002h,000h,000h,073h,002h,061h,003h,070h,006h	; b916  ....@.0...s.a.p.
-	defb 075h,007h,065h,003h,050h,000h,033h,004h,077h,007h,000h,000h,000h,000h,010h,001h	; b926  u.e.P.3.w.......
-	defb 010h,002h,015h,004h,003h,002h,070h,007h,073h,004h,060h,004h,030h,002h,037h,006h	; b936  ......p.s.`.0.7.
-	defb 056h,005h,074h,005h,044h,004h,022h,002h,077h,007h,000h,000h,000h,000h,017h,005h	; b946  V.t.D.".w.......
-	defb 017h,005h,017h,005h,017h,005h,017h,005h,017h,005h,017h,005h,017h,005h,017h,005h	; b956  ................
-	defb 037h,006h,043h,003h,033h,003h,030h,005h,077h,007h,003h,000h,03ch,0e7h,003h,001h	; b966  7.C.3.0.w...<...
-	defb 0ach,0e7h,003h,002h,0cch,0e7h,003h,003h,0dah,0e7h,003h,004h,0e3h,0e7h,003h,005h	; b976  ................
-	defb 0fch,0e7h,004h,000h,000h,0e8h,003h,006h,027h,0e8h,003h,007h,02fh,0e8h,003h,008h	; b986  ........'.../...
-	defb 043h,0e8h,004h,001h,04fh,0e8h,004h,002h,0f8h,0ech,004h,003h,057h,0e8h,004h,004h	; b996  C...O.......W...
-	defb 05ch,0e8h,004h,005h,060h,0e8h,004h,006h,06ah,0e8h,004h,007h,06ah,0e8h,004h,008h	; b9a6  \...`...j...j...
-	defb 08ch,0e8h,004h,009h,01ch,0edh,001h,002h,003h,004h,001h,002h,009h,00ah,005h,006h	; b9b6  ................
-	defb 007h,008h,00bh,00ch,00dh,00eh,001h,002h,00fh,010h,001h,002h,011h,012h,001h,002h	; b9c6  ................
-	defb 013h,014h,015h,016h,00fh,010h,017h,018h,019h,01ah,01bh,01ch,01dh,01eh,01fh,020h	; b9d6  ...............
-	defb 021h,022h,023h,024h,025h,026h,027h,028h,029h,02ah,017h,018h,009h,00ah,02fh,030h	; b9e6  !"#$%&'()*..../0
-	defb 031h,032h,033h,034h,000h,000h,035h,036h,000h,000h,02bh,000h,000h,000h,02ch,000h	; b9f6  1234..56..+...,.
-	defb 000h,000h,02dh,000h,000h,000h,02eh,000h,000h,000h,037h,038h,039h,03ah,037h,038h	; ba06  ..-.......789:78
-	defb 031h,032h,037h,038h,03bh,03ch,03dh,000h,000h,000h,03eh,000h,000h,000h,03fh,000h	; ba16  1278;<=...>...?.
-	defb 000h,000h,040h,041h,042h,043h,001h,002h,003h,004h,000h,001h,002h,006h,007h,000h	; ba26  ..@ABC..........
-	defb 008h,00ah,00bh,00eh,00fh,008h,00ah,00bh,010h,011h,008h,00ah,00bh,012h,013h,009h	; ba36  ................
-	defb 00ch,00dh,014h,015h,005h,000h,001h,002h,003h,004h,005h,006h,007h,008h,001h,002h	; ba46  ................
-	defb 009h,00ah,00bh,000h,001h,002h,003h,001h,002h,004h,001h,002h,005h,001h,002h,003h	; ba56  ................
-	defb 004h,005h,006h,007h,008h,004h,005h,009h,00ah,00bh,00ch,00dh,009h,00ah,00bh,00eh	; ba66  ................
-	defb 00fh,009h,00ah,00bh,010h,011h,001h,002h,003h,004h,001h,002h,003h,006h,007h,00ah	; ba76  ................
-	defb 001h,002h,003h,004h,005h,00ah,001h,002h,003h,008h,009h,00ah,00bh,00ch,00dh,004h	; ba86  ................
-	defb 005h,00ah,000h,000h,000h,000h,000h,000h,00eh,00fh,000h,000h,000h,000h,010h,011h	; ba96  ................
-	defb 000h,001h,002h,003h,004h,005h,006h,003h,004h,001h,002h,003h,004h,001h,002h,005h	; baa6  ................
-	defb 006h,001h,002h,007h,008h,009h,00ah,000h,000h,001h,002h,005h,006h,001h,002h,003h	; bab6  ................
-	defb 004h,001h,002h,005h,006h,001h,002h,007h,008h,001h,002h,003h,004h,005h,006h,007h	; bac6  ................
-	defb 008h,001h,002h,003h,004h,005h,001h,002h,003h,004h,001h,002h,003h,004h,005h,006h	; bad6  ................
-	defb 007h,008h,009h,00ah,001h,001h,002h,002h,003h,004h,005h,006h,007h,008h,009h,00ah	; bae6  ................
-	defb 00bh,00ch,00dh,00eh,00fh,010h,011h,011h,012h,012h,013h,013h,014h,014h,015h,015h	; baf6  ................
-	defb 016h,017h,018h,019h,01ah,01ah,001h,002h,003h,004h,005h,005h,006h,006h,007h,007h	; bb06  ................
-	defb 008h,009h,00ah,00bh,00ch,00dh,00eh,00eh,00fh,00fh,010h,010h,011h,012h,013h,000h	; bb16  ................
-	defb 010h,010h,014h,014h,000h,000h,000h,000h,000h,000h,000h,000h,013h,014h,001h,007h	; bb26  ................
-	defb 005h,025h,01bh,000h,00ch,015h,010h,009h,00eh,025h,000h,000h,00ch,009h,006h,005h	; bb36  .%.......%......
-	defb 027h,028h,028h,028h,028h,028h,028h,029h,000h,000h,000h,000h,013h,003h,00fh,012h	; bb46  '(((((()........
-	defb 005h,025h,01bh,01bh,01bh,01bh,01bh,01bh,01bh,01bh,000h,000h,003h,015h,010h,000h	; bb56  .%..............
-	defb 027h,028h,028h,028h,028h,028h,028h,029h,000h,000h,000h,000h,000h,000h,000h,000h	; bb66  '(((((()........
-	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,02ah,02bh,000h,052h	; bb76  ............*+.R
-	defb 053h,052h,053h,000h,02ah,02bh,02ah,02bh,000h,000h,000h,000h,000h,02eh,025h,01bh	; bb86  SRS.*+*+......%.
-	defb 01bh,01bh,000h,000h,030h,025h,01bh,01bh,01bh,000h,000h,000h,02ch,02dh,000h,054h	; bb96  ....0%......,-.T
-	defb 055h,054h,055h,000h,02ch,02dh,02ch,02dh,000h,000h,000h,000h,000h,000h,000h,000h	; bba6  UTU.,-,-........
-	defb 000h,001h,001h,001h,011h,001h,011h,002h,012h,002h,022h,002h,022h,003h,023h,003h	; bbb6  ..........".".#.
-	defb 033h,003h,033h,004h,034h,004h,044h,004h,044h,005h,045h,005h,055h,005h,055h,006h	; bbc6  3.3.4.D.D.E.U.U.
-	defb 056h,006h,066h,006h,066h,007h,067h,007h,077h,007h,077h,007h,077h,007h,000h,000h	; bbd6  V.f.f.g.w.w.w...
-	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,017h,005h,017h,005h,017h,005h	; bbe6  ................
-	defb 017h,005h,017h,005h,017h,005h,017h,005h,017h,005h,017h,005h,017h,005h,017h,005h	; bbf6  ................
-	defb 017h,005h,017h,005h,017h,005h,017h,005h,017h,005h,027h,005h,017h,005h,017h,005h	; bc06  ..........'.....
-	defb 017h,005h,016h,005h,017h,005h,017h,005h,017h,005h,017h,005h,027h,005h,016h,005h	; bc16  ............'...
-	defb 017h,005h,017h,005h,016h,005h,017h,005h,017h,005h,017h,005h,016h,005h,036h,005h	; bc26  ..............6.
-	defb 016h,005h,017h,005h,017h,005h,015h,005h,017h,005h,017h,005h,017h,005h,016h,005h	; bc36  ................
-	defb 036h,005h,015h,005h,017h,005h,017h,005h,015h,005h,017h,005h,017h,005h,017h,005h	; bc46  6...............
-	defb 025h,005h,046h,005h,015h,005h,017h,005h,017h,005h,015h,004h,017h,005h,017h,005h	; bc56  %.F.............
-	defb 017h,005h,025h,005h,046h,005h,014h,005h,017h,005h,017h,005h,015h,004h,017h,005h	; bc66  ..%.F...........
-	defb 017h,005h,017h,005h,024h,005h,056h,005h,014h,005h,017h,005h,017h,005h,015h,003h	; bc76  ....$.V.........
-	defb 017h,005h,017h,005h,017h,005h,024h,005h,056h,005h,013h,005h,037h,005h,016h,005h	; bc86  ......$.V...7...
-	defb 022h,005h,017h,005h,017h,005h,017h,005h,034h,005h,056h,006h,023h,005h,036h,004h	; bc96  ".......4.V.#.6.
-	defb 016h,005h,022h,005h,017h,005h,016h,005h,017h,005h,034h,005h,066h,006h,023h,005h	; bca6  ..".......4.f.#.
-	defb 036h,003h,026h,004h,022h,004h,017h,005h,016h,005h,017h,005h,034h,005h,066h,007h	; bcb6  6.&.".......4.f.
-	defb 023h,005h,036h,003h,026h,004h,022h,003h,017h,005h,016h,005h,027h,005h,034h,005h	; bcc6  #.6.&.".....'.4.
-	defb 066h,007h,023h,004h,036h,003h,026h,004h,022h,003h,016h,005h,016h,005h,026h,005h	; bcd6  f.#.6.&.".....&.
-	defb 034h,005h,066h,007h,023h,004h,036h,003h,026h,003h,022h,003h,016h,005h,016h,004h	; bce6  4.f.#.6.&.".....
-	defb 025h,005h,034h,005h,066h,007h,023h,004h,036h,003h,026h,002h,021h,003h,016h,005h	; bcf6  %.4.f.#.6.&.!...
-	defb 016h,004h,024h,005h,034h,005h,066h,007h,023h,004h,036h,003h,026h,001h,021h,003h	; bd06  ..$.4.f.#.6.&.!.
-	defb 016h,005h,016h,004h,023h,005h,034h,005h,066h,007h,023h,004h,036h,003h,026h,001h	; bd16  ....#.4.f.#.6.&.
-	defb 020h,003h,016h,005h,016h,004h,022h,005h,034h,005h,066h,007h,023h,004h,036h,003h	; bd26   .....".4.f.#.6.
-	defb 026h,001h,020h,003h,016h,005h,016h,004h,021h,005h,034h,005h,066h,007h,023h,004h	; bd36  &. .....!.4.f.#.
-	defb 036h,003h,026h,001h,020h,003h,016h,005h,016h,004h,021h,005h,034h,005h,066h,007h	; bd46  6.&. .....!.4.f.
-	defb 023h,004h,000h,000h,000h,000h,000h,000h,000h,000h,014h,00fh,008h,00fh,000h,003h	; bd56  #...............
-	defb 009h,00eh,005h,006h,009h,00ch,005h,025h,013h,00fh,006h,014h,000h,00ch,009h,002h	; bd66  .......%........
-	defb 012h,001h,012h,019h,000h,000h,000h,000h,000h,000h,010h,012h,005h,013h,005h,00eh	; bd76  ................
-	defb 014h,013h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bd86  ................
-	defb 000h,000h,010h,00ch,005h,001h,013h,005h,000h,007h,001h,00dh,005h,000h,013h,005h	; bd96  ................
-	defb 00ch,005h,003h,014h,000h,000h,000h,000h,000h,000h,007h,001h,00dh,005h,000h,013h	; bda6  ................
-	defb 014h,001h,012h,014h,000h,000h,000h,000h,000h,000h,010h,001h,013h,013h,000h,017h	; bdb6  ................
-	defb 00fh,012h,004h,000h,013h,014h,001h,012h,014h,000h,007h,001h,00dh,005h,000h,00fh	; bdc6  ................
-	defb 016h,005h,012h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bdd6  ................
-	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,041h,048h,04fh,000h,000h,000h	; bde6  ..........AHO...
-	defb 000h,000h,000h,000h,042h,041h,04bh,041h,000h,000h,000h,000h,000h,000h,053h,051h	; bdf6  ....BAKA......SQ
-	defb 052h,041h,049h,051h,04fh,04dh,047h,04fh,059h,050h,04ah,050h,04dh,050h,050h,04dh	; be06  RAIQOMGOYPJPMPPM
-	defb 052h,000h,053h,051h,052h,050h,04dh,052h,047h,04fh,000h,000h,053h,051h,052h,059h	; be16  R.SQRPMRGO..SQRY
-	defb 045h,050h,047h,04fh,000h,000h,053h,051h,052h,059h,04ah,054h,052h,052h,047h,04fh	; be26  EPGO..SQRYJTRRGO
-	defb 053h,051h,052h,047h,050h,049h,054h,047h,04fh,000h,053h,051h,052h,047h,04fh,042h	; be36  SQRGPITGO.SQRGOB
-	defb 052h,047h,04fh,000h,053h,051h,052h,044h,04fh,043h,047h,04fh,000h,000h,053h,051h	; be46  RGO.SQRDOCGO..SQ
-	defb 052h,044h,052h,042h,052h,04dh,047h,04fh,010h,001h,013h,013h,000h,017h,00fh,012h	; be56  RDRBRMGO........
-	defb 004h,000h,025h,000h,000h,000h,000h,000h,000h,000h,001h,003h,008h,000h,004h,002h	; be66  ..%.............
-	defb 005h,007h,006h,000h,006h,001h,008h,000h,002h,004h,003h,007h,005h,000h,002h,005h	; be76  ................
-	defb 008h,004h,006h,000h,001h,007h,000h,003h,004h,000h,008h,001h,005h,002h,006h,007h	; be86  ................
-	defb 003h,000h,000h,006h,008h,002h,003h,004h,000h,007h,001h,005h,005h,002h,008h,003h	; be96  ................
-	defb 000h,004h,000h,007h,006h,001h,006h,004h,008h,005h,001h,003h,002h,007h,000h,000h	; bea6  ................
-	defb 000h,000h,010h,001h,013h,013h,000h,017h,00fh,012h,004h,000h,025h,000h,000h,000h	; beb6  ............%...
-	defb 000h,000h,001h,006h,002h,006h,002h,003h,003h,001h,003h,081h,002h,083h,002h,086h	; bec6  ................
-	defb 001h,086h,001h,086h,002h,086h,002h,083h,003h,081h,003h,001h,002h,003h,002h,006h	; bed6  ................
-	defb 001h,006h,048h,043h,044h,045h,025h,046h,044h,047h,049h,014h,00dh,013h,049h,019h	; bee6  ..HCDE%FDGI...I.
-	defb 014h,016h,049h,00eh,014h,016h,000h,000h,000h,000h,008h,009h,000h,013h,003h,00fh	; bef6  ..I.............
-	defb 012h,005h,000h,025h,000h,000h,000h,000h,000h,000h,012h,012h,000h,001h,012h,00ah	; bf06  ...%............
-	defb 00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh	; bf16  ................
-	defb 00bh,00bh,00bh,00bh,00bh,00bh,00ch,012h,012h,012h,012h,012h,002h,003h,004h,00dh	; bf26  ................
-	defb 012h,012h,012h,012h,012h,012h,012h,012h,012h,012h,012h,012h,012h,012h,012h,012h	; bf36  ................
-	defb 012h,012h,012h,012h,012h,012h,00eh,012h,012h,012h,012h,012h,005h,006h,007h,00fh	; bf46  ................
-	defb 010h,010h,010h,010h,010h,010h,010h,010h,010h,010h,010h,010h,010h,010h,010h,010h	; bf56  ................
-	defb 010h,010h,010h,010h,010h,010h,011h,012h,012h,012h,012h,012h,008h,009h,0ffh,0c2h	; bf66  ................
-	defb 000h,000h,00dh,00eh,00fh,010h,011h,012h,013h,014h,015h,016h,017h,018h,00dh,00eh	; bf76  ................
-	defb 00fh,010h,011h,012h,013h,014h,019h,01ah,01bh,01ch,001h,002h,003h,004h,005h,006h	; bf86  ................
-	defb 007h,008h,009h,00ah,00bh,00ch,001h,002h,003h,004h,005h,006h,000h,000h,000h,000h	; bf96  ................
-	defb 000h,000h,000h,000h,000h,000h,036h,003h,026h,001h,020h,003h,016h,005h,016h,004h	; bfa6  ......6.&. .....
-	defb 021h,005h,034h,005h,066h,007h,023h,004h,037h,006h,043h,003h,033h,003h,030h,005h	; bfb6  !.4.f.#.7.C.3.0.
-	defb 077h,007h,0cdh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bfc6  w...............
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bfd6  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bfe6  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bff6  ..........
+
+; ----------------------------------------------------------------------
+; DATOS losetas_EC90_resto: 10 bytes detras de la ultima loseta entera, hasta
+;   la copia de RAM: medio dibujo que p00:4559 solo leeria con un numero de
+;   loseta que no aparece en EC90
+;   0xb6f6..0xb700  (10 bytes)
+DATA_losetas_EC90_resto:
+	defb 07bh,009h,066h,000h,024h,099h,055h,002h,05fh,055h	; b6f6  {.f.$.U._U
+
+; ----------------------------------------------------------------------
+; DATOS ram_E480: [RAM E480-E488, copia de p00:45E3] Cuatro palabras:
+;   p01:6894, 689D, 68D2 y 68DB ponen una en HL
+;   0xb700..0xb708  (8 bytes)
+DATA_ram_E480:
+	defb 085h,080h,006h,000h,086h,080h,005h,000h	; b700  ........
+
+; ----------------------------------------------------------------------
+; DATOS ram_E488: [RAM E488-E490, copia de p00:45E3] Ocho bytes indexados 0-7
+;   (p01:6FF0: E1AC & 7; p01:6CCD y 6FE6) a E1BF
+;   0xb708..0xb710  (8 bytes)
+DATA_ram_E488:
+	defb 002h,002h,001h,001h,003h,003h,001h,001h	; b708  ........
+
+; ----------------------------------------------------------------------
+; DATOS ram_E490: [RAM E490-E494, copia de p00:45E3] Cuatro bytes que indexa
+;   p01:6DBE
+;   0xb710..0xb714  (4 bytes)
+DATA_ram_E490:
+	defb 00ah,00bh,00ch,00ch	; b710
+
+; ----------------------------------------------------------------------
+; DATOS ram_E494: [RAM E494-E49B, copia de p00:45E3] Un byte por fase: la
+;   habitacion que p01:6B30 compara con DAB9
+;   0xb714..0xb71b  (7 bytes)
+DATA_ram_E494:
+	defb 007h,009h,004h,002h,008h,0ffh,007h	; b714
+
+; ----------------------------------------------------------------------
+; DATOS ram_E49B: [RAM E49B-E4A9, copia de p00:45E3] Dos bytes por fase
+;   (p01:6B43, (fase-1)*2): el primero se compara con C22D
+;   0xb71b..0xb729  (14 bytes)
+DATA_ram_E49B:
+	defb 018h,058h,08ch,0ach,058h,074h,008h,028h,0a8h,0c0h,000h,0ffh,008h,058h	; b71b  .X..Xt.(.....X
+
+; ----------------------------------------------------------------------
+; DATOS ceros_E4A9: [RAM E4A9-E4B0, copia de p00:45E3] Ceros entre dos tablas;
+;   ninguna rutina los lee (las de al lado tienen su tamano medido)
+;   0xb729..0xb730  (7 bytes)
+DATA_ceros_E4A9:
+	defb 000h,000h,000h,000h,000h,000h,000h	; b729
+
+; ----------------------------------------------------------------------
+; DATOS ram_E4B0: [RAM E4B0-E4B4, copia de p00:45E3] Cuatro bytes indexados
+;   con un contador & 3 (p01:7A25, p02:8A83)
+;   0xb730..0xb734  (4 bytes)
+DATA_ram_E4B0:
+	defb 000h,001h,000h,002h	; b730
+
+; ----------------------------------------------------------------------
+; DATOS ram_E4B4: [RAM E4B4-E4C4, copia de p00:45E3] Dieciseis bytes que
+;   p02:8A21 recorre con E215 (0-0F)
+;   0xb734..0xb744  (16 bytes)
+DATA_ram_E4B4:
+	defb 0a0h,0a0h,09ch,090h,08ch,088h,084h,082h,082h,000h,002h,002h,004h,008h,008h,008h	; b734  ................
+
+; ----------------------------------------------------------------------
+; DATOS ram_E4C4: [RAM E4C4-E4D4, copia de p00:45E3] Dieciseis bytes que
+;   p02:8B00 recorre con E215 (hasta 10h)
+;   0xb744..0xb754  (16 bytes)
+DATA_ram_E4C4:
+	defb 090h,08ch,088h,084h,082h,082h,080h,002h,002h,004h,008h,00ch,010h,01ch,020h,020h	; b744  ..............
+
+; ----------------------------------------------------------------------
+; DATOS ceros_E4D4: [RAM E4D4-E4E0, copia de p00:45E3] Ceros entre dos tablas;
+;   ninguna rutina los lee (las de al lado tienen su tamano medido)
+;   0xb754..0xb760  (12 bytes)
+DATA_ceros_E4D4:
+	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; b754  ............
+
+; ----------------------------------------------------------------------
+; DATOS fases_punteros: [RAM E4E0-E4EE, copia de p00:45E3] Las fichas de las 7
+;   fases (p00:4E92, (fase-1)*2; tools/formatos.py fase)
+;   0xb760..0xb76e  (14 bytes)
+DATA_fases_punteros:
+	defb 0eeh,0e4h,000h,0e5h,00fh,0e5h,018h,0e5h,021h,0e5h,033h,0e5h,070h,0e5h	; b760  ........!.3.p.
+
+; ----------------------------------------------------------------------
+; DATOS fases_fichas: [RAM E4EE-E582, copia de p00:45E3] Fichas de las 7
+;   fases: banco, columnas/filas, salida y rejilla de habitaciones (p00:4E9B)
+;   0xb76e..0xb802  (148 bytes)
+DATA_fases_fichas:
+	defb 006h,053h,033h,0ffh,0ffh,0ffh,007h,0ffh,0ffh,004h,005h,006h,0ffh,0ffh,000h,001h	; b76e  .S3.............
+	defb 002h,003h,007h,062h,011h,000h,001h,002h,003h,004h,005h,0ffh,0ffh,0ffh,007h,008h	; b77e  ...b............
+	defb 009h,008h,061h,021h,0f0h,001h,002h,003h,004h,0f1h,008h,061h,011h,005h,006h,007h	; b78e  ..a!.......a....
+	defb 008h,009h,00ah,009h,053h,013h,0ffh,0ffh,0ffh,0ffh,008h,0ffh,0ffh,003h,0ffh,007h	; b79e  ....S...........
+	defb 000h,001h,002h,005h,006h,00ah,0f2h,011h,000h,001h,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; b7ae  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; b7be  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,002h,003h,004h,005h,006h,007h,008h,009h,00ah,00bh,00ch	; b7ce  ................
+	defb 00dh,00eh,00fh,010h,011h,012h,013h,014h,015h,016h,017h,018h,019h,01ah,01bh,01ch	; b7de  ................
+	defb 01dh,01eh,00bh,035h,025h,006h,004h,007h,005h,003h,0ffh,0ffh,002h,0ffh,0ffh,001h	; b7ee  ...5%...........
+	defb 0ffh,0ffh,000h,0ffh	; b7fe
+
+; ----------------------------------------------------------------------
+; DATOS ceros_E582: [RAM E582-E590, copia de p00:45E3] Ceros entre dos tablas;
+;   ninguna rutina los lee (las de al lado tienen su tamano medido)
+;   0xb802..0xb810  (14 bytes)
+DATA_ceros_E582:
+	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; b802  ..............
+
+; ----------------------------------------------------------------------
+; DATOS paletas_fase: [RAM E590-E670, copia de p00:45E3] Paletas de las 7
+;   fases, 16 colores RB,G (p00:4E78 y p01:671D: E590+32*(fase-1))
+;   0xb810..0xb8f0  (224 bytes)
+DATA_paletas_fase:
+	defb 000h,000h,011h,000h,072h,004h,020h,007h,070h,007h,062h,001h,007h,003h,000h,000h	; b810  ....r. .p.b.....
+	defb 055h,005h,037h,002h,033h,003h,061h,006h,024h,001h,047h,006h,014h,004h,077h,007h	; b820  U.7.3.a.$.G...w.
+	defb 000h,000h,011h,000h,072h,004h,020h,007h,070h,007h,062h,001h,071h,003h,000h,000h	; b830  ....r. .p.b.q...
+	defb 030h,000h,000h,002h,034h,004h,054h,004h,030h,002h,013h,000h,033h,003h,077h,007h	; b840  0...4.T.0...3.w.
+	defb 000h,000h,011h,000h,072h,004h,020h,007h,070h,007h,062h,001h,012h,002h,000h,000h	; b850  ....r. .p.b.....
+	defb 010h,001h,050h,004h,033h,003h,022h,002h,055h,006h,043h,004h,021h,002h,066h,006h	; b860  ..P.3.".U.C.!.f.
+	defb 000h,000h,011h,000h,072h,004h,020h,007h,070h,007h,062h,001h,004h,005h,000h,000h	; b870  ....r. .p.b.....
+	defb 010h,001h,050h,004h,033h,003h,022h,002h,055h,006h,043h,004h,021h,002h,066h,006h	; b880  ..P.3.".U.C.!.f.
+	defb 000h,000h,011h,000h,072h,004h,020h,007h,070h,007h,062h,001h,023h,002h,000h,000h	; b890  ....r. .p.b.#...
+	defb 067h,006h,030h,002h,045h,004h,042h,002h,003h,000h,042h,003h,032h,002h,077h,007h	; b8a0  g.0.E.B...B.2.w.
+	defb 000h,000h,011h,000h,072h,004h,020h,007h,070h,007h,062h,001h,012h,002h,000h,000h	; b8b0  ....r. .p.b.....
+	defb 014h,000h,020h,002h,040h,007h,055h,005h,016h,003h,042h,004h,001h,003h,077h,007h	; b8c0  .. .@.U...B...w.
+	defb 000h,000h,011h,000h,072h,004h,020h,007h,070h,007h,062h,001h,052h,004h,000h,000h	; b8d0  ....r. .p.b.R...
+	defb 022h,002h,044h,004h,023h,003h,021h,002h,041h,002h,012h,001h,072h,006h,066h,006h	; b8e0  ".D.#.!.A...r.f.
+
+; ----------------------------------------------------------------------
+; DATOS paletas_imagenes: [RAM E670-E6F0, copia de p00:45E3] Paletas de las
+;   imagenes: E670 la 0, E690 la 1, E6B0 las 3-8, E6D0 la 2 (p00:55B5-55C4)
+;   0xb8f0..0xb970  (128 bytes)
+DATA_paletas_imagenes:
+	defb 000h,000h,033h,003h,005h,005h,027h,005h,065h,005h,057h,006h,007h,007h,076h,006h	; b8f0  ..3...'.e.W...v.
+	defb 074h,004h,037h,005h,060h,004h,074h,003h,066h,006h,050h,004h,034h,004h,077h,007h	; b900  t.7.`.t.f.P.4.w.
+	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,040h,000h,030h,002h,000h,000h	; b910  ..........@.0...
+	defb 073h,002h,061h,003h,070h,006h,075h,007h,065h,003h,050h,000h,033h,004h,077h,007h	; b920  s.a.p.u.e.P.3.w.
+	defb 000h,000h,000h,000h,010h,001h,010h,002h,015h,004h,003h,002h,070h,007h,073h,004h	; b930  ............p.s.
+	defb 060h,004h,030h,002h,037h,006h,056h,005h,074h,005h,044h,004h,022h,002h,077h,007h	; b940  `.0.7.V.t.D.".w.
+	defb 000h,000h,000h,000h,017h,005h,017h,005h,017h,005h,017h,005h,017h,005h,017h,005h	; b950  ................
+	defb 017h,005h,017h,005h,017h,005h,037h,006h,043h,003h,033h,003h,030h,005h,077h,007h	; b960  ......7.C.3.0.w.
+
+; ----------------------------------------------------------------------
+; DATOS juegos_sprites: [RAM E6F0-E73C, copia de p00:45E3] Los 19 juegos de
+;   sprites: banco, indice del directorio, puntero a su lista de cuadros
+;   (p00:4AD1, p00:4C10)
+;   0xb970..0xb9bc  (76 bytes)
+DATA_juegos_sprites:
+	defb 003h,000h,03ch,0e7h,003h,001h,0ach,0e7h,003h,002h,0cch,0e7h,003h,003h,0dah,0e7h	; b970  ..<.............
+	defb 003h,004h,0e3h,0e7h,003h,005h,0fch,0e7h,004h,000h,000h,0e8h,003h,006h,027h,0e8h	; b980  ..............'.
+	defb 003h,007h,02fh,0e8h,003h,008h,043h,0e8h,004h,001h,04fh,0e8h,004h,002h,0f8h,0ech	; b990  ../...C...O.....
+	defb 004h,003h,057h,0e8h,004h,004h,05ch,0e8h,004h,005h,060h,0e8h,004h,006h,06ah,0e8h	; b9a0  ..W...\...`...j.
+	defb 004h,007h,06ah,0e8h,004h,008h,08ch,0e8h,004h,009h,01ch,0edh	; b9b0  ..j.........
+
+; ----------------------------------------------------------------------
+; DATOS cuadros_sprites: [RAM E73C-E8B0, copia de p00:45E3] Listas de cuadros
+;   de los juegos de sprites: los numeros de patron de cada cuadro (p00:4B5E),
+;   desde los punteros de E6F0
+;   0xb9bc..0xbb30  (372 bytes)
+DATA_cuadros_sprites:
+	defb 001h,002h,003h,004h,001h,002h,009h,00ah,005h,006h,007h,008h,00bh,00ch,00dh,00eh	; b9bc  ................
+	defb 001h,002h,00fh,010h,001h,002h,011h,012h,001h,002h,013h,014h,015h,016h,00fh,010h	; b9cc  ................
+	defb 017h,018h,019h,01ah,01bh,01ch,01dh,01eh,01fh,020h,021h,022h,023h,024h,025h,026h	; b9dc  ......... !"#$%&
+	defb 027h,028h,029h,02ah,017h,018h,009h,00ah,02fh,030h,031h,032h,033h,034h,000h,000h	; b9ec  '()*..../01234..
+	defb 035h,036h,000h,000h,02bh,000h,000h,000h,02ch,000h,000h,000h,02dh,000h,000h,000h	; b9fc  56..+...,...-...
+	defb 02eh,000h,000h,000h,037h,038h,039h,03ah,037h,038h,031h,032h,037h,038h,03bh,03ch	; ba0c  ....789:781278;<
+	defb 03dh,000h,000h,000h,03eh,000h,000h,000h,03fh,000h,000h,000h,040h,041h,042h,043h	; ba1c  =...>...?...@ABC
+	defb 001h,002h,003h,004h,000h,001h,002h,006h,007h,000h,008h,00ah,00bh,00eh,00fh,008h	; ba2c  ................
+	defb 00ah,00bh,010h,011h,008h,00ah,00bh,012h,013h,009h,00ch,00dh,014h,015h,005h,000h	; ba3c  ................
+	defb 001h,002h,003h,004h,005h,006h,007h,008h,001h,002h,009h,00ah,00bh,000h,001h,002h	; ba4c  ................
+	defb 003h,001h,002h,004h,001h,002h,005h,001h,002h,003h,004h,005h,006h,007h,008h,004h	; ba5c  ................
+	defb 005h,009h,00ah,00bh,00ch,00dh,009h,00ah,00bh,00eh,00fh,009h,00ah,00bh,010h,011h	; ba6c  ................
+	defb 001h,002h,003h,004h,001h,002h,003h,006h,007h,00ah,001h,002h,003h,004h,005h,00ah	; ba7c  ................
+	defb 001h,002h,003h,008h,009h,00ah,00bh,00ch,00dh,004h,005h,00ah,000h,000h,000h,000h	; ba8c  ................
+	defb 000h,000h,00eh,00fh,000h,000h,000h,000h,010h,011h,000h,001h,002h,003h,004h,005h	; ba9c  ................
+	defb 006h,003h,004h,001h,002h,003h,004h,001h,002h,005h,006h,001h,002h,007h,008h,009h	; baac  ................
+	defb 00ah,000h,000h,001h,002h,005h,006h,001h,002h,003h,004h,001h,002h,005h,006h,001h	; babc  ................
+	defb 002h,007h,008h,001h,002h,003h,004h,005h,006h,007h,008h,001h,002h,003h,004h,005h	; bacc  ................
+	defb 001h,002h,003h,004h,001h,002h,003h,004h,005h,006h,007h,008h,009h,00ah,001h,001h	; badc  ................
+	defb 002h,002h,003h,004h,005h,006h,007h,008h,009h,00ah,00bh,00ch,00dh,00eh,00fh,010h	; baec  ................
+	defb 011h,011h,012h,012h,013h,013h,014h,014h,015h,015h,016h,017h,018h,019h,01ah,01ah	; bafc  ................
+	defb 001h,002h,003h,004h,005h,005h,006h,006h,007h,007h,008h,009h,00ah,00bh,00ch,00dh	; bb0c  ................
+	defb 00eh,00eh,00fh,00fh,010h,010h,011h,012h,013h,000h,010h,010h,014h,014h,000h,000h	; bb1c  ................
+	defb 000h,000h,000h,000h	; bb2c
+
+; ----------------------------------------------------------------------
+; DATOS marcador_E8B0: [RAM E8B0-E930, copia de p00:45E3] El marcador: 32x4
+;   losetas (STAGE, LUPIN, LIFE, SCORE, CUP...) que p00:46E3 pinta
+;   0xbb30..0xbbb0  (128 bytes)
+DATA_marcador_E8B0:
+	defb 000h,000h,013h,014h,001h,007h,005h,025h,01bh,000h,00ch,015h,010h,009h,00eh,025h	; bb30  .......%.......%
+	defb 000h,000h,00ch,009h,006h,005h,027h,028h,028h,028h,028h,028h,028h,029h,000h,000h	; bb40  ......'(((((()..
+	defb 000h,000h,013h,003h,00fh,012h,005h,025h,01bh,01bh,01bh,01bh,01bh,01bh,01bh,01bh	; bb50  .......%........
+	defb 000h,000h,003h,015h,010h,000h,027h,028h,028h,028h,028h,028h,028h,029h,000h,000h	; bb60  ......'(((((()..
+	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bb70  ................
+	defb 000h,000h,02ah,02bh,000h,052h,053h,052h,053h,000h,02ah,02bh,02ah,02bh,000h,000h	; bb80  ..*+.RSRS.*+*+..
+	defb 000h,000h,000h,02eh,025h,01bh,01bh,01bh,000h,000h,030h,025h,01bh,01bh,01bh,000h	; bb90  ....%.....0%....
+	defb 000h,000h,02ch,02dh,000h,054h,055h,054h,055h,000h,02ch,02dh,02ch,02dh,000h,000h	; bba0  ..,-.TUTU.,-,-..
+
+; ----------------------------------------------------------------------
+; DATOS fundido_titulo: [RAM E930-E960, copia de p00:45E3] 24 colores (RB,G)
+;   del fundido del logo: p00:4985 coge el (E1BF-1), con tope 18h
+;   0xbbb0..0xbbe0  (48 bytes)
+DATA_fundido_titulo:
+	defb 000h,000h,000h,000h,000h,000h,000h,001h,001h,001h,011h,001h,011h,002h,012h,002h	; bbb0  ................
+	defb 022h,002h,022h,003h,023h,003h,033h,003h,033h,004h,034h,004h,044h,004h,044h,005h	; bbc0  ".".#.3.3.4.D.D.
+	defb 045h,005h,055h,005h,055h,006h,056h,006h,066h,006h,066h,007h,067h,007h,077h,007h	; bbd0  E.U.U.V.f.f.g.w.
+
+; ----------------------------------------------------------------------
+; DATOS fundido_titulo_mas: [RAM E960-E964, copia de p00:45E3] Dos colores mas
+;   como los de E930 (77 07): el tope de 18h de p00:497A no deja leerlos
+;   0xbbe0..0xbbe4  (4 bytes)
+DATA_fundido_titulo_mas:
+	defb 077h,007h,077h,007h	; bbe0
+
+; ----------------------------------------------------------------------
+; DATOS ceros_E964: [RAM E964-E970, copia de p00:45E3] Ceros entre dos tablas;
+;   ninguna rutina los lee (las de al lado tienen su tamano medido)
+;   0xbbe4..0xbbf0  (12 bytes)
+DATA_ceros_E964:
+	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bbe4  ............
+
+; ----------------------------------------------------------------------
+; DATOS paletas_E970: [RAM E970-EAD8, copia de p00:45E3] 20 pasos de 9 colores
+;   (18 bytes): p01:627F los pone uno a uno (p01:62DB, colores 2-10)
+;   0xbbf0..0xbd58  (360 bytes)
+DATA_paletas_E970:
+	defb 017h,005h,017h,005h,017h,005h,017h,005h,017h,005h,017h,005h,017h,005h,017h,005h	; bbf0  ................
+	defb 017h,005h,017h,005h,017h,005h,017h,005h,017h,005h,017h,005h,017h,005h,017h,005h	; bc00  ................
+	defb 027h,005h,017h,005h,017h,005h,017h,005h,016h,005h,017h,005h,017h,005h,017h,005h	; bc10  '...............
+	defb 017h,005h,027h,005h,016h,005h,017h,005h,017h,005h,016h,005h,017h,005h,017h,005h	; bc20  ..'.............
+	defb 017h,005h,016h,005h,036h,005h,016h,005h,017h,005h,017h,005h,015h,005h,017h,005h	; bc30  ....6...........
+	defb 017h,005h,017h,005h,016h,005h,036h,005h,015h,005h,017h,005h,017h,005h,015h,005h	; bc40  ......6.........
+	defb 017h,005h,017h,005h,017h,005h,025h,005h,046h,005h,015h,005h,017h,005h,017h,005h	; bc50  ......%.F.......
+	defb 015h,004h,017h,005h,017h,005h,017h,005h,025h,005h,046h,005h,014h,005h,017h,005h	; bc60  ........%.F.....
+	defb 017h,005h,015h,004h,017h,005h,017h,005h,017h,005h,024h,005h,056h,005h,014h,005h	; bc70  ..........$.V...
+	defb 017h,005h,017h,005h,015h,003h,017h,005h,017h,005h,017h,005h,024h,005h,056h,005h	; bc80  ............$.V.
+	defb 013h,005h,037h,005h,016h,005h,022h,005h,017h,005h,017h,005h,017h,005h,034h,005h	; bc90  ..7...".......4.
+	defb 056h,006h,023h,005h,036h,004h,016h,005h,022h,005h,017h,005h,016h,005h,017h,005h	; bca0  V.#.6...".......
+	defb 034h,005h,066h,006h,023h,005h,036h,003h,026h,004h,022h,004h,017h,005h,016h,005h	; bcb0  4.f.#.6.&.".....
+	defb 017h,005h,034h,005h,066h,007h,023h,005h,036h,003h,026h,004h,022h,003h,017h,005h	; bcc0  ..4.f.#.6.&."...
+	defb 016h,005h,027h,005h,034h,005h,066h,007h,023h,004h,036h,003h,026h,004h,022h,003h	; bcd0  ..'.4.f.#.6.&.".
+	defb 016h,005h,016h,005h,026h,005h,034h,005h,066h,007h,023h,004h,036h,003h,026h,003h	; bce0  ....&.4.f.#.6.&.
+	defb 022h,003h,016h,005h,016h,004h,025h,005h,034h,005h,066h,007h,023h,004h,036h,003h	; bcf0  ".....%.4.f.#.6.
+	defb 026h,002h,021h,003h,016h,005h,016h,004h,024h,005h,034h,005h,066h,007h,023h,004h	; bd00  &.!.....$.4.f.#.
+	defb 036h,003h,026h,001h,021h,003h,016h,005h,016h,004h,023h,005h,034h,005h,066h,007h	; bd10  6.&.!.....#.4.f.
+	defb 023h,004h,036h,003h,026h,001h,020h,003h,016h,005h,016h,004h,022h,005h,034h,005h	; bd20  #.6.&. .....".4.
+	defb 066h,007h,023h,004h,036h,003h,026h,001h,020h,003h,016h,005h,016h,004h,021h,005h	; bd30  f.#.6.&. .....!.
+	defb 034h,005h,066h,007h,023h,004h,036h,003h,026h,001h,020h,003h,016h,005h,016h,004h	; bd40  4.f.#.6.&. .....
+	defb 021h,005h,034h,005h,066h,007h,023h,004h	; bd50  !.4.f.#.
+
+; ----------------------------------------------------------------------
+; DATOS ceros_EAD8: [RAM EAD8-EAE0, copia de p00:45E3] Ceros entre dos tablas;
+;   ninguna rutina los lee (las de al lado tienen su tamano medido)
+;   0xbd58..0xbd60  (8 bytes)
+DATA_ceros_EAD8:
+	defb 000h,000h,000h,000h,000h,000h,000h,000h	; bd58  ........
+
+; ----------------------------------------------------------------------
+; DATOS texto_toho: [RAM EAE0-EAFA, copia de p00:45E3] Texto "TOHO
+;   CINEFILE-SOFT LIBRARY" (26 losetas, p00:5DFE)
+;   0xbd60..0xbd7a  (26 bytes)
+DATA_texto_toho:
+	defb 014h,00fh,008h,00fh,000h,003h,009h,00eh,005h,006h,009h,00ch,005h,025h,013h,00fh	; bd60  .............%..
+	defb 006h,014h,000h,00ch,009h,002h,012h,001h,012h,019h	; bd70  ..........
+
+; ----------------------------------------------------------------------
+; DATOS ceros_EAFA: [RAM EAFA-EB00, copia de p00:45E3] Ceros entre dos tablas;
+;   ninguna rutina los lee (las de al lado tienen su tamano medido)
+;   0xbd7a..0xbd80  (6 bytes)
+DATA_ceros_EAFA:
+	defb 000h,000h,000h,000h,000h,000h	; bd7a
+
+; ----------------------------------------------------------------------
+; DATOS texto_presents: [RAM EB00-EB08, copia de p00:45E3] Texto "PRESENTS"
+;   (p00:5E09)
+;   0xbd80..0xbd88  (8 bytes)
+DATA_texto_presents:
+	defb 010h,012h,005h,013h,005h,00eh,014h,013h	; bd80  ........
+
+; ----------------------------------------------------------------------
+; DATOS ceros_EB08: [RAM EB08-EB18, copia de p00:45E3] Ceros entre dos tablas;
+;   ninguna rutina los lee (las de al lado tienen su tamano medido)
+;   0xbd88..0xbd98  (16 bytes)
+DATA_ceros_EB08:
+	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bd88  ................
+
+; ----------------------------------------------------------------------
+; DATOS texto_select: [RAM EB18-EB2A, copia de p00:45E3] Texto "PLEASE GAME
+;   SELECT" (p00:5E70)
+;   0xbd98..0xbdaa  (18 bytes)
+DATA_texto_select:
+	defb 010h,00ch,005h,001h,013h,005h,000h,007h,001h,00dh,005h,000h,013h,005h,00ch,005h	; bd98  ................
+	defb 003h,014h	; bda8
+
+; ----------------------------------------------------------------------
+; DATOS ceros_EB2A: [RAM EB2A-EB30, copia de p00:45E3] Ceros entre dos tablas;
+;   ninguna rutina los lee (las de al lado tienen su tamano medido)
+;   0xbdaa..0xbdb0  (6 bytes)
+DATA_ceros_EB2A:
+	defb 000h,000h,000h,000h,000h,000h	; bdaa
+
+; ----------------------------------------------------------------------
+; DATOS texto_start: [RAM EB30-EB3A, copia de p00:45E3] Texto "GAME START"
+;   (p00:5E7B)
+;   0xbdb0..0xbdba  (10 bytes)
+DATA_texto_start:
+	defb 007h,001h,00dh,005h,000h,013h,014h,001h,012h,014h	; bdb0  ..........
+
+; ----------------------------------------------------------------------
+; DATOS ceros_EB3A: [RAM EB3A-EB40, copia de p00:45E3] Ceros entre dos tablas;
+;   ninguna rutina los lee (las de al lado tienen su tamano medido)
+;   0xbdba..0xbdc0  (6 bytes)
+DATA_ceros_EB3A:
+	defb 000h,000h,000h,000h,000h,000h	; bdba
+
+; ----------------------------------------------------------------------
+; DATOS texto_password: [RAM EB40-EB4F, copia de p00:45E3] Texto "PASS WORD
+;   START" (p00:5E86)
+;   0xbdc0..0xbdcf  (15 bytes)
+DATA_texto_password:
+	defb 010h,001h,013h,013h,000h,017h,00fh,012h,004h,000h,013h,014h,001h,012h,014h	; bdc0  ...............
+
+; ----------------------------------------------------------------------
+; DATOS ceros_EB4F: [RAM EB4F-EB50, copia de p00:45E3] Ceros entre dos tablas;
+;   ninguna rutina los lee (las de al lado tienen su tamano medido)
+;   0xbdcf..0xbdd0  (1 bytes)
+DATA_ceros_EB4F:
+	defb 000h	; bdcf
+
+; ----------------------------------------------------------------------
+; DATOS texto_gameover: [RAM EB50-EB59, copia de p00:45E3] Texto "GAME OVER"
+;   (p01:6179)
+;   0xbdd0..0xbdd9  (9 bytes)
+DATA_texto_gameover:
+	defb 007h,001h,00dh,005h,000h,00fh,016h,005h,012h	; bdd0  .........
+
+; ----------------------------------------------------------------------
+; DATOS ceros_EB59: [RAM EB59-EB70, copia de p00:45E3] Ceros entre dos tablas;
+;   ninguna rutina los lee (las de al lado tienen su tamano medido)
+;   0xbdd9..0xbdf0  (23 bytes)
+DATA_ceros_EB59:
+	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bdd9  ................
+	defb 000h,000h,000h,000h,000h,000h,000h	; bde9
+
+; ----------------------------------------------------------------------
+; DATOS contrasenas: [RAM EB70-EBDE, copia de p00:45E3] Las 11 contrasenas, 10
+;   bytes ASCII acabados en 0 (p01:63E6): AHO y BAKA reinician (p01:6438 `jp
+;   0000h`), SQRAIQOMGO pone E1A7 (vidas sin fin, p00:41D4), YPJPMPPMR pone
+;   E1A6, y SQRPMRGO ... SQRDRBRMGO empiezan en las fases 1-7
+;   0xbdf0..0xbe5e  (110 bytes)
+DATA_contrasenas:
+	defb 041h,048h,04fh,000h,000h,000h,000h,000h,000h,000h,042h,041h,04bh,041h,000h,000h	; bdf0  AHO.......BAKA..
+	defb 000h,000h,000h,000h,053h,051h,052h,041h,049h,051h,04fh,04dh,047h,04fh,059h,050h	; be00  ....SQRAIQOMGOYP
+	defb 04ah,050h,04dh,050h,050h,04dh,052h,000h,053h,051h,052h,050h,04dh,052h,047h,04fh	; be10  JPMPPMR.SQRPMRGO
+	defb 000h,000h,053h,051h,052h,059h,045h,050h,047h,04fh,000h,000h,053h,051h,052h,059h	; be20  ..SQRYEPGO..SQRY
+	defb 04ah,054h,052h,052h,047h,04fh,053h,051h,052h,047h,050h,049h,054h,047h,04fh,000h	; be30  JTRRGOSQRGPITGO.
+	defb 053h,051h,052h,047h,04fh,042h,052h,047h,04fh,000h,053h,051h,052h,044h,04fh,043h	; be40  SQRGOBRGO.SQRDOC
+	defb 047h,04fh,000h,000h,053h,051h,052h,044h,052h,042h,052h,04dh,047h,04fh	; be50  GO..SQRDRBRMGO
+
+; ----------------------------------------------------------------------
+; DATOS texto_password_2: [RAM EBDE-EBE9, copia de p00:45E3] Texto "PASS WORD
+;   -" (p01:6356)
+;   0xbe5e..0xbe69  (11 bytes)
+DATA_texto_password_2:
+	defb 010h,001h,013h,013h,000h,017h,00fh,012h,004h,000h,025h	; be5e  ..........%
+
+; ----------------------------------------------------------------------
+; DATOS ceros_EBE9: [RAM EBE9-EBF0, copia de p00:45E3] Ceros entre dos tablas;
+;   ninguna rutina los lee (las de al lado tienen su tamano medido)
+;   0xbe69..0xbe70  (7 bytes)
+DATA_ceros_EBE9:
+	defb 000h,000h,000h,000h,000h,000h,000h	; be69
+
+; ----------------------------------------------------------------------
+; DATOS ram_EBF0: [RAM EBF0-EC36, copia de p00:45E3] Siete fichas de 10 bytes
+;   (p01:6731: EBF0 + 10*A)
+;   0xbe70..0xbeb6  (70 bytes)
+DATA_ram_EBF0:
+	defb 001h,003h,008h,000h,004h,002h,005h,007h,006h,000h,006h,001h,008h,000h,002h,004h	; be70  ................
+	defb 003h,007h,005h,000h,002h,005h,008h,004h,006h,000h,001h,007h,000h,003h,004h,000h	; be80  ................
+	defb 008h,001h,005h,002h,006h,007h,003h,000h,000h,006h,008h,002h,003h,004h,000h,007h	; be90  ................
+	defb 001h,005h,005h,002h,008h,003h,000h,004h,000h,007h,006h,001h,006h,004h,008h,005h	; bea0  ................
+	defb 001h,003h,002h,007h,000h,000h	; beb0
+
+; ----------------------------------------------------------------------
+; DATOS ceros_EC36: [RAM EC36-EC38, copia de p00:45E3] Ceros entre dos tablas;
+;   ninguna rutina los lee (las de al lado tienen su tamano medido)
+;   0xbeb6..0xbeb8  (2 bytes)
+DATA_ceros_EC36:
+	defb 000h,000h	; beb6
+
+; ----------------------------------------------------------------------
+; DATOS texto_password_3: [RAM EC38-EC44, copia de p00:45E3] Texto "PASS WORD
+;   - " (p01:6651)
+;   0xbeb8..0xbec4  (12 bytes)
+DATA_texto_password_3:
+	defb 010h,001h,013h,013h,000h,017h,00fh,012h,004h,000h,025h,000h	; beb8  ..........%.
+
+; ----------------------------------------------------------------------
+; DATOS ceros_EC44: [RAM EC44-EC48, copia de p00:45E3] Ceros entre dos tablas;
+;   ninguna rutina los lee (las de al lado tienen su tamano medido)
+;   0xbec4..0xbec8  (4 bytes)
+DATA_ceros_EC44:
+	defb 000h,000h,000h,000h	; bec4
+
+; ----------------------------------------------------------------------
+; DATOS ram_EC48: [RAM EC48-EC68, copia de p00:45E3] 16 parejas de bytes que
+;   p01:7E61 y p01:7F87 recorren con un contador & 0Fh
+;   0xbec8..0xbee8  (32 bytes)
+DATA_ram_EC48:
+	defb 001h,006h,002h,006h,002h,003h,003h,001h,003h,081h,002h,083h,002h,086h,001h,086h	; bec8  ................
+	defb 001h,086h,002h,086h,002h,083h,003h,081h,003h,001h,002h,003h,002h,006h,001h,006h	; bed8  ................
+
+; ----------------------------------------------------------------------
+; DATOS texto_copyright: [RAM EC68-EC7C, copia de p00:45E3] Texto
+;   "(c)monki-panchi TMS YTV NTV" en las losetas 43-49 (p00:57B5)
+;   0xbee8..0xbefc  (20 bytes)
+DATA_texto_copyright:
+	defb 048h,043h,044h,045h,025h,046h,044h,047h,049h,014h,00dh,013h,049h,019h,014h,016h	; bee8  HCDE%FDGI...I...
+	defb 049h,00eh,014h,016h	; bef8
+
+; ----------------------------------------------------------------------
+; DATOS ceros_EC7C: [RAM EC7C-EC80, copia de p00:45E3] Ceros entre dos tablas;
+;   ninguna rutina los lee (las de al lado tienen su tamano medido)
+;   0xbefc..0xbf00  (4 bytes)
+DATA_ceros_EC7C:
+	defb 000h,000h,000h,000h	; befc
+
+; ----------------------------------------------------------------------
+; DATOS texto_hiscore: [RAM EC80-EC8B, copia de p00:45E3] Texto "HI SCORE - "
+;   (p01:6184); p01:619C pinta desde EC83 "SCORE - "
+;   0xbf00..0xbf0b  (11 bytes)
+DATA_texto_hiscore:
+	defb 008h,009h,000h,013h,003h,00fh,012h,005h,000h,025h,000h	; bf00  .........%.
+
+; ----------------------------------------------------------------------
+; DATOS ceros_EC8B: [RAM EC8B-EC90, copia de p00:45E3] Ceros entre dos tablas;
+;   ninguna rutina los lee (las de al lado tienen su tamano medido)
+;   0xbf0b..0xbf10  (5 bytes)
+DATA_ceros_EC8B:
+	defb 000h,000h,000h,000h,000h	; bf0b
+
+; ----------------------------------------------------------------------
+; DATOS pantalla_EC90: [RAM EC90-ED10, copia de p00:45E3] Pantalla de 32x4
+;   losetas que p01:6629 pinta con las del banco 13 (A006); desde ECF8 es a la
+;   vez la lista de cuadros del juego 11 (E6F0)
+;   0xbf10..0xbf90  (128 bytes)
+DATA_pantalla_EC90:
+	defb 012h,012h,000h,001h,012h,00ah,00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh	; bf10  ................
+	defb 00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh,00bh,00ch,012h,012h,012h	; bf20  ................
+	defb 012h,012h,002h,003h,004h,00dh,012h,012h,012h,012h,012h,012h,012h,012h,012h,012h	; bf30  ................
+	defb 012h,012h,012h,012h,012h,012h,012h,012h,012h,012h,012h,012h,00eh,012h,012h,012h	; bf40  ................
+	defb 012h,012h,005h,006h,007h,00fh,010h,010h,010h,010h,010h,010h,010h,010h,010h,010h	; bf50  ................
+	defb 010h,010h,010h,010h,010h,010h,010h,010h,010h,010h,010h,010h,011h,012h,012h,012h	; bf60  ................
+	defb 012h,012h,008h,009h,0ffh,0c2h,000h,000h,00dh,00eh,00fh,010h,011h,012h,013h,014h	; bf70  ................
+	defb 015h,016h,017h,018h,00dh,00eh,00fh,010h,011h,012h,013h,014h,019h,01ah,01bh,01ch	; bf80  ................
+
+; ----------------------------------------------------------------------
+; DATOS cuadros_11_18: [RAM ED10-ED28, copia de p00:45E3] Sigue la lista de
+;   cuadros del juego 11 y desde ED1C la del 18 (punteros de E6F0)
+;   0xbf90..0xbfa8  (24 bytes)
+DATA_cuadros_11_18:
+	defb 001h,002h,003h,004h,005h,006h,007h,008h,009h,00ah,00bh,00ch,001h,002h,003h,004h	; bf90  ................
+	defb 005h,006h,000h,000h,000h,000h,000h,000h	; bfa0  ........
+
+; ----------------------------------------------------------------------
+; DATOS paleta_ED28: [RAM ED28-ED48, copia de p00:45E3] Paleta de 16 colores
+;   que p00:57D1 funde (p00:57D9)
+;   0xbfa8..0xbfc8  (32 bytes)
+DATA_paleta_ED28:
+	defb 000h,000h,000h,000h,036h,003h,026h,001h,020h,003h,016h,005h,016h,004h,021h,005h	; bfa8  ....6.&. .....!.
+	defb 034h,005h,066h,007h,023h,004h,037h,006h,043h,003h,033h,003h,030h,005h,077h,007h	; bfb8  4.f.#.7.C.3.0.w.
+
+; ----------------------------------------------------------------------
+; DATOS relleno_ED48: [RAM ED48-ED80, copia de p00:45E3] Un CD y FF hasta el
+;   final de la copia: relleno, ninguna rutina llega
+;   0xbfc8..0xc000  (56 bytes)
+DATA_relleno_ED48:
+	defb 0cdh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bfc8  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bfd8  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bfe8  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bff8  ........
