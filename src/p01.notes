@@ -7,12 +7,10 @@ C 0x6108 calla la musica
 C 0x610B fuera los sprites menos los de Lupin
 C 0x610E el sonido 19h
 C 0x6113 el cuadro 0Eh...
-C 0x6116 ...del juego 0, un sprite, al patron 0 (p01:6150)
 C 0x611C los dos sprites de Lupin...
 C 0x6121 ...ocultos
 C 0x6124 el cuadro 0Fh (p01:6146)
 C 0x6127 el 10h
-C 0x612A (juego 3? D = 8, E = 3)
 C 0x613C tres esperas de medio segundo
 L 0x6146 cuadro_0F
 C 0x6146 el cuadro 0Fh
@@ -71,7 +69,6 @@ C 0x627F las 20 paletas de E970...
 C 0x6288 ...una cada 2 segundos, con destellos
 C 0x629B el banco 15
 C 0x62A0 los 6 sprites de AF03 (A00C) a C26C
-C 0x62AB sus dibujos: juego 6, cuadro 0, 12h... (p00:4ABA)
 C 0x62B6 E1BB = 0: cuanto han subido
 C 0x62C0 espacio para acabar
 C 0x62C4 destellos y subida
@@ -94,7 +91,7 @@ L 0x6349 pantalla_contrasena
 B 0x6349 La pantalla de contrasena: "PASS WORD -" y 10 letras por el teclado (p02:9A01; RETURN acaba, BS
 B 0x6349 borra); la flecha (loseta 32h) parpadea en la letra que toca. Con nada escrito, vuelve al titulo.
 B 0x6349 Luego busca la contrasena entre las 11 fijas de EB70 (p01:63E6) y, si no esta, la descifra como
-B 0x6349 contrasena generada (p01:64CD). Mal: "BAD" un rato (p01:64B9) y otra vez.
+B 0x6349 contrasena generada (p01:64CD). Mal: "MISS !" un rato (p01:64B9) y otra vez.
 C 0x6349 las losetas del marcador
 C 0x634C borra 0E00h bytes de la VRAM desde D400h
 C 0x6356 "PASS WORD -" en 5A07h
@@ -128,7 +125,7 @@ C 0x6413 10 bytes cada una
 C 0x641D la fija acabo: lo escrito tambien?
 C 0x6421 no es fija: generada (p01:64CD)
 C 0x6425 buena
-C 0x6428 mala: "BAD" y otra vez
+C 0x6428 mala: "MISS !" y otra vez
 L 0x642E contrasena_fija
 C 0x642E DEDC: cual
 C 0x6433 0 (AHO) y 1 (BAKA)...
@@ -155,7 +152,7 @@ C 0x649B apaga y borra la pagina con 77h
 C 0x64A9 el marcador nuevo
 C 0x64AC R7 = 77h (el borde) y R12 = 77h
 L 0x64B9 contrasena_mala
-C 0x64B9 6 losetas de 499B (BAD...) en 6228h y una espera
+C 0x64B9 "MISS !" (6 losetas de 499B) en 6228h y una espera
 L 0x64CD descifra_contrasena
 B 0x64CD Descifra una contrasena generada (las 10 letras de DEFA, ASCII): la letra 8 (I-O) es la clave
 B 0x64CD k, que elige la permutacion EBF0 + 10*k; cada posicion dice que campo lleva (tabla de detras):
@@ -305,7 +302,6 @@ C 0x697E p00:4623 con el sprite de C234
 C 0x6982 algo duro: E1B1 = 1
 C 0x6985 un paso mas
 C 0x698C mueve los 4 sprites de Lupin (BC)
-C 0x6996 y su dibujo E1BF del juego 4 (de 4 sprites)
 C 0x69A2 la Y de Lupin...
 C 0x69A9 ...por encima de 18h: sale por arriba (p01:729A)
 C 0x69AF ...por debajo de 43h? (con el bit 7) sale por abajo (p01:729E)
@@ -346,7 +342,7 @@ C 0x6A22 nada: sigue subiendo
 C 0x6A06 lo de delante arriba...
 C 0x6A15 ...y lo de encima
 L 0x6B09 lanza_cuerda
-B 0x6B09 Con la cuerda (E1CA, el objeto de la clase 11) y espacio, solo en la habitacion de E494 de cada fase
+B 0x6B09 Con el gancho (E1CA, el objeto de la clase 11: su dibujo en el marcador es un gancho) y espacio, solo en la habitacion de E494 de cada fase
 B 0x6B09 y con la X de Lupin entre las dos de E49B (o en la fase 5, habitacion 6, X 08h-3Fh): suena 1Ch,
 B 0x6B09 E1CA = 81h, el dibujo de lanzarla y una linea blanca de la mano hasta arriba; la cuerda se gasta
 B 0x6B09 (sus losetas del marcador, tapadas con las 52h-55h).
@@ -369,7 +365,7 @@ C 0x6BAD la linea de arriba
 C 0x6BB8 las losetas 52h-55h donde estaba la cuerda (0085Ch)
 L 0x6BC8 fase_7_salidas
 C 0x6BC8 fase 7: en la habitacion 7...
-C 0x6BD0 ...X por encima de 54h (izquierda)...
+C 0x6BD0 ...X con el bit 7 y por encima de D4h (a la derecha)...
 C 0x6BDB ...y Y en la mitad de arriba
 C 0x6BE1 a la habitacion de la entrada 5 (p00:4F27: la 1Fh/20h)
 C 0x6BEA Lupin en X B8h, Y 84h
@@ -558,15 +554,15 @@ C 0x7266 la Y de Lupin redondeada a la fila de losetas (desde 24h, de 8 en 8)
 C 0x727D los 4 sprites en esa Y
 L 0x7291 sale_por_borde
 B 0x7291 Lupin sale por un borde (A = 1 arriba, 2 abajo, 3 izquierda, 4 derecha; p01:7291 coge el de
-B 0x7291 C50C): a la habitacion de al lado (p00:4E1E). Si no la hay, por arriba o abajo muere; por los lados
-B 0x7291 se queda. Entra por el borde contrario.
+B 0x7291 C50C): a la habitacion de al lado (p00:4E1E). Si no la hay (pared en la rejilla), muere (p01:72C1).
+B 0x7291 Entra por el borde contrario.
 C 0x7296 derecha
 C 0x729A arriba
 C 0x729E abajo
 C 0x72A2 izquierda
 C 0x72A4 E1D3 = por donde
 C 0x72A7 la habitacion de ese lado
-C 0x72AB pared (A distinto de 0): p01:72C1... (por arriba o abajo, muerte)
+C 0x72AB pared (A distinto de 0): muerte (p01:72C1)
 C 0x72B6 por donde, por la tabla de detras
 C 0x72C1 DAAE = 1: muerte
 C 0x72C7 por arriba: entra abajo (Y C3h/D3h)
@@ -648,7 +644,7 @@ C 0x7621 con E1C7 < 2...
 C 0x7627 ...cada golpe E1C8 + 1...
 C 0x762E ...y a los 60, E1C7 = 2
 L 0x7637 quiza_zantetsuken
-B 0x7637 Una vez de cada 4 al pasar por ahi (p01:6E51), si aun no la tiene (E1C2): calla el PSG, E1C2 = 1
+B 0x7637 Una vez de cada 4 al salir de la habitacion 04 de la fase 3 con la columna 1 del tipo 17 (p01:6E51), si aun no la tiene (E1C2): calla el PSG, E1C2 = 1
 B 0x7637 y la escena de Goemon dandole la Zantetsuken (p00:5F06); despues la musica 2.
 C 0x763C azar & 3 = 2: si
 C 0x7644 R7 del PSG: canales B y C sin tono
@@ -663,14 +659,12 @@ C 0x7677 muerto: suelta algo al azar
 C 0x767E 300 puntos
 C 0x7683 casilla 3 libre, E3E4 = 0
 C 0x7690 fuera los 5 sprites de C270 (p01:7A7C)
-C 0x7699 estado 1: los sprites del juego 4 en la posicion E1D6/E1D8
 C 0x76AA C193 = 0
 C 0x76AE C2B3 = 1: casilla 3 viva
 C 0x76B3 al estado 2
 C 0x76BB estado 2: espera 9 segundos (1 con E1CD)
 C 0x76CC al estado 3
 C 0x76D8 un sprite en C23C donde el objeto
-C 0x76E9 su dibujo: juego 5
 C 0x76F7 estado 3: un segundo...
 C 0x76FF ...y al 4
 C 0x770A parpadea (3 de cada 4)
@@ -695,7 +689,6 @@ C 0x77FA algo: p01:78AC
 C 0x77FF una vez de cada 16, se da la vuelta
 C 0x7806 otra de cada 16, un dibujo quieto
 C 0x7811 C270 con la Y de C274
-C 0x7817 el dibujo 85h + direccion del juego 5
 C 0x782D anda 4 hacia donde mira
 C 0x7840 en el borde, se da la vuelta
 C 0x7843 E1DA: el paso de andar (0-3)
@@ -717,7 +710,6 @@ B 0x78CE El objeto de tipo 2 (p00:522D): estado DA90 (1 esperando, 2 andando). A
 B 0x78CE p01:79B2 (ficha en E1DF); con 4 golpes muere: suelta algo y 200 puntos. Esperando, cada 25
 B 0x78CE cuadros sale por uno de sus dos sitios (E1E7/E1E9) si Lupin esta lejos.
 C 0x78D3 esperando: p01:7932
-C 0x78DE juego 4 desde el patron 40h
 C 0x78E1 E1E6 = el choque de su casilla (3)
 C 0x78E9 de 4 en 4, cuadros de 2
 C 0x78EF anda
@@ -737,7 +729,6 @@ C 0x7974 C27E = 50h
 C 0x7986 al estado 2, casilla viva
 L 0x7993 cabeza_tipo_2
 C 0x7993 C27C 13 lineas por encima de C26C
-C 0x79A1 su dibujo (3 + direccion) del juego 4, desde el patron 50h
 L 0x79B2 anda_enemigo
 B 0x79B2 Lo comun de los que andan por el suelo (IY la ficha: +0 direccion, +4 paso, +5 cuenta, +6 golpes
 B 0x79B2 o EEh si se fue, +7 el choque): segun el choque (tabla de detras) suma golpes; cada 2 cuadros
@@ -792,7 +783,7 @@ C 0x7B7C una vez de cada 16...
 C 0x7B83 ...mira hacia donde este Lupin (columnas de 16)
 L 0x7B98 tarea_tipo_4
 B 0x7B98 El objeto de tipo 4 (p00:5267): estado DA94 (1 esperando, 2/3 en marcha). Espera 150 cuadros, sale
-B 0x7B98 por uno de sus sitios mirando a Lupin (juego 5, patrones 60h) y anda por el suelo y las paredes
+B 0x7B98 por uno de sus sitios mirando a Lupin (juego 4, patrones 60h) y anda por el suelo y las paredes
 B 0x7B98 (p02:88C2). Con 5 golpes (E227) muere: objeto al azar y 200 puntos.
 C 0x7B9C sin tarea: nada
 C 0x7BA2 esperando: p01:7C6A
@@ -876,7 +867,7 @@ L 0x7EE7 pon_34
 C 0x7EE7 dos losetas 34h
 L 0x7EF2 tarea_tipo_29
 B 0x7EF2 El objeto de tipo 29 (p00:5296): como el bicho del tipo 5 pero con E1CD, en la casilla 8 (C2A4,
-B 0x7EF2 patrones D8h, juego 5 cuadro 1Fh) y aleteando cada cuadro. Un golpe: objeto al azar y 100 puntos.
+B 0x7EF2 patrones D8h, juego 5 cuadro 0) y aleteando cada cuadro. Un golpe: objeto al azar y 100 puntos.
 C 0x7EF9 por el estado DAA1
 C 0x7F05 solo con E1CD...
 C 0x7F0C ...1 de cada 32...
@@ -958,7 +949,6 @@ C 0x6285 C192 = 0
 C 0x6295 2 segundos
 C 0x629D el banco 15
 C 0x62A6 24 bytes
-C 0x62AD 6 sprites, cuadro 0 del juego 12h? (B = 12h)
 C 0x62BD DF51 = 0: la cuenta de la subida
 C 0x62CA espacio?
 C 0x62D7 funde la paleta de ED28
@@ -1008,7 +998,7 @@ C 0x6488 C183 = 1
 C 0x6493 apaga
 C 0x649E 32 KB de 77h
 C 0x64B2 R12 = 77h
-C 0x64BB "BAD" (6 losetas de 499B)
+C 0x64BB "MISS !" (6 losetas de 499B)
 C 0x64C4 espera
 C 0x64D5 menos de 10 letras: no
 C 0x64DE antes de I: no
@@ -1219,8 +1209,8 @@ C 0x6BB3 vuelve la interrupcion
 C 0x6BB6 siguiente
 C 0x6BC4 2x2 losetas
 C 0x6BCB habitacion 7
-C 0x6BD3 a la izquierda
-C 0x6BD8 X >= 54h
+C 0x6BD3 X >= 80h
+C 0x6BD8 X & 7Fh >= 54h
 C 0x6BDE arriba
 C 0x6BE3 la habitacion de la entrada 5
 C 0x6BE7 E1B2 = 0
@@ -1706,6 +1696,16 @@ C 0x7FDB casilla libre
 C 0x7FEC fuera
 C 0x7FF4 estado 1
 C 0x7FFB a la cola
+C 0x6116 ...cuatro sprites del juego 0, al patron 0 (p01:6150)
+C 0x612A cuadro 10h del juego 0
+C 0x62AB sus dibujos: 6 sprites del juego 18, cuadro 0
+C 0x62AD juego 18 (B = 12h), cuadro 0
+C 0x6996 y su dibujo E1BF del juego 0 (4 sprites)
+C 0x7699 estado 1: sus sprites (p00:48DB) del juego 1 en E1D6/E1D8
+C 0x76E9 su dibujo: cuadro 6 del juego 1, 5 sprites
+C 0x7817 el dibujo 85h + direccion del juego 1
+C 0x78DE juego 2, desde el patron 40h
+C 0x79A1 su dibujo (3 + direccion) del juego 2, desde el patron 50h
 
 # ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
 D 0x6000 0x6001 ld_ix_partido_fin  Ultimo byte del `ld ix,0C29Ch` de p00:5FFD

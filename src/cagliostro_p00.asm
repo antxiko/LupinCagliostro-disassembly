@@ -328,12 +328,12 @@ pausa:
 	ld h,0b8h		;4247
 	ld ix,0c264h		;4249
 	call coloca_sprites		;424d
-	ld a,002h		;4250   ; y sus dibujos (juego 2, p00:4ABA)
-	ld bc,0100eh		;4252   ; sus dibujos: juego 2, cuadro 0Eh, 1 sprite (C = 10h? ver p00:4ABA) desde B0h
+	ld a,002h		;4250   ; y sus dibujos (dos sprites del juego 16, p00:4ABA)
+	ld bc,0100eh		;4252   ; cuadro 0Eh del juego 16, desde el patron B0h
 	ld de,0b01dh		;4255
 	call pon_dibujos		;4258
 	ld a,002h		;425b
-	ld bc,0100fh		;425d   ; y el cuadro 0Fh desde B8h
+	ld bc,0100fh		;425d   ; y el cuadro 0Fh, desde el patron B8h
 	ld de,0b80fh		;4260
 	call pon_dibujos		;4263
 	ld a,00eh		;4266   ; el sonido 0Eh
@@ -533,7 +533,7 @@ prepara_fase:
 	ld bc,00006h		;4400
 	call limpia		;4403   ; C192-C197 a 0
 	call entra_en_habitacion		;4406   ; p00:4E1E: la habitacion de salida
-	ld a,004h		;4409   ; los dibujos del juego 4 (p00:4ABA)
+	ld a,004h		;4409   ; cuatro sprites del juego 0 (Lupin), cuadro 0...
 	ld bc,00000h		;440b   ; el cuadro 0 del juego 0 (Lupin)...
 	ld de,00001h		;440e   ; ...un sprite, al patron 0: el primer dibujo de Lupin
 	call pon_dibujos		;4411
@@ -1397,7 +1397,7 @@ sprite_22:
 	push iy		;48e0
 	call coloca_sprites		;48e2
 	pop iy		;48e5
-	ld a,004h		;48e7   ; juego 4
+	ld a,004h		;48e7   ; 4 sprites
 	jp L_490B		;48e9
 sprite_32:
 	call guarda_posicion		;48ec
@@ -1405,7 +1405,7 @@ sprite_32:
 	push iy		;48f1
 	call coloca_sprites		;48f3
 	pop iy		;48f6
-	ld a,005h		;48f8   ; juego 5
+	ld a,005h		;48f8   ; 5 sprites
 	jp L_490B		;48fa
 sprite_33:
 	call guarda_posicion		;48fd
@@ -1413,9 +1413,9 @@ sprite_33:
 	push iy		;4902
 	call coloca_sprites		;4904
 	pop iy		;4907
-	ld a,006h		;4909   ; juego 6
+	ld a,006h		;4909   ; 6 sprites
 L_490B:
-	ld bc,(0e193h)		;490b   ; y sus dibujos (p00:4ABA) con lo guardado en E191/E193
+	ld bc,(0e193h)		;490b   ; el juego (B) y el cuadro (C) de E193, el primer patron de E192
 	ld de,(0e191h)		;490f   ; el primer patron (D) y el cuadro de E191/E193
 	call pon_dibujos		;4913
 	ret			;4916
@@ -1501,8 +1501,8 @@ tecla_vista:
 	ret			;499a
 
 ; ----------------------------------------------------------------------
-; DATOS texto_499B: Seis losetas del marcador que p01:64B9 pinta con p00:5874
-;   en 6228h (b = 6)
+; DATOS texto_499B: El texto "MISS !" (seis losetas del marcador) que p01:64B9
+;   pinta con p00:5874 en 6228h (b = 6)
 ;   0x499b..0x49a1  (6 bytes)
 DATA_texto_499B:
 	defb 00dh,009h,013h,013h,000h,057h	; 499b
@@ -2588,11 +2588,11 @@ L_508E:
 	ld c,020h		;508e   ; 32 losetas por fila
 L_5090:
 	ld a,(iy+000h)		;5090   ; la loseta
-	bit 7,a		;5093   ; C0-C3: losetas del banco 3 (33h + n)
+	bit 7,a		;5093   ; C0h-FFh (bits 7 y 6): losetas del banco 3 (33h + n & 3)
 	jr z,L_50C4		;5095   ; bit 7 a 0: de la fase
 	bit 6,a		;5097
 	jr z,L_50C4		;5099   ; bit 6 a 0: de la fase
-	and 003h		;509b   ; C0-C3...
+	and 003h		;509b   ; n & 3...
 	add a,033h		;509d   ; ...las 33h-36h del banco 3
 	push hl			;509f
 	push af			;50a0
@@ -2965,7 +2965,7 @@ objeto_tipo_14:
 	ei			;536a
 	ret			;536b
 objeto_tipo_15:
-	ld a,(0dab9h)		;536c   ; tipo 15: si ya se cogio en esta habitacion (E3B4+hab), solo tapado; si no, tarea p02:9204 (DAAC)
+	ld a,(0dab9h)		;536c   ; tipo 15: si ya se cogio en esta habitacion (E3B4+hab), solo tapado; si no, tarea p02:9204 (DAAC): balas
 	ld c,a			;536f
 	ld b,000h		;5370
 	ld hl,0e3b4h		;5372   ; los objetos ya cogidos por habitacion (E3B4)
@@ -3044,7 +3044,7 @@ objeto_tipo_19:
 	ei			;5402
 	ret			;5403
 objeto_tipo_20:
-	ld hl,0e39ch		;5404   ; tipo 20: si no se cogio (E39C+hab), tarea p02:91B9 (DAAA)
+	ld hl,0e39ch		;5404   ; tipo 20: si no se cogio (E39C+hab), tarea p02:91B9 (DAAA): la cuerda o la bomba
 	call ya_cogido		;5407   ; cogido en esta habitacion?
 	or a			;540a
 	jp nz,tapa_objeto		;540b   ; ya cogido: solo se tapa
@@ -3067,7 +3067,7 @@ objeto_tipo_21:
 	ei			;5434
 	ret			;5435
 objeto_tipo_22:
-	ld hl,0e3a8h		;5436   ; tipo 22: si no se cogio (E3A8+hab), tarea p02:91DE (DAAB)
+	ld hl,0e3a8h		;5436   ; tipo 22: si no se cogio (E3A8+hab), tarea p02:91DE (DAAB): la CUP a la LIFE
 	call ya_cogido		;5439   ; cogido en esta habitacion?
 	or a			;543c
 	jp nz,tapa_objeto		;543d   ; ya cogido: solo se tapa
@@ -4664,7 +4664,7 @@ flecha_en_start:
 	ret			;5f05
 
 ; ----------------------------------------------------------------------
-; La escena de la fase 2 (p01:7658): en la habitacion 1 de la fase 1, con un dibujo de 12 losetas del
+; La escena de la fase 3 (p01:7658, al salir de una habitacion llevado por la columna del tipo 17): en la habitacion 1 de la fase 1, con un dibujo de 12 losetas del
 ; banco 15 y otro de la fase 1, entran Lupin y Goemon; luego el dialogo de p01:6048 ("I WILL GIVE YOU
 ; MY ZANTETSUKEN...") y a la fase 3.
 ; ----------------------------------------------------------------------
@@ -4678,7 +4678,7 @@ escena_zantetsuken:
 	call cambia_banco		;5f16
 	call losetas_de_fase		;5f19
 	call entra_en_habitacion		;5f1c
-	ld a,00fh		;5f1f   ; 12 losetas del banco 15 (A002) en 4338h: 4 filas de 3
+	ld a,00fh		;5f1f   ; 12 losetas del banco 15 (A002) en 4338h: 3 filas de 4
 	call cambia_banco		;5f21
 	ld hl,(0a002h)		;5f24
 	ld (0dabch),hl		;5f27
@@ -4729,7 +4729,7 @@ L_5F5A:
 	ld h,000h		;5f7c
 	ld ix,0c22ch		;5f7e
 	call coloca_sprites		;5f82
-	ld a,004h		;5f85   ; ...con los dibujos del juego 4
+	ld a,004h		;5f85   ; ...cuatro sprites del juego 0, cuadro 80h (mirando a la izquierda)
 	ld bc,00080h		;5f87
 	ld de,00001h		;5f8a
 	call pon_dibujos		;5f8d
@@ -4739,7 +4739,7 @@ L_5F5A:
 	ld h,020h		;5f98
 	ld ix,0c24ch		;5f9a
 	call coloca_sprites		;5f9e
-	ld a,004h		;5fa1
+	ld a,004h		;5fa1   ; Goemon: cuatro sprites del juego 13, cuadro 0
 	ld bc,00d00h		;5fa3
 	ld de,02009h		;5fa6
 	call pon_dibujos		;5fa9

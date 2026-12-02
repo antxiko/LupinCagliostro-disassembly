@@ -158,7 +158,10 @@ test:
 
 # Las imagenes de la web, todas dibujadas desde la ROM (tools/graficos/).
 imagenes: $(ROM)
-	python3 tools/graficos/imagenes.py
+	python3 tools/imagenes.py docs/imagenes
+	python3 tools/graficos.py docs/imagenes
+	python3 tools/gif_juego.py docs/imagenes
+	python3 tools/musica.py todas docs/musica
 
 # la portada la monta make_web.py con lo de tools/contenido_web.py.
 # La web: en el repositorio solo van las paginas en markdown; GitHub Pages las

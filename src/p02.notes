@@ -1,7 +1,7 @@
 # Notas del banco 02
 L 0x8000 tarea_tipo_28
 B 0x8000 El objeto de tipo 28 (p00:54E1): estado DAA6. Cuando Lupin esta quieto en el suelo con la X entre
-B 0x8000 40h y AFh, sale por la derecha un personaje (juego 5, patrones 80h, 1 de 16 cuadros) que va hacia
+B 0x8000 40h y AFh, sale por la derecha un personaje (juego 14, patrones 80h, 1 de 16 cuadros) que va hacia
 B 0x8000 la izquierda; al tocarlo, si Lupin tiene 30 de dinero (E16D, la loseta 30h del marcador) se los
 B 0x8000 quita (sonido 1Dh) y suelta un objeto (de las clases 0-3, o 0-7 una vez de cada 4); si no, le quita
 B 0x8000 un punto de CUP (sonido 1Fh).
@@ -218,7 +218,6 @@ B 0x85CB algo del mapa, con un enemigo o salirse (E1B7 = hay bala).
 C 0x85CB E1B8 = hacia donde
 C 0x85D1 a la altura de la mano
 C 0x85DF patron 14h
-C 0x85EB juego 4, cuadro 14h + direccion
 C 0x85F4 DA9F = 1
 C 0x85F9 E1B7 = 1: hay bala
 C 0x85FD E1B9 = 1
@@ -333,7 +332,7 @@ C 0x897E en marcha...
 C 0x8982 ...con E19F, quieto
 C 0x898C por el estado (tabla de detras)
 C 0x899B muerto: objeto al azar...
-C 0x89A4 200 puntos
+C 0x89A4 100 puntos (A = 2)
 C 0x89AA fuera sus 4 sprites
 C 0x89B0 casilla libre
 C 0x89BE estado 1
@@ -372,7 +371,7 @@ L 0x8B00 tipo_9_cae
 C 0x8B00 cae por la tabla de E4C4 (16 pasos)
 C 0x8B1B por debajo de C8h: se acaba
 L 0x8B26 tarea_tipo_11
-B 0x8B26 El objeto de tipo 11 (p00:5328): estado DAA1. Algo cae del techo (juego 4 cuadros 0Ah/0Bh,
+B 0x8B26 El objeto de tipo 11 (p00:5328): estado DAA1. Algo cae del techo (juego 10 cuadros 0 y 1,
 B 0x8B26 C28C) en una X al azar con la Y de la tabla 49A5; al llegar abajo (paso 6) sale el grande (el tipo 10,
 B 0x8B26 E395 = 1) en una X al azar. Cada 20 segundos (E396) vuelve a caer otro.
 C 0x8B29 por el estado
@@ -527,15 +526,9 @@ C 0x90A9 losetas 30h, 6Ah, 6Bh y 6Ch en 2x2
 C 0x90AD a la cola
 L 0x90B5 tarea_tipo_26
 C 0x90B5 los objetos de E269 (p00:548A): el de la habitacion
-B 0x90B5 El objeto de tipo 26 (p00:548A): cajas o puntos de la lista E269 de la habitacion; si Lupin toca
-B 0x90B5 uno que aun vale 0 (su marca en E289+8*hab), suelta un objeto (clase 9 o 10, al azar), lo marca y
-B 0x90B5 da 50 puntos.
-C 0x90C5 ya cogido
 C 0x90D2 su posicion
 C 0x90D9 Lupin lo toca? (p02:9106)
-C 0x90E4 clase 9 o 10
 C 0x90EE suelta
-C 0x90F5 marcado
 C 0x90F8 50 puntos
 C 0x90FB el siguiente
 C 0x90FE a la cola
@@ -563,13 +556,9 @@ C 0x9198 losetas 3Fh, 40h, 41h, 42h en 0870h
 L 0x91A5 marca_objeto_1
 C 0x91A8 losetas 3Bh, 3Ch, 3Dh, 3Eh en 0868h
 L 0x91B9 tarea_tipo_20
-C 0x91B9 al tocarlo: un objeto de la clase 0 y marcado en E39C+hab
 L 0x91DE tarea_tipo_22
-C 0x91DE al tocarlo: clase 1, marcado en E3A8+hab
 L 0x9204 tarea_tipo_15
-C 0x9204 al tocarlo: clase 2, marcado en E3B4+hab
 L 0x922A tarea_tipo_24
-C 0x922A al tocarlo: clase 8, marcado en E3C0+hab
 C 0x9245 la marca de la habitacion = 1...
 C 0x924F ...y 50 puntos
 L 0x925E tarea_tipo_27
@@ -750,7 +739,7 @@ C 0x983F estado 2
 C 0x9842 en (86h, A5h)
 C 0x9852 juego 17, cuadro 4
 L 0x985C tarea_tipo_13
-B 0x985C El objeto de tipo 13 (p00:5351): un personaje (juego 5, cuadro 0Ch, patrones 20h) en E38D, casilla 1.
+B 0x985C El objeto de tipo 13 (p00:5351): Clarisse (juego 12, cuadro 0, patrones 20h) en E38D, casilla 1.
 B 0x985C Si Lupin lo toca sin los dos objetos de la fase (y sin la salida abierta), se los da (E1CD = 3);
 B 0x985C con la fase 7 acabada (E1D0), acaba la fase (DAB0). Si se le hiere (choque 2 o mas), GAME OVER en
 B 0x985C el acto (DAAF y DAAE).
@@ -1036,7 +1025,6 @@ C 0x808B 6 a la izquierda
 C 0x808E sus sprites
 C 0x809F X < 0Ah: se va
 C 0x80A9 E24C: el paso
-C 0x80AD juego 0Eh? (B = 0Eh), cuadro C
 C 0x80BC ya dio: sigue andando
 C 0x80C6 dinero - 30
 C 0x80CD sin CUP: nada
@@ -1285,7 +1273,6 @@ C 0x8986 quieto
 C 0x89F8 su ficha
 C 0x89FC sus sprites
 C 0x8A00 cuadro 9
-C 0x8A02 juego 4? (desde el patron 40h)
 C 0x8A08 estado 2
 C 0x8A0D casilla viva
 C 0x8A14 el sonido 1Bh
@@ -1329,13 +1316,11 @@ C 0x8B49 B = X
 C 0x8B4E D = X + 16
 C 0x8B4F Y 10h
 C 0x8B57 sus sprites
-C 0x8B60 juego 4, cuadro 0Ah
 C 0x8B69 estado 2
 C 0x8B72 el paso
 C 0x8B77 14: estado 3
 C 0x8B7B E393 + 1
 C 0x8B80 en el 6, el otro dibujo
-C 0x8B84 cuadro 0Bh
 C 0x8B98 la Y
 C 0x8B9D sus sprites
 C 0x8BA8 6: sale el grande
@@ -1502,19 +1487,15 @@ C 0x91B0 ...3Dh, 3Eh en 0868h
 C 0x91BD E267 = su sitio
 C 0x91C1 toca?
 C 0x91C9 alli...
-C 0x91CD ...un objeto de la clase 0
 C 0x91D0 marcado en E39C
 C 0x91D9 a la cola
 C 0x91E6 toca?
-C 0x91ED clase 1
 C 0x91F3 suelta
 C 0x91FF a la cola
 C 0x920C toca?
-C 0x9213 clase 2
 C 0x9219 suelta
 C 0x9225 a la cola
 C 0x9232 toca?
-C 0x9239 clase 8
 C 0x923F suelta
 C 0x9248 + habitacion
 C 0x924C marcado
@@ -1709,6 +1690,26 @@ C 0x9FA7 al tono (+11)
 C 0x9FAA la cuenta
 C 0x9FAF la siguiente
 C 0x9FB3 el puntero guardado
+B 0x90B5 El objeto de tipo 26 (p00:548A): los de la lista E269 de la habitacion, puestos sobre las losetas F0h del
+B 0x90B5 mapa (que se pintan con la 33h del banco 3: 72 de los 78 de las fases 1, 2, 5 y 7 caen justo encima). Si Lupin toca uno que aun no se ha cogido (su marca en E289+8*hab vale 1, p00:54C1),
+B 0x90B5 suelta un objeto (entrada 9 o 10 de p00:5B8B al azar: dos o un punto de CUP), su marca pasa a 0 (p00:5558
+B 0x90B5 lo tapa al volver) y da 50 puntos.
+C 0x90C5 0: ya cogido
+C 0x90E4 entrada 9 o 10 al azar (CUP +2 o +1)
+C 0x90F5 su marca = A (0: cogido)
+C 0x91B9 al tocarlo: la entrada 0 de p00:5B8B (la cuerda, o la bomba si ya se tiene) y marcado en E39C+hab
+C 0x91CD ...la entrada 0 (cuerda o bomba)
+C 0x91DE al tocarlo: la entrada 1 (clase 2, la CUP a la LIFE) y marcado en E3A8+hab
+C 0x91ED entrada 1
+C 0x9204 al tocarlo: la entrada 2 (clase 5, +6 balas) y marcado en E3B4+hab
+C 0x9213 entrada 2
+C 0x922A al tocarlo: la entrada 8 (clase 13, o la bomba con la Zantetsuken) y marcado en E3C0+hab
+C 0x9239 entrada 8
+C 0x85EB juego 0, cuadro 14h + direccion
+C 0x80AD juego 14 (B = 0Eh), cuadro C
+C 0x8A02 juego 9, desde el patron 40h
+C 0x8B60 juego 10, cuadro 0
+C 0x8B84 juego 10, cuadro 1
 
 # ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
 D 0x8014 0x801a tabla_8014  Tabla en linea de 3 saltos (call de p02:8011): las palabras son destinos de salto (las sigue el trazado)

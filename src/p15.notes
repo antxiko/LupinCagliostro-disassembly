@@ -3,7 +3,7 @@
 # ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
 D 0xa000 0xa018 directorio_15  Directorio del banco 15: A000 donde sigue una imagen tras A0 (p00:5718), A002 losetas (p00:5F24), A004/A006 texto del final y su largo (p01:61D3), A008/A00A tablas por fase (p02:9279, p02:92E7), A00C sprites del final (p01:62A0), A00E/A010 texto y su largo (p01:604E), A012 direcciones de VRAM (p00:4464), A014 registros del VDP (p00:444E), A016 (p01:605F)
 D 0xa018 0xacb5 imagen2_lago_sigue  Imagen 2 (el lago y el castillo), de p00:560E, RLE de p00:5613; viene de otro banco por E0/B0/A0 (p00:5629); el F0 del final no se lee: p00:5660 acaba al llenar el rectangulo
-D 0xacb5 0xae35 losetas_5F24  12 losetas de 8x8 que p00:5F24 pone en DABC y p00:5F33 pinta en 4 filas de 3
+D 0xacb5 0xae35 losetas_5F24  12 losetas de 8x8 que p00:5F24 pone en DABC y p00:5F33 pinta en 3 filas de 4
 D 0xae35 0xae9f texto_final  Texto del final, 106 bytes que p01:61D3 copia a DB42 y p01:61EC.. pinta por trozos: "MERCI BEAUCOUP, LUPIN", "RIEN DE SERVICE", "LUPIN, VOUS VOYEZ LE TRESOR DU CHATEAU CALIOSTRO", "M,M,M ..."
 D 0xae9f 0xaed7 tabla_fase_A008  Ocho bytes por fase (p02:934E: (fase-1)*8): dos rangos (C22D y C22C, p02:9323) y una direccion (byte alto primero)
 D 0xaed7 0xaf03 tabla_fase_A00A  Fichas de 8 bytes como las de A008 para p02:92E7; caben 5 antes de la tabla de A00C

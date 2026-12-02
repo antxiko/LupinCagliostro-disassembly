@@ -147,14 +147,14 @@ muere_lupin:
 	ld a,019h		;610e   ; el sonido 19h
 	call 045beh		;6110
 	ld bc,0000eh		;6113   ; el cuadro 0Eh...
-	ld de,00001h		;6116   ; ...del juego 0, un sprite, al patron 0 (p01:6150)
+	ld de,00001h		;6116   ; ...cuatro sprites del juego 0, al patron 0 (p01:6150)
 	call dibujo_y_espera		;6119   ; cuadro 0Eh
 	ld a,0efh		;611c   ; los dos sprites de Lupin...
 	ld (0c22ch),a		;611e   ; (Y = EFh)
 	ld (0c230h),a		;6121   ; ...ocultos
 	call cuadro_0F		;6124   ; el cuadro 0Fh (p01:6146)
 	ld bc,00010h		;6127   ; el 10h
-	ld de,00803h		;612a   ; (juego 3? D = 8, E = 3)
+	ld de,00803h		;612a   ; cuadro 10h del juego 0
 	call dibujo_y_espera		;612d   ; cuadro 10h
 	call cuadro_0F		;6130   ; cuadro 0Fh
 	ld bc,00010h		;6133
@@ -322,8 +322,8 @@ L_628F:
 	ld de,0c26ch		;62a3
 	ld bc,00018h		;62a6   ; 24 bytes
 	ldir		;62a9
-	ld a,006h		;62ab   ; sus dibujos: juego 6, cuadro 0, 12h... (p00:4ABA)
-	ld bc,01200h		;62ad   ; 6 sprites, cuadro 0 del juego 12h? (B = 12h)
+	ld a,006h		;62ab   ; sus dibujos: 6 sprites del juego 18, cuadro 0
+	ld bc,01200h		;62ad   ; juego 18 (B = 12h), cuadro 0
 	ld de,04011h		;62b0
 	call 04abah		;62b3
 	xor a			;62b6   ; E1BB = 0: cuanto han subido
@@ -411,7 +411,7 @@ suben_sprites_final:
 ; La pantalla de contrasena: "PASS WORD -" y 10 letras por el teclado (p02:9A01; RETURN acaba, BS
 ; borra); la flecha (loseta 32h) parpadea en la letra que toca. Con nada escrito, vuelve al titulo.
 ; Luego busca la contrasena entre las 11 fijas de EB70 (p01:63E6) y, si no esta, la descifra como
-; contrasena generada (p01:64CD). Mal: "BAD" un rato (p01:64B9) y otra vez.
+; contrasena generada (p01:64CD). Mal: "MISS !" un rato (p01:64B9) y otra vez.
 ; ----------------------------------------------------------------------
 pantalla_contrasena:
 	call 04718h		;6349   ; las losetas del marcador
@@ -532,7 +532,7 @@ L_6421:
 	call descifra_contrasena		;6421   ; no es fija: generada (p01:64CD)
 	or a			;6424
 	jp z,empieza_desde_contrasena		;6425   ; buena
-	call contrasena_mala		;6428   ; mala: "BAD" y otra vez
+	call contrasena_mala		;6428   ; mala: "MISS !" y otra vez
 	jp pantalla_contrasena		;642b   ; otra vez
 contrasena_fija:
 	ld a,(0dedch)		;642e   ; DEDC: cual
@@ -613,8 +613,8 @@ L_64AC:
 	call 00047h		;64b5   ; BIOS WRTVDP - Writes data in the VDP-register
 	ret			;64b8
 contrasena_mala:
-	ld b,006h		;64b9   ; 6 losetas de 499B (BAD...) en 6228h y una espera
-	ld de,0499bh		;64bb   ; "BAD" (6 losetas de 499B)
+	ld b,006h		;64b9   ; "MISS !" (6 losetas de 499B) en 6228h y una espera
+	ld de,0499bh		;64bb   ; "MISS !" (6 losetas de 499B)
 	ld hl,06228h		;64be
 	call 05874h		;64c1
 	ld hl,07fffh		;64c4   ; espera
@@ -1368,7 +1368,7 @@ L_6985:
 	ld hl,0c22ch		;698e   ; mueve a Lupin
 	call 04c77h		;6991
 	ld b,000h		;6994
-	ld a,(0e1bfh)		;6996   ; y su dibujo E1BF del juego 4 (de 4 sprites)
+	ld a,(0e1bfh)		;6996   ; y su dibujo E1BF del juego 0 (4 sprites)
 	ld c,a			;6999
 	ld a,004h		;699a
 	ld de,00001h		;699c
@@ -1558,7 +1558,7 @@ L_6AF5:
 	jp L_6C9E		;6b06   ; mapa
 
 ; ----------------------------------------------------------------------
-; Con la cuerda (E1CA, el objeto de la clase 11) y espacio, solo en la habitacion de E494 de cada fase
+; Con el gancho (E1CA, el objeto de la clase 11: su dibujo en el marcador es un gancho) y espacio, solo en la habitacion de E494 de cada fase
 ; y con la X de Lupin entre las dos de E49B (o en la fase 5, habitacion 6, X 08h-3Fh): suena 1Ch,
 ; E1CA = 81h, el dibujo de lanzarla y una linea blanca de la mano hasta arriba; la cuerda se gasta
 ; (sus losetas del marcador, tapadas con las 52h-55h).
@@ -1670,11 +1670,11 @@ fase_7_salidas:
 	ld a,(0dab9h)		;6bc8   ; fase 7: en la habitacion 7...
 	cp 007h		;6bcb   ; habitacion 7
 	jp nz,L_6BFC		;6bcd
-	ld a,(0c22dh)		;6bd0   ; ...X por encima de 54h (izquierda)...
-	bit 7,a		;6bd3   ; a la izquierda
+	ld a,(0c22dh)		;6bd0   ; ...X con el bit 7 y por encima de D4h (a la derecha)...
+	bit 7,a		;6bd3   ; X >= 80h
 	ret z			;6bd5
 	and 07fh		;6bd6
-	cp 054h		;6bd8   ; X >= 54h
+	cp 054h		;6bd8   ; X & 7Fh >= 54h
 	ret c			;6bda
 	ld a,(0c22ch)		;6bdb   ; ...y Y en la mitad de arriba
 	bit 7,a		;6bde   ; arriba
@@ -2579,8 +2579,8 @@ lupin_al_suelo:
 
 ; ----------------------------------------------------------------------
 ; Lupin sale por un borde (A = 1 arriba, 2 abajo, 3 izquierda, 4 derecha; p01:7291 coge el de
-; C50C): a la habitacion de al lado (p00:4E1E). Si no la hay, por arriba o abajo muere; por los lados
-; se queda. Entra por el borde contrario.
+; C50C): a la habitacion de al lado (p00:4E1E). Si no la hay (pared en la rejilla), muere (p01:72C1).
+; Entra por el borde contrario.
 ; ----------------------------------------------------------------------
 sale_por_borde:
 	ld a,(0c50ch)		;7291   ; el borde de C50C
@@ -2600,7 +2600,7 @@ L_72A4:
 	ld (0e1d3h),a		;72a4   ; E1D3 = por donde
 	call 04e1eh		;72a7   ; la habitacion de ese lado
 	or a			;72aa
-	jr nz,$+22		;72ab   ; pared (A distinto de 0): p01:72C1... (por arriba o abajo, muerte)
+	jr nz,$+22		;72ab   ; pared (A distinto de 0): muerte (p01:72C1)
 	ld a,(0e1d3h)		;72ad
 	cp 004h		;72b0   ; por los lados
 	jp nc,L_72F8		;72b2
@@ -3126,7 +3126,7 @@ cuenta_golpes:
 	ret			;7636
 
 ; ----------------------------------------------------------------------
-; Una vez de cada 4 al pasar por ahi (p01:6E51), si aun no la tiene (E1C2): calla el PSG, E1C2 = 1
+; Una vez de cada 4 al salir de la habitacion 04 de la fase 3 con la columna 1 del tipo 17 (p01:6E51), si aun no la tiene (E1C2): calla el PSG, E1C2 = 1
 ; y la escena de Goemon dandole la Zantetsuken (p00:5F06); despues la musica 2.
 ; ----------------------------------------------------------------------
 quiza_zantetsuken:
@@ -3188,7 +3188,7 @@ L_7683:
 L_7698:
 	ret			;7698
 L_7699:
-	ld iy,0e1d6h		;7699   ; estado 1: los sprites del juego 4 en la posicion E1D6/E1D8
+	ld iy,0e1d6h		;7699   ; estado 1: sus sprites (p00:48DB) del juego 1 en E1D6/E1D8
 	ld ix,0c26ch		;769d
 	ld bc,00100h		;76a1
 	ld de,04011h		;76a4
@@ -3221,7 +3221,7 @@ L_76C5:
 	ld (0c23dh),a		;76e1
 	ld a,010h		;76e4   ; ...patron 10h
 	ld (0c23eh),a		;76e6
-	ld a,005h		;76e9   ; su dibujo: juego 5
+	ld a,005h		;76e9   ; su dibujo: cuadro 6 del juego 1, 5 sprites
 	ld bc,00106h		;76eb
 	ld de,01005h		;76ee
 	call 04abah		;76f1   ; su dibujo
@@ -3370,7 +3370,7 @@ L_77FF:
 	call 04498h		;780e   ; sin interrupcion del VDP
 	ld a,(0c274h)		;7811   ; C270 con la Y de C274
 	ld (0c270h),a		;7814
-	ld a,(0e1d6h)		;7817   ; el dibujo 85h + direccion del juego 5
+	ld a,(0e1d6h)		;7817   ; el dibujo 85h + direccion del juego 1
 	add a,085h		;781a
 	ld c,a			;781c
 	ld b,001h		;781d
@@ -3487,7 +3487,7 @@ tarea_tipo_2:
 	jp z,L_7932		;78d3   ; esperando: p01:7932
 	ld ix,0c26ch		;78d6   ; sus sprites
 	ld iy,0e1dfh		;78da   ; su ficha
-	ld de,04011h		;78de   ; juego 4 desde el patron 40h
+	ld de,04011h		;78de   ; juego 2, desde el patron 40h
 	ld a,(0e3e4h)		;78e1   ; E1E6 = el choque de su casilla (3)
 	ld (0e1e6h),a		;78e4   ; E1E6 = el choque
 	ld a,006h		;78e7
@@ -3571,7 +3571,7 @@ cabeza_tipo_2:
 	ld (0c27ch),a		;7998
 	ld a,(0c26dh)		;799b
 	ld (0c27dh),a		;799e
-	ld a,(0e1dfh)		;79a1   ; su dibujo (3 + direccion) del juego 4, desde el patron 50h
+	ld a,(0e1dfh)		;79a1   ; su dibujo (3 + direccion) del juego 2, desde el patron 50h
 	add a,003h		;79a4
 	ld c,a			;79a6
 	ld b,002h		;79a7
@@ -3853,7 +3853,7 @@ L_7B96:
 
 ; ----------------------------------------------------------------------
 ; El objeto de tipo 4 (p00:5267): estado DA94 (1 esperando, 2/3 en marcha). Espera 150 cuadros, sale
-; por uno de sus sitios mirando a Lupin (juego 5, patrones 60h) y anda por el suelo y las paredes
+; por uno de sus sitios mirando a Lupin (juego 4, patrones 60h) y anda por el suelo y las paredes
 ; (p02:88C2). Con 5 golpes (E227) muere: objeto al azar y 200 puntos.
 ; ----------------------------------------------------------------------
 tarea_tipo_4:
@@ -4337,7 +4337,7 @@ pon_34:
 
 ; ----------------------------------------------------------------------
 ; El objeto de tipo 29 (p00:5296): como el bicho del tipo 5 pero con E1CD, en la casilla 8 (C2A4,
-; patrones D8h, juego 5 cuadro 1Fh) y aleteando cada cuadro. Un golpe: objeto al azar y 100 puntos.
+; patrones D8h, juego 5 cuadro 0) y aleteando cada cuadro. Un golpe: objeto al azar y 100 puntos.
 ; ----------------------------------------------------------------------
 tarea_tipo_29:
 	ld a,(0e19fh)		;7ef2

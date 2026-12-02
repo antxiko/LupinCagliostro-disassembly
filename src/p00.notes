@@ -110,7 +110,6 @@ C 0x4212 DE4C = 1: el reloj de la interrupcion se para (p00:45F6)
 C 0x421A guarda la tabla de sprites C264-C2DF en DE4D
 C 0x4225 y 512 bytes de la VRAM de sprites (C18B) en EE00
 C 0x4234 dos filas de sprites del cartel (p00:4D36)
-C 0x4250 y sus dibujos (juego 2, p00:4ABA)
 C 0x4266 el sonido 0Eh
 C 0x426B una espera...
 C 0x4273 DE4A = 0 y...
@@ -161,7 +160,6 @@ C 0x43E8 E1AB = 80h
 C 0x43ED a 0: E3D6, las teclas (C198/C199), E1CB y DAB0
 C 0x43FD el reloj C192-C197 a 0
 C 0x4406 p00:4E1E: la habitacion de salida
-C 0x4409 los dibujos del juego 4 (p00:4ABA)
 L 0x4415 limpia_estado
 C 0x4415 E1A1 = 0 (p00:4419 lo deja como este)
 C 0x4419 a 0 las marcas de la partida: muerte, GAME OVER, E1A0, E1CB/E1CC (parpadeo) y demas
@@ -334,7 +332,6 @@ C 0x48D0 |dX| >= 12: no
 L 0x48DB sprite_22
 L 0x48EC sprite_32
 L 0x48FD sprite_33
-C 0x490B y sus dibujos (p00:4ABA) con lo guardado en E191/E193
 L 0x4917 guarda_posicion
 C 0x4917 guarda DE en E191 y BC en E193; C = (iy+2) y E = C + 10h, B = D = (iy+3), H = (E192)
 L 0x4930 fundido_logo
@@ -550,7 +547,7 @@ C 0x506A R10 = 8...
 C 0x5070 E399: el color 0 a negro
 C 0x507D C183 = 2: solo musica mientras pinta
 C 0x5085 22 filas de 32 losetas desde 1200h (la linea 36)
-C 0x5093 C0-C3: losetas del banco 3 (33h + n)
+C 0x5093 C0h-FFh (bits 7 y 6): losetas del banco 3 (33h + n & 3)
 C 0x50C4 las demas, del banco de la fase
 C 0x50CC la fila siguiente
 C 0x50D2 E1A3: sin la lista
@@ -619,16 +616,12 @@ C 0x5328 tipo 11: tarea p02:8B26 (DAA1)
 C 0x533A tipo 12: dos tareas, p02:8BFF y p02:999C (DA95, DAA2)
 C 0x5351 tipo 13: tarea p02:985C con E38D
 C 0x535E tipo 14: tarea p02:9589 (DAA7)
-C 0x536C tipo 15: si ya se cogio en esta habitacion (E3B4+hab), solo tapado; si no, tarea p02:9204 (DAAC)
 C 0x538D tipo 16: tarea p02:93C7 (DAA6)
 C 0x539B tipo 17: tarea p02:8EBF una vez (DAA7); cada uno apunta su DE en la lista de E252
 C 0x53C2 tipo 18: si no E1A1 ni el bit 0 de E1CD, tarea p02:9143 (DAA8)
 C 0x53E3 tipo 19: si no E1A1 ni el bit 1 de E1CD, tarea p02:916C (DAA9)
-C 0x5404 tipo 20: si no se cogio (E39C+hab), tarea p02:91B9 (DAAA)
 C 0x5420 tipo 21: tarea p02:949A (DAA7)
-C 0x5436 tipo 22: si no se cogio (E3A8+hab), tarea p02:91DE (DAAB)
 C 0x5452 tipo 23: tarea p02:97E8 (DAA5)
-C 0x5460 tipo 24: si no se cogio (E3C0+hab), tarea p02:922A (DAAD)
 C 0x547C tipo 25: tarea p02:9007 (DAA4)
 C 0x548A tipo 26: tarea p02:90B5 una vez (DA97); cada uno apunta su DE en la lista de E269 y su marca en E289+8*hab
 C 0x54C7 tipo 27: tarea p02:925E (DA9E); E1A1 de 3 pasa a 2
@@ -922,16 +915,15 @@ C 0x5EE7 GAME START: funde, la fase 1...
 C 0x5EEF ...y a jugar
 L 0x5EF2 flecha_en_start
 L 0x5F06 escena_zantetsuken
-B 0x5F06 La escena de la fase 2 (p01:7658): en la habitacion 1 de la fase 1, con un dibujo de 12 losetas del
+B 0x5F06 La escena de la fase 3 (p01:7658, al salir de una habitacion llevado por la columna del tipo 17): en la habitacion 1 de la fase 1, con un dibujo de 12 losetas del
 B 0x5F06 banco 15 y otro de la fase 1, entran Lupin y Goemon; luego el dialogo de p01:6048 ("I WILL GIVE YOU
 B 0x5F06 MY ZANTETSUKEN...") y a la fase 3.
 C 0x5F06 fuera los sprites menos los de Lupin, y a la VRAM
 C 0x5F0F E1A3 = 2: la habitacion 1 de la fase 1 sin lista (p00:4F52)
-C 0x5F1F 12 losetas del banco 15 (A002) en 4338h: 4 filas de 3
+C 0x5F1F 12 losetas del banco 15 (A002) en 4338h: 3 filas de 4
 C 0x5F44 12 losetas de la fase 1 (sus numeros en (A014) del banco 6) en 5E38h
 C 0x5F6B R8 = 8 y enciende
 C 0x5F74 Lupin en (A4h, 90h)...
-C 0x5F85 ...con los dibujos del juego 4
 C 0x5F90 el otro en (A4h, D0h)
 C 0x5FAC cola nueva
 C 0x5FBC dos objetos de tipo 17 en 9678h
@@ -997,8 +989,6 @@ C 0x4228 EE00: 512 bytes
 C 0x422E LDIRMV de la VRAM (C18B, los colores de sprites) a RAM
 C 0x4236 dos sprites desde (Y 30h, X 70h) con los patrones B0h...
 C 0x4244 ...y dos desde (Y 30h, X 80h) con B8h
-C 0x4252 sus dibujos: juego 2, cuadro 0Eh, 1 sprite (C = 10h? ver p00:4ABA) desde B0h
-C 0x425D y el cuadro 0Fh desde B8h
 C 0x426C espera de 256 x 256 vueltas
 C 0x4280 sin interrupcion del VDP mientras repone
 C 0x4291 LDIRVM a (C18B): los colores de sprites
@@ -1183,11 +1173,8 @@ C 0x48CA ...en valor absoluto
 C 0x48D4 1: estan cerca
 C 0x48D8 0: no
 C 0x48DE dos sprites (22h) desde el patron 0
-C 0x48E7 juego 4
 C 0x48EF tres y dos sprites (32h)
-C 0x48F8 juego 5
 C 0x4900 tres y tres (33h)
-C 0x4909 juego 6
 C 0x490F el primer patron (D) y el cuadro de E191/E193
 C 0x491F C = la Y (iy+2)...
 C 0x4923 ...E = Y + 16
@@ -1475,7 +1462,7 @@ C 0x508E 32 losetas por fila
 C 0x5090 la loseta
 C 0x5095 bit 7 a 0: de la fase
 C 0x5099 bit 6 a 0: de la fase
-C 0x509B C0-C3...
+C 0x509B n & 3...
 C 0x509D ...las 33h-36h del banco 3
 C 0x50A7 guarda DABC
 C 0x50AD las losetas del banco 3
@@ -1967,6 +1954,20 @@ C 0x5F52 los numeros de (A014)
 C 0x5F5A cada numero
 C 0x5F62 la fila de abajo
 C 0x5F69 3 filas
+C 0x536C tipo 15: si ya se cogio en esta habitacion (E3B4+hab), solo tapado; si no, tarea p02:9204 (DAAC): balas
+C 0x5404 tipo 20: si no se cogio (E39C+hab), tarea p02:91B9 (DAAA): la cuerda o la bomba
+C 0x5436 tipo 22: si no se cogio (E3A8+hab), tarea p02:91DE (DAAB): la CUP a la LIFE
+C 0x5460 tipo 24: si no se cogio (E3C0+hab), tarea p02:922A (DAAD)
+C 0x4250 y sus dibujos (dos sprites del juego 16, p00:4ABA)
+C 0x4252 cuadro 0Eh del juego 16, desde el patron B0h
+C 0x425D y el cuadro 0Fh, desde el patron B8h
+C 0x4409 cuatro sprites del juego 0 (Lupin), cuadro 0...
+C 0x5F85 ...cuatro sprites del juego 0, cuadro 80h (mirando a la izquierda)
+C 0x5FA1 Goemon: cuatro sprites del juego 13, cuadro 0
+C 0x48E7 4 sprites
+C 0x48F8 5 sprites
+C 0x4909 6 sprites
+C 0x490B el juego (B) y el cuadro (C) de E193, el primer patron de E192
 
 # ---- zonas de datos: las escribe tools/zonas.py, no tocar a mano ----
 D 0x4000 0x4010 cabecera  Cabecera del cartucho: "AB", INIT = 0x4048 y STATEMENT, DEVICE, TEXT y reservado a 0
@@ -1976,7 +1977,7 @@ D 0x45cc 0x45cf resto_45CC  `pop af / ei / ret` detras del `ret` de p00:45CB; si
 D 0x464d 0x4655 tabla_464D  Tabla en linea de 4 saltos (call de p00:464A): las palabras son destinos de salto (las sigue el trazado)
 D 0x4661 0x4669 tabla_4661  Tabla en linea de 4 saltos (call de p00:465E): las palabras son destinos de salto (las sigue el trazado)
 D 0x4785 0x4795 tabla_4785  Tabla en linea de 8 saltos (call de p00:4782): las palabras son destinos de salto (las sigue el trazado)
-D 0x499b 0x49a1 texto_499B  Seis losetas del marcador que p01:64B9 pinta con p00:5874 en 6228h (b = 6)
+D 0x499b 0x49a1 texto_499B  El texto "MISS !" (seis losetas del marcador) que p01:64B9 pinta con p00:5874 en 6228h (b = 6)
 D 0x49a1 0x49a5 cuadros_49A1  Cuatro numeros de sprite: p01:7D47 coge el (C28D>>2)&3 (p02:8450 le da esta tabla) y se lo pasa a p00:4ABA
 D 0x49a5 0x49b3 cuadros_49A5  Numeros de sprite como los de 49A1, para p01:7D4D con el contador C24D (p02:8B91 le da esta tabla); de los 14 bytes la rutina solo puede leer los 4 primeros ((n>>2)&3)
 D 0x4a46 0x4a47 resto_4A46  Un `ret` detras del `jp 0093h` de p00:4A43; sin referencia: ningun operando del codigo apunta aqui y el trazado no tiene puntos ciegos, asi que ningun camino llega

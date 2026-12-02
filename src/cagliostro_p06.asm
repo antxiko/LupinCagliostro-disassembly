@@ -20,14 +20,14 @@ DATA_directorio_fase:
 
 ; ----------------------------------------------------------------------
 ; DATOS directorio_fase_A014: Palabra 10 del directorio del banco 6: las 12
-;   losetas que p00:5F52 pinta en 4 filas de 3
+;   losetas que p00:5F52 pinta en 3 filas de 4
 ;   0xa014..0xa016  (2 bytes)
 DATA_directorio_fase_A014:
 	defb 016h,0a0h	; a014
 
 ; ----------------------------------------------------------------------
 ; DATOS losetas_5F52: 12 numeros de loseta de la fase 1 que p00:5F5A pinta en
-;   4 filas de 3 (p00:5F56: bc = 0403h)
+;   3 filas de 4 (p00:5F56: bc = 0403h)
 ;   0xa016..0xa022  (12 bytes)
 DATA_losetas_5F52:
 	defb 01bh,01ch,01dh,01eh,03dh,018h,019h,01ah,01bh,01ch,01dh,01eh	; a016  ....=.......

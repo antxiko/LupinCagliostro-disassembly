@@ -232,7 +232,7 @@ DATA_imagen2_lago_sigue:
 
 ; ----------------------------------------------------------------------
 ; DATOS losetas_5F24: 12 losetas de 8x8 que p00:5F24 pone en DABC y p00:5F33
-;   pinta en 4 filas de 3
+;   pinta en 3 filas de 4
 ;   0xacb5..0xae35  (384 bytes)
 DATA_losetas_5F24:
 	defb 07ch,0cch,07ch,0cch,0cch,0c7h,077h,077h,0c7h,077h,099h,077h,0c7h,079h,0cch,077h	; acb5  |.|...ww.w.w.y.w

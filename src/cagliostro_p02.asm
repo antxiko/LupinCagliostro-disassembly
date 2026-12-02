@@ -17,7 +17,7 @@
 
 ; ----------------------------------------------------------------------
 ; El objeto de tipo 28 (p00:54E1): estado DAA6. Cuando Lupin esta quieto en el suelo con la X entre
-; 40h y AFh, sale por la derecha un personaje (juego 5, patrones 80h, 1 de 16 cuadros) que va hacia
+; 40h y AFh, sale por la derecha un personaje (juego 14, patrones 80h, 1 de 16 cuadros) que va hacia
 ; la izquierda; al tocarlo, si Lupin tiene 30 de dinero (E16D, la loseta 30h del marcador) se los
 ; quita (sonido 1Dh) y suelta un objeto (de las clases 0-3, o 0-7 una vez de cada 4); si no, le quita
 ; un punto de CUP (sonido 1Fh).
@@ -124,7 +124,7 @@ L_809C:
 	and 001h		;80a7
 	ld (0e24ch),a		;80a9   ; E24C: el paso
 	ld c,a			;80ac
-	ld b,00eh		;80ad   ; juego 0Eh? (B = 0Eh), cuadro C
+	ld b,00eh		;80ad   ; juego 14 (B = 0Eh), cuadro C
 	ld a,005h		;80af
 	ld de,08009h		;80b1
 	call 04abah		;80b4   ; el dibujo
@@ -868,7 +868,7 @@ tarea_bala:
 	ld b,000h		;85e4
 	ld a,(0e1b8h)		;85e6
 	add a,014h		;85e9   ; 14h + direccion
-	ld c,a			;85eb   ; juego 4, cuadro 14h + direccion
+	ld c,a			;85eb   ; juego 0, cuadro 14h + direccion
 	ld a,004h		;85ec
 	ld de,01408h		;85ee
 	call 04abah		;85f1   ; a la VRAM
@@ -1393,7 +1393,7 @@ L_899B:
 	ld ix,0c274h		;899b   ; muerto: objeto al azar...
 	call 05ba1h		;899f
 	ld a,002h		;89a2
-	call 058a2h		;89a4   ; 200 puntos
+	call 058a2h		;89a4   ; 100 puntos (A = 2)
 L_89A7:
 	ld hl,0c26ch		;89a7
 	ld b,004h		;89aa   ; fuera sus 4 sprites
@@ -1438,7 +1438,7 @@ L_89F4:
 	ld iy,0e211h		;89f8   ; su ficha
 	ld ix,0c26ch		;89fc   ; sus sprites
 	ld b,009h		;8a00   ; cuadro 9
-	ld de,04011h		;8a02   ; juego 4? (desde el patron 40h)
+	ld de,04011h		;8a02   ; juego 9, desde el patron 40h
 	call 048dbh		;8a05   ; sus sprites (juego 9)
 	ld a,002h		;8a08   ; estado 2
 	ld (0da9dh),a		;8a0a   ; estado 2
@@ -1603,7 +1603,7 @@ tipo_9_cae:
 	jp L_8AB0		;8b23
 
 ; ----------------------------------------------------------------------
-; El objeto de tipo 11 (p00:5328): estado DAA1. Algo cae del techo (juego 4 cuadros 0Ah/0Bh,
+; El objeto de tipo 11 (p00:5328): estado DAA1. Algo cae del techo (juego 10 cuadros 0 y 1,
 ; C28C) en una X al azar con la Y de la tabla 49A5; al llegar abajo (paso 6) sale el grande (el tipo 10,
 ; E395 = 1) en una X al azar. Cada 20 segundos (E396) vuelve a caer otro.
 ; ----------------------------------------------------------------------
@@ -1645,7 +1645,7 @@ L_8B34:
 	ld ix,0c28ch		;8b57   ; sus sprites
 	call 04d36h		;8b5b   ; dos sprites (patrones A0h)
 	ld a,004h		;8b5e
-	ld bc,00a00h		;8b60   ; juego 4, cuadro 0Ah
+	ld bc,00a00h		;8b60   ; juego 10, cuadro 0
 	ld de,0a019h		;8b63
 	call 04abah		;8b66   ; a la VRAM
 	ld a,002h		;8b69   ; estado 2
@@ -1661,7 +1661,7 @@ L_8B72:
 	cp 006h		;8b7e   ; en el 6...
 	jr nz,L_8B90		;8b80   ; en el 6, el otro dibujo
 	ld a,004h		;8b82
-	ld bc,00a01h		;8b84   ; cuadro 0Bh
+	ld bc,00a01h		;8b84   ; juego 10, cuadro 1
 	ld de,0a019h		;8b87
 	call 04abah		;8b8a   ; ...el otro dibujo
 	ld a,(0e393h)		;8b8d
@@ -2399,9 +2399,10 @@ L_90AC:
 	ret			;90b4
 
 ; ----------------------------------------------------------------------
-; El objeto de tipo 26 (p00:548A): cajas o puntos de la lista E269 de la habitacion; si Lupin toca
-; uno que aun vale 0 (su marca en E289+8*hab), suelta un objeto (clase 9 o 10, al azar), lo marca y
-; da 50 puntos.
+; El objeto de tipo 26 (p00:548A): los de la lista E269 de la habitacion, puestos sobre las losetas F0h del
+; mapa (que se pintan con la 33h del banco 3: 72 de los 78 de las fases 1, 2, 5 y 7 caen justo encima). Si Lupin toca uno que aun no se ha cogido (su marca en E289+8*hab vale 1, p00:54C1),
+; suelta un objeto (entrada 9 o 10 de p00:5B8B al azar: dos o un punto de CUP), su marca pasa a 0 (p00:5558
+; lo tapa al volver) y da 50 puntos.
 ; ----------------------------------------------------------------------
 tarea_tipo_26:
 	ld a,(0e269h)		;90b5   ; los objetos de E269 (p00:548A): el de la habitacion
@@ -2414,7 +2415,7 @@ L_90B9:
 	ld (0e265h),hl		;90c0   ; E265 = la del objeto
 	ld a,(hl)			;90c3   ; la marca
 	or a			;90c4
-	jp z,L_90FB		;90c5   ; ya cogido
+	jp z,L_90FB		;90c5   ; 0: ya cogido
 	ld a,b			;90c8
 	add a,a			;90c9   ; 2*n...
 	dec a			;90ca
@@ -2430,7 +2431,7 @@ L_90B9:
 	or a			;90dc
 	jp z,L_90FB		;90dd
 	ld ix,0e267h		;90e0   ; alli
-	call 0418eh		;90e4   ; clase 9 o 10
+	call 0418eh		;90e4   ; entrada 9 o 10 al azar (CUP +2 o +1)
 	and 003h		;90e7   ; al azar
 	inc a			;90e9
 	and 001h		;90ea
@@ -2438,7 +2439,7 @@ L_90B9:
 	call 05b72h		;90ee   ; suelta
 	xor a			;90f1
 	ld hl,(0e265h)		;90f2   ; la marca
-	ld (hl),a			;90f5   ; marcado
+	ld (hl),a			;90f5   ; su marca = A (0: cogido)
 	ld a,001h		;90f6
 	call 058a2h		;90f8   ; 50 puntos
 L_90FB:
@@ -2562,14 +2563,14 @@ L_91B3:
 	pop bc			;91b7
 	ret			;91b8
 tarea_tipo_20:
-	ld de,(0e39ah)		;91b9   ; al tocarlo: un objeto de la clase 0 y marcado en E39C+hab
+	ld de,(0e39ah)		;91b9   ; al tocarlo: la entrada 0 de p00:5B8B (la cuerda, o la bomba si ya se tiene) y marcado en E39C+hab
 	ld (0e267h),de		;91bd   ; E267 = su sitio
 	call toca_lupin_E267		;91c1   ; toca?
 	or a			;91c4
 	jp z,L_91D5		;91c5
 	xor a			;91c8
 	ld ix,0e39ah		;91c9   ; alli...
-	call 05b72h		;91cd   ; ...un objeto de la clase 0
+	call 05b72h		;91cd   ; ...la entrada 0 (cuerda o bomba)
 	ld hl,0e39ch		;91d0   ; marcado en E39C
 	jr L_9245		;91d3
 L_91D5:
@@ -2579,12 +2580,12 @@ L_91D5:
 	ei			;91dc
 	ret			;91dd
 tarea_tipo_22:
-	ld de,(0e3a6h)		;91de   ; al tocarlo: clase 1, marcado en E3A8+hab
+	ld de,(0e3a6h)		;91de   ; al tocarlo: la entrada 1 (clase 2, la CUP a la LIFE) y marcado en E3A8+hab
 	ld (0e267h),de		;91e2
 	call toca_lupin_E267		;91e6   ; toca?
 	or a			;91e9
 	jp z,L_91FB		;91ea
-	ld a,001h		;91ed   ; clase 1
+	ld a,001h		;91ed   ; entrada 1
 	ld ix,0e3a6h		;91ef
 	call 05b72h		;91f3   ; suelta
 	ld hl,0e3a8h		;91f6
@@ -2596,12 +2597,12 @@ L_91FB:
 	ei			;9202
 	ret			;9203
 tarea_tipo_15:
-	ld de,(0e3b2h)		;9204   ; al tocarlo: clase 2, marcado en E3B4+hab
+	ld de,(0e3b2h)		;9204   ; al tocarlo: la entrada 2 (clase 5, +6 balas) y marcado en E3B4+hab
 	ld (0e267h),de		;9208
 	call toca_lupin_E267		;920c   ; toca?
 	or a			;920f
 	jp z,L_9221		;9210
-	ld a,002h		;9213   ; clase 2
+	ld a,002h		;9213   ; entrada 2
 	ld ix,0e3b2h		;9215
 	call 05b72h		;9219   ; suelta
 	ld hl,0e3b4h		;921c
@@ -2613,12 +2614,12 @@ L_9221:
 	ei			;9228
 	ret			;9229
 tarea_tipo_24:
-	ld de,(0e3beh)		;922a   ; al tocarlo: clase 8, marcado en E3C0+hab
+	ld de,(0e3beh)		;922a   ; al tocarlo: la entrada 8 (clase 13, o la bomba con la Zantetsuken) y marcado en E3C0+hab
 	ld (0e267h),de		;922e
 	call toca_lupin_E267		;9232   ; toca?
 	or a			;9235
 	jp z,L_9255		;9236
-	ld a,008h		;9239   ; clase 8
+	ld a,008h		;9239   ; entrada 8
 	ld ix,0e3beh		;923b
 	call 05b72h		;923f   ; suelta
 	ld hl,0e3c0h		;9242
@@ -3521,7 +3522,7 @@ L_9831:
 	ret			;985b
 
 ; ----------------------------------------------------------------------
-; El objeto de tipo 13 (p00:5351): un personaje (juego 5, cuadro 0Ch, patrones 20h) en E38D, casilla 1.
+; El objeto de tipo 13 (p00:5351): Clarisse (juego 12, cuadro 0, patrones 20h) en E38D, casilla 1.
 ; Si Lupin lo toca sin los dos objetos de la fase (y sin la salida abierta), se los da (E1CD = 3);
 ; con la fase 7 acabada (E1D0), acaba la fase (DAB0). Si se le hiere (choque 2 o mas), GAME OVER en
 ; el acto (DAAF y DAAE).

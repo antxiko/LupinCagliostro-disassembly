@@ -46,7 +46,7 @@ SUELTOS = [
      + SIN_REF),
     (2, 0x9FFE, 0xA000, "resto_9FFE", "`3A FF`: el principio de un `ld a,(nnnn)` cortado por el final "
      "del banco" + SIN_REF),
-    (0, 0x499B, 0x49A1, "texto_499B", "Seis losetas del marcador que p01:64B9 pinta con p00:5874 en "
+    (0, 0x499B, 0x49A1, "texto_499B", "El texto \"MISS !\" (seis losetas del marcador) que p01:64B9 pinta con p00:5874 en "
      "6228h (b = 6)"),
     (0, 0x49A1, 0x49A5, "cuadros_49A1", "Cuatro numeros de sprite: p01:7D47 coge el (C28D>>2)&3 "
      "(p02:8450 le da esta tabla) y se lo pasa a p00:4ABA"),
@@ -223,7 +223,7 @@ def zonas(rom):
         "A00C sprites del final (p01:62A0), A00E/A010 texto y su largo (p01:604E), A012 direcciones de VRAM "
         "(p00:4464), A014 registros del VDP (p00:444E), A016 (p01:605F)")
     pon(15, w(1), w(1) + 12 * 32, "losetas_5F24",
-        "12 losetas de 8x8 que p00:5F24 pone en DABC y p00:5F33 pinta en 4 filas de 3")
+        "12 losetas de 8x8 que p00:5F24 pone en DABC y p00:5F33 pinta en 3 filas de 4")
     pon(15, w(1) + 12 * 32, w(2), "resto_tras_losetas_5F24",
         "Bytes entre las 12 losetas de p00:5F33 y el texto de A004: ningun lector llega (p00:5F2F pinta 12)")
     pon(15, w(2), w(2) + w(3), "texto_final",
@@ -293,9 +293,9 @@ def zonas(rom):
     # --- lo que queda de los bancos de datos, mirado uno a uno
     a = F.palabra(rom, 6, 0xA014)
     pon(6, 0xA014, 0xA016, "directorio_fase_A014",
-        "Palabra 10 del directorio del banco 6: las 12 losetas que p00:5F52 pinta en 4 filas de 3")
+        "Palabra 10 del directorio del banco 6: las 12 losetas que p00:5F52 pinta en 3 filas de 4")
     pon(6, a, a + 12, "losetas_5F52",
-        "12 numeros de loseta de la fase 1 que p00:5F5A pinta en 4 filas de 3 (p00:5F56: bc = 0403h)")
+        "12 numeros de loseta de la fase 1 que p00:5F5A pinta en 3 filas de 4 (p00:5F56: bc = 0403h)")
     pon(14, 0xA000, 0xA00A, "directorio_14",
         "Directorio del banco 14: A000 donde sigue el trozo de Lupin tras B0 (p00:5718) y los trozos de "
         "Zenigata, Jigen, Goemon y Fujiko (A002-A008, p00:56BA-56EB)")

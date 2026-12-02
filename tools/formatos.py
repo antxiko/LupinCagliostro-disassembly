@@ -137,8 +137,8 @@ def patron(rom, banco, a):
 # habitacion, A004+2*h el mapa de la habitacion h. Mapa (p00:5016): EF fin,
 # 00-7F loseta, 80-BF ((n&3F)+1) veces la siguiente, C0-FF (n&3F)+1 veces la
 # secuencia que sigue hasta FF. 32x22 losetas de 8x8 (32 bytes, 4 por linea),
-# pintadas desde la linea 36 (p00:5085). Las losetas C0-C3 se pintan con las
-# del banco 3 desde su (A014), la 0x33+(n&3) (p00:509B).
+# pintadas desde la linea 36 (p00:5085). Las losetas C0h-FFh (bits 7 y 6) se pintan
+# con las del banco 3 desde su (A014), la 0x33+(n&3) (p00:509B).
 def ram13(rom, a):
     return byte(rom, 13, 0xB700 + (a - 0xE480))
 
